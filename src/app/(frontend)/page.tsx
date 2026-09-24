@@ -9,12 +9,14 @@ export const revalidate = 300
 export default async function HomePage() {
   const payload = await getPayloadClient()
   const [featured, upcoming, news, categories] = await Promise.all([
-    getUpcomingEvents({ featured: true, limit: 3 }),
-    getUpcomingEvents({ limit: 6 }),
+    getUpcomingEvents({ featured: true, limit: 4 }),
+    getUpcomingEvents({ limit: 8 }),
     payload.find({ collection: 'posts', sort: '-publishedAt', limit: 3, depth: 1, overrideAccess: false }),
     payload.find({ collection: 'event-categories', sort: 'name', limit: 20, depth: 0 }),
   ])
-  const highlight = featured.length ? featured : upcoming.slice(0, 3)
+  // Four cards: featured events first, topped up with the next upcoming events.
+  const highlight = [...featured, ...upcoming.filter((u) => !featured.some((f) => f.ev.id === u.ev.id))].slice(0, 4)
+    .sort((a, b) => a.next.getTime() - b.next.getTime())
 
   return (
     <>
@@ -58,7 +60,7 @@ export default async function HomePage() {
           <Link href="/whats-on">See all events</Link>
         </div>
         {highlight.length ? (
-          <div className="grid">{highlight.map(({ ev, next }) => <EventCard key={ev.id} ev={ev} next={next} />)}</div>
+          <div className="grid grid--4">{highlight.map(({ ev, next }) => <EventCard key={ev.id} ev={ev} next={next} />)}</div>
         ) : (
           <p className="empty">No upcoming events yet.</p>
         )}
