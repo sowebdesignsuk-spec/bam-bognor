@@ -50,11 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="wrap site-header__inner">
             <Link href="/" className="brand" aria-label={`${siteName}: home`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/bam-logo-128.png" alt="" width={56} height={56} />
-              <span className="brand__name" aria-hidden="true">
-                bognor arts and music
-                <small>Arts · Music · Heritage · Community</small>
-              </span>
+              <img src="/brand/bam-logo-128.png" alt="" width={64} height={64} />
             </Link>
             <HeaderNav links={links} />
           </div>

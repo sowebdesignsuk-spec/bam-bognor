@@ -43,6 +43,7 @@ export default buildConfig({
       views: {
         dashboard: { Component: '/components/admin/Dashboard#Dashboard' },
       },
+      beforeNavLinks: ['/components/admin/NavDashboardLink#NavDashboardLink'],
       graphics: {
         Logo: '/components/admin/Brand#AdminLogo',
         Icon: '/components/admin/Brand#AdminIcon',
@@ -116,8 +117,8 @@ export default buildConfig({
     formBuilderPlugin({
       fields: { payment: false },
       redirectRelationships: ['pages'],
-      formOverrides: { admin: { group: 'Settings', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') }, access: { read: () => true, create: staff, update: staff, delete: staff } },
-      formSubmissionOverrides: { admin: { group: 'Settings', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') } },
+      formOverrides: { labels: { singular: 'Form', plural: 'Forms' }, admin: { group: 'Settings', description: 'Website forms such as the contact form. You can add or change the questions without a developer.', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') }, access: { read: () => true, create: staff, update: staff, delete: staff } },
+      formSubmissionOverrides: { labels: { singular: 'Form response', plural: 'Form responses' }, admin: { group: 'Settings', description: 'Messages people have sent using the website forms.', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') } },
     }),
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),

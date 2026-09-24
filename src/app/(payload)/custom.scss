@@ -25,10 +25,36 @@ html[data-theme='dark'] .btn--style-primary { background: var(--bam-brand); colo
 .field-label { font-weight: 700; font-size: 0.95rem; }
 .field-description { font-size: 0.9rem; line-height: 1.45; opacity: 0.85; }
 
-/* Side navigation: clearer groups and active state */
-.nav__link { border-radius: 8px; font-weight: 600; }
-.nav-group__toggle { font-weight: 800; text-transform: none; letter-spacing: 0; }
-.nav__link.active, .nav__link[aria-current='page'] { box-shadow: inset 4px 0 0 var(--bam-brand); }
+/* ---------- Side navigation ---------- */
+/* Section headings (What's On, Membership, Settings…): sea blue, small caps, divider above */
+.nav-group { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--theme-elevation-100); }
+.nav-group__toggle, .nav-group__label {
+  color: #00708c !important; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.nav-group__indicator svg, .nav-group__indicator path { stroke: #00708c; }
+/* Links: navy, readable, clear hover and current-page state */
+.nav__link { border-radius: 8px; padding: 6px 10px !important; }
+.nav__link-label { color: var(--bam-navy); font-weight: 600; font-size: 0.98rem; }
+.nav__link:hover { background: color-mix(in srgb, var(--bam-brand) 12%, transparent); }
+.nav__link.active, .nav__link[aria-current='page'] { background: color-mix(in srgb, var(--bam-brand) 18%, transparent); }
+.nav__link.active .nav__link-label { font-weight: 800; }
+.nav__link-indicator { background: var(--bam-brand) !important; width: 4px !important; border-radius: 2px; }
+
+/* Dashboard / View website links at the top of the menu */
+.bam-nav-top { display: grid; gap: 4px; margin-bottom: 8px; }
+.bam-nav-top__link {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+  color: var(--bam-navy) !important; font-weight: 800; font-size: 1rem; text-decoration: none;
+}
+.bam-nav-top__link:hover { background: color-mix(in srgb, var(--bam-brand) 12%, transparent); }
+.bam-nav-top__link.is-active { background: var(--bam-brand); color: var(--bam-navy) !important; }
+
+html[data-theme='dark'] {
+  .nav-group__toggle, .nav-group__label { color: #5fd3ee !important; }
+  .nav-group__indicator svg, .nav-group__indicator path { stroke: #5fd3ee; }
+  .nav__link-label, .bam-nav-top__link { color: #eaf6fa !important; }
+  .bam-nav-top__link.is-active { color: #0b2a3f !important; }
+}
 
 /* List view: roomier rows */
 .table td, .table th { padding-top: 12px; padding-bottom: 12px; }

@@ -10,6 +10,7 @@ export const Organisations: CollectionConfig = {
   defaultSort: 'name',
   labels: { singular: 'Organisation', plural: 'Organisations' },
   admin: {
+    preview: (doc) => (doc?.slug && (doc._status === 'published' || doc.status === 'published') ? `${process.env.NEXT_PUBLIC_SITE_URL || ''}/organisations/${doc.slug}` : null),
     useAsTitle: 'name',
     group: "What's On",
     defaultColumns: ['name', 'organisationType', '_status'],

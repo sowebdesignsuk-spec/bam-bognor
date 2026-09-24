@@ -11,6 +11,7 @@ export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: { singular: 'Page', plural: 'Pages' },
   admin: {
+    preview: (doc) => (doc?.slug && (doc._status === 'published' || doc.status === 'published') ? `${process.env.NEXT_PUBLIC_SITE_URL || ''}/${doc.slug}` : null),
     useAsTitle: 'title',
     group: 'Website content',
     defaultColumns: ['title', 'slug', '_status'],

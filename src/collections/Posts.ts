@@ -9,6 +9,7 @@ export const Posts: CollectionConfig = {
   defaultSort: '-publishedAt',
   labels: { singular: 'News story', plural: 'News' },
   admin: {
+    preview: (doc) => (doc?.slug && (doc._status === 'published' || doc.status === 'published') ? `${process.env.NEXT_PUBLIC_SITE_URL || ''}/news/${doc.slug}` : null),
     useAsTitle: 'title',
     group: 'Website content',
     description: 'News stories, interviews and announcements. Save as a draft while you write, then press Publish when it is ready to go on the website.',

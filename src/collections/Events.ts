@@ -137,6 +137,7 @@ export const Events: CollectionConfig = {
   defaultSort: '-startDateTime',
   labels: { singular: 'Event', plural: 'Events' },
   admin: {
+    preview: (doc) => (doc?.slug && (doc._status === 'published' || doc.status === 'published') ? `${process.env.NEXT_PUBLIC_SITE_URL || ''}/whats-on/${doc.slug}` : null),
     useAsTitle: 'title',
     group: "What's On",
     defaultColumns: ['title', 'startDateTime', 'venue', 'status'],

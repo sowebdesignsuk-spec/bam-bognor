@@ -98,7 +98,7 @@ main.wrap { padding-top: 28px; padding-bottom: 80px; min-height: 60vh; }
 .site-header { background: var(--paper); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
 .site-header__inner { display: flex; align-items: center; gap: 12px 20px; padding-top: 10px; padding-bottom: 10px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); flex-shrink: 0; }
-.brand img { width: 56px; height: 56px; border-radius: 50%; }
+.brand img { width: 64px; height: 64px; border-radius: 50%; display: block; }
 .brand__name { font-family: var(--font-head); font-variation-settings: 'SOFT' 100; font-weight: 650; font-size: 1.1rem; line-height: 1.1; text-transform: lowercase; }
 .brand__name small { display: block; font-family: var(--font-body); font-weight: 700; text-transform: none; font-size: 0.76rem; color: var(--muted); letter-spacing: 0.02em; }
 
