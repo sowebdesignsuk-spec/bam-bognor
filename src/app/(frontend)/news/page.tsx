@@ -1,63 +1,75 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import React from 'react'
-import { formatDate, getPayloadClient, mediaUrl, relName } from '@/lib/site'
+import { DetailHero } from '@/components/DetailHero'
+import { NewsCard } from '@/components/DirectoryCards'
+import { getPayloadClient } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'News', description: "News, interviews and what's happening across Bognor's arts and music scene." }
 export const dynamic = 'force-dynamic'
 
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ category?: string; page?: string }> }) {
   const sp = await searchParams
+  const page = Number(sp.page) || 1
   const payload = await getPayloadClient()
   const [posts, cats] = await Promise.all([
     payload.find({
       collection: 'posts',
       where: sp.category ? { 'category.slug': { equals: sp.category } } : undefined,
       sort: '-publishedAt',
-      limit: 12,
-      page: Number(sp.page) || 1,
+      limit: 13,
+      page,
       depth: 1,
       overrideAccess: false,
     }),
     payload.find({ collection: 'news-categories', sort: 'name', limit: 50, depth: 0 }),
   ])
+  // First page: lead story shown large, the rest in a grid.
+  const [lead, ...rest] = page === 1 ? posts.docs : [undefined, ...posts.docs]
+  const link = (params: Record<string, string | undefined>) => {
+    const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v) as [string, string][]).toString()
+    return q ? `/news?${q}` : '/news'
+  }
 
   return (
     <>
-      <h1>News</h1>
-      <nav aria-label="News categories">
-        <ul className="inline-list">
-          <li><Link href="/news" aria-current={!sp.category ? 'page' : undefined}>All</Link></li>
+      <DetailHero
+        tagline="what's happening"
+        title="News"
+        intro="Stories, interviews, announcements and calls for participation from around Bognor's arts, music and community scene."
+        image="/brand/explore/news.jpg"
+      />
+
+      <nav className="quickfilters" aria-label="News categories">
+        <ul>
+          <li><Link href="/news" aria-current={!sp.category ? 'page' : undefined}>All stories</Link></li>
           {cats.docs.map((c) => (
-            <li key={c.id}><Link href={`/news?category=${c.slug}`} aria-current={sp.category === c.slug ? 'page' : undefined}>{c.name}</Link></li>
+            <li key={c.id}><Link href={link({ category: c.slug ?? undefined })} aria-current={sp.category === c.slug ? 'page' : undefined}>{c.name}</Link></li>
           ))}
         </ul>
       </nav>
+
       {posts.docs.length ? (
-        <div className="grid">
-          {posts.docs.map((p) => {
-            const img = mediaUrl(p.heroImage, 'card')
-            return (
-              <article className="card" key={p.id}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {img ? <img className="card__img" src={img} alt="" loading="lazy" /> : <div className="card__img card__img--placeholder" aria-hidden="true" />}
-                <div className="card__body">
-                  {relName(p.category) && <p className="card__eyebrow">{relName(p.category)}</p>}
-                  <h2 className="card__title"><Link href={`/news/${p.slug}`}>{p.title}</Link></h2>
-                  {p.publishedAt && <p className="card__meta"><time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time></p>}
-                  {p.excerpt && <p>{p.excerpt}</p>}
-                </div>
-              </article>
-            )
-          })}
-        </div>
+        <>
+          {lead && (
+            <div className="lead-story">
+              <NewsCard p={lead} featured />
+            </div>
+          )}
+          {rest.length > 0 && <div className="grid grid--3">{rest.map((p) => p && <NewsCard key={p.id} p={p} />)}</div>}
+        </>
       ) : (
-        <p className="empty">No news yet.</p>
+        <div className="empty empty--big">
+          <h2>No stories here yet</h2>
+          <p><Link href="/news">See all news</Link>.</p>
+        </div>
       )}
+
       {posts.totalPages > 1 && (
-        <nav aria-label="Pagination" className="cta-row">
-          {posts.hasPrevPage && <Link href={`/news?${new URLSearchParams({ ...(sp.category ? { category: sp.category } : {}), page: String(posts.prevPage) })}`}>← Newer</Link>}
-          {posts.hasNextPage && <Link href={`/news?${new URLSearchParams({ ...(sp.category ? { category: sp.category } : {}), page: String(posts.nextPage) })}`}>Older →</Link>}
+        <nav aria-label="Pagination" className="pager">
+          {posts.hasPrevPage ? <Link className="button button--ghost" href={link({ category: sp.category, page: String(posts.prevPage) })}>← Newer stories</Link> : <span />}
+          <span>Page {posts.page} of {posts.totalPages}</span>
+          {posts.hasNextPage ? <Link className="button button--ghost" href={link({ category: sp.category, page: String(posts.nextPage) })}>Older stories →</Link> : <span />}
         </nav>
       )}
     </>

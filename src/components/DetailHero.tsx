@@ -18,8 +18,12 @@ export function DetailHero({
   image,
   imageAlt = '',
   actions,
+  tagline,
+  children,
 }: {
-  back: { href: string; label: string }
+  back?: { href: string; label: string }
+  tagline?: string
+  children?: React.ReactNode
   eyebrow?: string[]
   title: string
   intro?: string | null
@@ -32,9 +36,16 @@ export function DetailHero({
     <section className="dhero bleed" aria-labelledby="page-title">
       <div className={`dhero__grid${image ? '' : ' dhero__grid--noimg'}`}>
         <div className="dhero__text">
-          <Link href={back.href} className="dhero__back">
-            <Icon name="arrowLeft" size={18} /> {back.label}
-          </Link>
+          {back && (
+            <Link href={back.href} className="dhero__back">
+              <Icon name="arrowLeft" size={18} /> {back.label}
+            </Link>
+          )}
+          {tagline && (
+            <p className="script dhero__tagline" aria-hidden="true">
+              {tagline}
+            </p>
+          )}
           {eyebrow && eyebrow.length > 0 && (
             <ul className="dhero__eyebrow" aria-label="Categories">
               {eyebrow.map((e) => (
@@ -65,6 +76,7 @@ export function DetailHero({
           </div>
         )}
       </div>
+      {children && <div className="dhero__extra">{children}</div>}
       <WaveDivider className="hero-wave" />
     </section>
   )

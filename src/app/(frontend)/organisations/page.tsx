@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import React from 'react'
 import type { Where } from 'payload'
-import { getPayloadClient, mediaUrl, relName } from '@/lib/site'
+import { DetailHero } from '@/components/DetailHero'
+import { OrganisationCard } from '@/components/DirectoryCards'
+import { Icon } from '@/components/Icons'
+import { getPayloadClient } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'Organisations', description: 'Local arts, music, heritage and community organisations in Bognor Regis.' }
 export const dynamic = 'force-dynamic'
@@ -18,43 +21,59 @@ export default async function OrganisationsPage({ searchParams }: { searchParams
     payload.find({ collection: 'organisations', where: and.length ? { and } : undefined, sort: 'name', limit: 200, depth: 1, overrideAccess: false }),
     payload.find({ collection: 'organisation-types', sort: 'name', limit: 50, depth: 0 }),
   ])
+  const filtered = and.length > 0
 
   return (
     <>
-      <h1>Organisations</h1>
-      <form className="filters" role="search" aria-label="Filter organisations">
-        <label>Name or activity<input name="q" type="search" defaultValue={sp.q} /></label>
-        <label>
-          Type
-          <select name="type" defaultValue={sp.type ?? ''}>
-            <option value="">Any</option>
-            {types.docs.map((t) => <option key={t.id} value={t.slug ?? ''}>{t.name}</option>)}
-          </select>
-        </label>
-        <button type="submit">Show organisations</button>
-        <a href="/organisations">Clear filters</a>
-      </form>
-      <p aria-live="polite">{orgs.totalDocs} found</p>
+      <DetailHero
+        tagline="the people behind it all"
+        title="Organisations"
+        intro="Choirs, bands, theatre companies, heritage societies and community groups that make Bognor's cultural life happen."
+        image="/brand/explore/organisations.jpg"
+      >
+        <form className="filters filters--hero" role="search" aria-label="Filter organisations">
+          <label>Name or activity<input name="q" type="search" defaultValue={sp.q} placeholder="e.g. choir, history" /></label>
+          <label>
+            Type
+            <select name="type" defaultValue={sp.type ?? ''}>
+              <option value="">All types</option>
+              {types.docs.map((t) => <option key={t.id} value={t.slug ?? ''}>{t.name}</option>)}
+            </select>
+          </label>
+          <button type="submit"><Icon name="people" size={18} /> Show organisations</button>
+        </form>
+      </DetailHero>
+
+      <nav className="quickfilters" aria-label="Organisation types">
+        <ul>
+          <li><Link href="/organisations" aria-current={!sp.type ? 'page' : undefined}>All</Link></li>
+          {types.docs.map((t) => (
+            <li key={t.id}><Link href={`/organisations?type=${t.slug}`} aria-current={sp.type === t.slug ? 'page' : undefined}>{t.name}</Link></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="results-bar">
+        <p aria-live="polite"><strong>{orgs.totalDocs}</strong> {orgs.totalDocs === 1 ? 'organisation' : 'organisations'}{filtered ? ' match your search' : ''}</p>
+        {filtered && <Link href="/organisations" className="results-bar__clear">Clear filters</Link>}
+      </div>
       {orgs.docs.length ? (
-        <div className="grid">
-          {orgs.docs.map((o) => {
-            const logo = mediaUrl(o.logo, 'thumbnail')
-            return (
-              <article className="card" key={o.id}>
-                <div className="card__body">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {logo && <img src={logo} alt="" width={80} height={60} style={{ objectFit: 'contain', marginBottom: 8 }} />}
-                  <p className="card__eyebrow">{(o.organisationType ?? []).map(relName).filter(Boolean).join(' · ')}</p>
-                  <h2 className="card__title"><Link href={`/organisations/${o.slug}`}>{o.name}</Link></h2>
-                  {o.shortDescription && <p className="card__meta">{o.shortDescription}</p>}
-                </div>
-              </article>
-            )
-          })}
-        </div>
+        <div className="grid grid--3">{orgs.docs.map((o) => <OrganisationCard key={o.id} o={o} />)}</div>
       ) : (
-        <p className="empty">No organisations match those filters.</p>
+        <div className="empty empty--big">
+          <h2>No organisations match</h2>
+          <p>Try a different word, or <Link href="/organisations">see them all</Link>.</p>
+        </div>
       )}
+      <aside className="cta-band">
+        <div>
+          <h2>Part of a local group?</h2>
+          <p>Join BAM to get your organisation listed and share your events with the town.</p>
+        </div>
+        <div className="cta-row">
+          <Link className="button" href="/membership">Join BAM</Link>
+        </div>
+      </aside>
     </>
   )
 }

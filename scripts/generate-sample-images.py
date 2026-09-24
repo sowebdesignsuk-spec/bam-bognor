@@ -371,6 +371,31 @@ def scene_news(W, H):
     return im
 
 
+def scene_contact(W, H):
+    im = gradient(W, H, (150, 215, 240), (235, 248, 252)); d = ImageDraw.Draw(im)
+    sun(d, W * 0.82, H * 0.2, 55 * S)
+    waves(d, W, H, H * 0.68, [BRAND, SEA, NAVY], amp=12 * S)
+    d.rectangle([0, H * 0.62, W, H * 0.7], fill=(235, 215, 170))
+    # postbox
+    px, py = W * 0.36, H * 0.66
+    d.rounded_rectangle([px - 80 * S, py - 330 * S, px + 80 * S, py], radius=30 * S, fill=(200, 40, 45))
+    d.pieslice([px - 80 * S, py - 400 * S, px + 80 * S, py - 260 * S], 180, 360, fill=(200, 40, 45))
+    d.rectangle([px - 95 * S, py - 335 * S, px + 95 * S, py - 315 * S], fill=(160, 25, 30))
+    d.rounded_rectangle([px - 50 * S, py - 280 * S, px + 50 * S, py - 262 * S], radius=6 * S, fill=(40, 20, 20))
+    d.rectangle([px - 95 * S, py - 12 * S, px + 95 * S, py + 8 * S], fill=(160, 25, 30))
+    d.ellipse([px - 26 * S, py - 230 * S, px + 26 * S, py - 178 * S], fill=SUN)
+    # flying letters
+    for (x, y, a) in [(0.6, 0.3, -12), (0.72, 0.42, 8), (0.5, 0.18, 4)]:
+        env = Image.new('RGBA', (int(150 * S), int(100 * S)), (0, 0, 0, 0)); de = ImageDraw.Draw(env)
+        de.rectangle([0, 0, 150 * S - 1, 100 * S - 1], fill=WHITE, outline=NAVY, width=3 * S)
+        de.line([(0, 0), (75 * S, 55 * S), (150 * S, 0)], fill=NAVY, width=3 * S)
+        env = env.rotate(a, expand=True, resample=Image.BICUBIC)
+        im.paste(env, (int(W * x), int(H * y)), env)
+    for gx, gy in [(0.2, 0.2), (0.28, 0.14)]:
+        gull(d, W * gx, H * gy, 24 * S, colour=NAVY)
+    return im
+
+
 EVENT_SCENES = {
     'jazz-pier': scene_jazz, 'open-mic': scene_openmic, 'choir': scene_choir, 'heritage-walk': scene_heritage,
     'exhibition': scene_exhibition, 'theatre': scene_theatre, 'family-art': scene_familyart, 'folk': scene_folk,
@@ -378,6 +403,7 @@ EVENT_SCENES = {
 }
 EXPLORE_SCENES = {
     'whats-on': scene_jazz, 'venues': scene_venue, 'organisations': scene_orgs, 'membership': scene_membership, 'news': scene_news,
+    'contact': scene_contact, 'about': scene_welcome,
 }
 
 if __name__ == '__main__':
