@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: { default: 'Bognor Arts & Music (BAM)', template: '%s | Bognor Arts & Music' },
   description: 'Discover arts, music, heritage and community activity in Bognor Regis.',
-  openGraph: { siteName: 'Bognor Arts & Music', images: ['/brand/bam-logo-512.png'], locale: 'en_GB', type: 'website' },
+  openGraph: { siteName: 'Bognor Arts & Music', images: [{ url: '/brand/og-default.jpg', width: 1200, height: 630 }], locale: 'en_GB', type: 'website' },
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbf8f2' },
-    { media: '(prefers-color-scheme: dark)', color: '#101213' },
+    { media: '(prefers-color-scheme: light)', color: '#f8fbfc' },
+    { media: '(prefers-color-scheme: dark)', color: '#08171f' },
   ],
 }
 
@@ -71,7 +71,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <WaveDivider className="site-footer__wave" fill="var(--ink)" />
           <div className="wrap site-footer__inner">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/bam-logo-256.png" alt="Bognor Arts and Music logo" width={96} height={96} />
+            <img src="/brand/bam-art-white.png" alt="Bognor Arts and Music logo" width={140} height={140} />
             <div>
               <h2>{siteName.toLowerCase()}</h2>
               <p>Bringing together the artists, musicians, venues and community groups of Bognor Regis.</p>

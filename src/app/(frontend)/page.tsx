@@ -46,7 +46,7 @@ export default async function HomePage() {
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero__logo" src="/brand/bam-logo-512.webp" alt="" width={300} height={300} />
+          <img className="hero__logo" src="/brand/bam-art-white.webp" alt="" width={360} height={360} />
         </div>
         <WaveDivider className="hero-wave" />
       </section>
