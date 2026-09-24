@@ -6,7 +6,13 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
+const indexing = process.env.SITE_INDEXING === 'true' && process.env.VERCEL_ENV !== 'preview'
+
 const nextConfig: NextConfig = {
+  // Belt and braces with robots.txt: tell search engines not to index anything until launch.
+  async headers() {
+    return indexing ? [] : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+  },
   images: {
     localPatterns: [
       {

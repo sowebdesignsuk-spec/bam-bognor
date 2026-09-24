@@ -65,6 +65,7 @@ tests/int/       integration tests
 1. Import the repo into BAM's Vercel team (framework: Next.js). `vercel.json` sets the build to `pnpm run ci`.
 2. Storage → add **Neon Postgres** (London) and **Blob**, connected to the project.
 3. Env vars: `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL` (+ Resend vars when ready).
+   Search engines are blocked until `SITE_INDEXING=true` is set in Production. Do this at launch, then redeploy.
 4. Deploy. Migrations run automatically. Then visit `/admin` to create the first administrator.
 
 ## Continuous integration
