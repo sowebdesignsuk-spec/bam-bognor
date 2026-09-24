@@ -32,10 +32,17 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' | BAM admin' },
+    meta: {
+      titleSuffix: ' | BAM admin',
+      icons: [{ rel: 'icon', type: 'image/png', url: '/brand/bam-logo-128.png' }],
+    },
     importMap: { baseDir: path.resolve(dirname) },
     components: {
       beforeDashboard: ['/components/admin/ReviewQueue#ReviewQueue'],
+      graphics: {
+        Logo: '/components/admin/Brand#AdminLogo',
+        Icon: '/components/admin/Brand#AdminIcon',
+      },
     },
   },
   collections: [

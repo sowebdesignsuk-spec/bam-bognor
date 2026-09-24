@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { EventCard } from '@/components/EventCard'
+import { WaveDivider, WaveUnderline } from '@/components/Wave'
 import { formatDate, getPayloadClient, getUpcomingEvents } from '@/lib/site'
 
 export const revalidate = 300
@@ -17,35 +18,42 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="hero">
-        {/* Placeholder copy: BAM to supply the final introduction (spec s4). */}
-        <h1>Arts, music, heritage and community in Bognor Regis</h1>
-        <p className="lede">
-          Bognor Arts &amp; Music (BAM) brings together the town&apos;s artists, musicians, venues and community groups in one place.
-        </p>
-        <form action="/whats-on" className="filters" role="search" aria-label="Find events">
-          <label>
-            What are you looking for?
-            <input name="q" type="search" placeholder="e.g. jazz, open mic, exhibition" />
-          </label>
-          <label>
-            Category
-            <select name="category" defaultValue="">
-              <option value="">All categories</option>
-              {categories.docs.map((c) => <option key={c.id} value={c.slug ?? ''}>{c.name}</option>)}
-            </select>
-          </label>
-          <button type="submit">Find events</button>
-        </form>
-        <div className="cta-row">
-          <Link className="button" href="/membership">Join BAM</Link>
-          <Link className="button button--ghost" href="/members">Submit an event (members)</Link>
+      <section className="hero bleed" aria-labelledby="hero-title">
+        <div className="hero__grid">
+          <div>
+            {/* Placeholder copy: BAM to supply the final introduction (spec s4). */}
+            <h1 id="hero-title">Arts, music, heritage &amp; community in Bognor Regis</h1>
+            <p className="lede">
+              Bognor Arts &amp; Music brings together the town&apos;s artists, musicians, venues and community groups, so there&apos;s always something on.
+            </p>
+            <form action="/whats-on" className="filters" role="search" aria-label="Find events">
+              <label>
+                What are you looking for?
+                <input name="q" type="search" placeholder="e.g. jazz, open mic, exhibition" />
+              </label>
+              <label>
+                Category
+                <select name="category" defaultValue="">
+                  <option value="">All categories</option>
+                  {categories.docs.map((c) => <option key={c.id} value={c.slug ?? ''}>{c.name}</option>)}
+                </select>
+              </label>
+              <button type="submit">Find events</button>
+            </form>
+            <div className="cta-row">
+              <Link className="button" href="/membership">Join BAM</Link>
+              <Link className="button button--ghost" href="/members">Submit an event</Link>
+            </div>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero__logo" src="/brand/bam-logo-512.webp" alt="" width={300} height={300} />
         </div>
+        <WaveDivider className="hero-wave" />
       </section>
 
       <section className="section" aria-labelledby="coming-up">
         <div className="section__head">
-          <h2 id="coming-up">Coming up</h2>
+          <h2 id="coming-up">Coming up<WaveUnderline className="underline" /></h2>
           <Link href="/whats-on">See all events</Link>
         </div>
         {highlight.length ? (
@@ -55,20 +63,20 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="section" aria-labelledby="explore">
-        <h2 id="explore">Explore</h2>
-        <ul className="inline-list">
-          <li><Link className="button button--ghost" href="/whats-on">What&apos;s On</Link></li>
-          <li><Link className="button button--ghost" href="/venues">Venues</Link></li>
-          <li><Link className="button button--ghost" href="/organisations">Organisations</Link></li>
-          <li><Link className="button button--ghost" href="/membership">Membership</Link></li>
-          <li><Link className="button button--ghost" href="/news">News</Link></li>
+      <section className="section section--sand bleed" aria-labelledby="explore">
+        <div className="section__head"><h2 id="explore">Explore BAM<WaveUnderline className="underline" /></h2></div>
+        <ul className="explore">
+          <li><Link href="/whats-on">What&apos;s On<span>Gigs, shows, exhibitions &amp; more</span></Link></li>
+          <li><Link href="/venues">Venues<span>Find a space for your event</span></Link></li>
+          <li><Link href="/organisations">Organisations<span>Local groups &amp; societies</span></Link></li>
+          <li><Link href="/membership">Membership<span>Join the BAM community</span></Link></li>
+          <li><Link href="/news">News<span>Stories from around town</span></Link></li>
         </ul>
       </section>
 
       <section className="section" aria-labelledby="latest-news">
         <div className="section__head">
-          <h2 id="latest-news">Latest news</h2>
+          <h2 id="latest-news">Latest news<WaveUnderline className="underline" /></h2>
           <Link href="/news">All news</Link>
         </div>
         {news.docs.length ? (
@@ -89,7 +97,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section" aria-labelledby="newsletter">
-        <h2 id="newsletter">Get the newsletter</h2>
+        <div className="section__head"><h2 id="newsletter">Get the newsletter<WaveUnderline className="underline" /></h2></div>
         {/* Wired to Brevo (double opt-in) in the build phase. */}
         <p className="empty">Newsletter sign-up coming soon.</p>
       </section>
