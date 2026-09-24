@@ -73,17 +73,17 @@ const STARTER = {
 
 /* ---------------- sample content (removable) ---------------- */
 export const SAMPLE_VENUES = [
-  { key: 'pier', name: 'The Pier Pavilion', type: 'Theatre', capacity: 320, area: 'Seafront', line1: '1 Promenade Walk', postcode: 'PO21 1AA',
+  { key: 'pier', image: 'jazz-pier', name: 'The Pier Pavilion', type: 'Theatre', capacity: 320, area: 'Seafront', line1: '1 Promenade Walk', postcode: 'PO21 1AA',
     facilities: ['Stage', 'PA system', 'Stage lighting', 'Bar', 'Green room'], access: ['Step-free access', 'Accessible toilet', 'Hearing loop', 'Wheelchair spaces'],
     parking: 'Pay and display car park 200m along the seafront.', transport: '10-minute walk from Bognor Regis station.' },
-  { key: 'hall', name: 'St Clement’s Hall', type: 'Church / Hall', capacity: 140, area: 'Town Centre', line1: '12 Chapel Street', postcode: 'PO21 1BB',
+  { key: 'hall', image: 'venue', name: 'St Clement’s Hall', type: 'Church / Hall', capacity: 140, area: 'Town Centre', line1: '12 Chapel Street', postcode: 'PO21 1BB',
     facilities: ['Piano', 'Kitchen', 'Projector'], access: ['Step-free access', 'Accessible toilet'],
     parking: 'On-street parking nearby.', transport: 'Bus stops on the High Street, 2 minutes away.' },
-  { key: 'cafe', name: 'Driftwood Arts Café', type: 'Café', capacity: 45, area: 'Town Centre', line1: '5 Arcade Lane', postcode: 'PO21 1CC',
+  { key: 'cafe', image: 'exhibition', name: 'Driftwood Arts Café', type: 'Café', capacity: 45, area: 'Town Centre', line1: '5 Arcade Lane', postcode: 'PO21 1CC',
     facilities: ['Bar', 'PA system'], access: ['Assistance dogs welcome'], parking: 'Town centre car parks.', transport: '5-minute walk from the station.' },
-  { key: 'anchor', name: 'The Anchor Inn', type: 'Pub / Bar', capacity: 90, area: 'Felpham', line1: '40 Harbour Road', postcode: 'PO22 7AA',
+  { key: 'anchor', image: 'folk', name: 'The Anchor Inn', type: 'Pub / Bar', capacity: 90, area: 'Felpham', line1: '40 Harbour Road', postcode: 'PO22 7AA',
     facilities: ['Stage', 'PA system', 'Bar'], access: ['Step-free access'], parking: 'Small car park at the rear.', transport: 'Bus route 700 stops outside.' },
-  { key: 'gardens', name: 'Hotham Green Bandstand', type: 'Outdoor Space', capacity: 500, area: 'Town Centre', line1: 'Hotham Green', postcode: 'PO21 1DD',
+  { key: 'gardens', image: 'brass', name: 'Hotham Green Bandstand', type: 'Outdoor Space', capacity: 500, area: 'Town Centre', line1: 'Hotham Green', postcode: 'PO21 1DD',
     facilities: ['Stage'], access: ['Step-free access', 'Wheelchair spaces', 'Accessible parking'], parking: 'Blue badge bays at the park entrance.', transport: 'Short walk from the town centre.' },
 ]
 
@@ -191,14 +191,20 @@ export async function seedDatabase(
   // Venues
   const venueIds: Record<string, number> = {}
   for (const v of SAMPLE_VENUES) {
-    venueIds[v.key] = (await ensure('venues', { name: { equals: v.name } }, {
+    const venueImg = await mediaFor(v.image)
+    const venueDoc = await ensure('venues', { name: { equals: v.name } }, {
+      images: venueImg ? [venueImg] : undefined,
       name: v.name, _status: 'published', venueType: [id('venue-types', v.type)], capacity: v.capacity, area: v.area,
       address: { line1: v.line1, town: 'Bognor Regis', postcode: v.postcode },
-      description: lexical(`${v.name} is a ${v.type.toLowerCase()} in ${v.area === 'Felpham' ? 'Felpham' : `Bognor Regis (${v.area.toLowerCase()})`}.`, SAMPLE_NOTE),
+      description: lexical(`${v.name} is ${/^[aeiou]/i.test(v.type) ? 'an' : 'a'} ${v.type.toLowerCase()} in ${v.area === 'Felpham' ? 'Felpham' : `Bognor Regis (${v.area.toLowerCase()})`}.`, SAMPLE_NOTE),
       facilities: v.facilities.map((f) => id('facilities', f)),
       accessibilityFeatures: v.access.map((a) => id('accessibility-features', a)),
       parking: v.parking, publicTransport: v.transport,
-    })).id
+    })
+    venueIds[v.key] = venueDoc.id
+    if (venueImg && !(venueDoc.images ?? []).length) {
+      await payload.update({ collection: 'venues', id: venueDoc.id, data: { images: [venueImg], _status: 'published' } as any, overrideAccess: true, context: ctx })
+    }
   }
 
   // Organisations

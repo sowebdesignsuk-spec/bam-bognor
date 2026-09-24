@@ -3,9 +3,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
-import type { Event, Venue } from '@/payload-types'
+import { DetailHero, type Chip } from '@/components/DetailHero'
+import { EventCard } from '@/components/EventCard'
+import { Icon } from '@/components/Icons'
+import { WaveUnderline } from '@/components/Wave'
+import type { Event, Organisation, Venue } from '@/payload-types'
 import { describeRecurrence } from '@/lib/recurrence'
-import { directionsUrl, formatAddress, formatDate, formatTime, getPayloadClient, mediaUrl, nextOccurrence, relName } from '@/lib/site'
+import { directionsUrl, formatAddress, formatDate, formatTime, getPayloadClient, getUpcomingEvents, mediaUrl, nextOccurrence, relName } from '@/lib/site'
 
 export const revalidate = 300
 
@@ -26,16 +30,40 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
+const ageLabel: Record<string, string> = { all: 'All ages', family: 'Families & children', '12': 'Ages 12+', '16': 'Ages 16+', '18': 'Over 18s only' }
+const toGCal = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+
 export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {
   const ev = await getEvent((await params).slug)
   if (!ev) notFound()
 
   const venue = ev.venue && typeof ev.venue === 'object' ? (ev.venue as Venue) : null
+  const org = ev.organisation && typeof ev.organisation === 'object' ? (ev.organisation as Organisation) : null
   const next = nextOccurrence(ev) ?? new Date(ev.startDateTime)
   const end = ev.endDateTime ? new Date(new Date(ev.endDateTime).getTime() - new Date(ev.startDateTime).getTime() + next.getTime()) : null
   const repeats = describeRecurrence(new Date(ev.startDateTime), ev.recurrence as any)
   const poster = mediaUrl(ev.poster, 'poster')
+  const cats = (ev.categories ?? []).map(relName).filter(Boolean) as string[]
+  const price = ev.price?.isFree ? 'Free' : ev.price?.priceText || null
+  const isPast = ev.listUntil ? new Date(ev.listUntil) < new Date() : false
   const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.title)}&dates=${toGCal(next)}/${toGCal(end ?? next)}${venue ? `&location=${encodeURIComponent(`${venue.name}, ${formatAddress(venue)}`)}` : ''}`
+
+  // "You might also like": same category first, topped up with other upcoming events.
+  const firstCat = (ev.categories ?? []).find((c) => typeof c === 'object') as any
+  const [sameCat, anyUpcoming] = await Promise.all([
+    firstCat?.slug ? getUpcomingEvents({ category: firstCat.slug, limit: 8 }) : Promise.resolve([]),
+    getUpcomingEvents({ limit: 8 }),
+  ])
+  const related = [...sameCat, ...anyUpcoming]
+    .filter((x, i, arr) => x.ev.id !== ev.id && arr.findIndex((y) => y.ev.id === x.ev.id) === i)
+    .slice(0, 4)
+
+  const chips: Chip[] = [
+    { icon: 'calendar', text: <time dateTime={next.toISOString()}>{formatDate(next)}</time> },
+    { icon: 'clock', text: <>{formatTime(next)}{end && ` – ${formatTime(end)}`}</> },
+  ]
+  if (venue) chips.push({ icon: 'pin', text: venue.name })
+  if (price) chips.push({ icon: 'ticket', text: price })
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -50,7 +78,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
     location: venue
       ? { '@type': 'Place', name: venue.name, address: { '@type': 'PostalAddress', streetAddress: venue.address?.line1, addressLocality: venue.address?.town, postalCode: venue.address?.postcode, addressCountry: 'GB' } }
       : undefined,
-    organizer: relName(ev.organisation) ? { '@type': 'Organization', name: relName(ev.organisation) } : undefined,
+    organizer: org ? { '@type': 'Organization', name: org.name } : undefined,
     offers: ev.bookingUrl ? { '@type': 'Offer', url: ev.bookingUrl, price: ev.price?.isFree ? 0 : undefined, priceCurrency: 'GBP' } : undefined,
     isAccessibleForFree: ev.price?.isFree || undefined,
   }
@@ -58,56 +86,120 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <p><Link href="/whats-on">← All events</Link></p>
-      <h1>{ev.title}</h1>
-      {ev.summary && <p className="lede">{ev.summary}</p>}
-      <div className="detail">
-        <div>
-          {poster && (
-            // Poster is decorative here: its information is repeated in the description (accessibility requirement).
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={poster} alt={typeof ev.poster === 'object' ? ev.poster?.alt ?? '' : ''} style={{ borderRadius: 10, marginBottom: 16 }} />
-          )}
+      <DetailHero
+        back={{ href: '/whats-on', label: "All events" }}
+        eyebrow={cats}
+        title={ev.title}
+        intro={ev.summary}
+        chips={chips}
+        image={poster}
+        imageAlt={typeof ev.poster === 'object' ? ev.poster?.alt ?? '' : ''}
+        actions={
+          <>
+            {ev.bookingUrl && (
+              <a className="button" href={ev.bookingUrl} target="_blank" rel="noopener noreferrer">
+                <Icon name="ticket" size={18} /> Book / more info<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            )}
+            <a className="button button--ghost" href={`/whats-on/${ev.slug}/ics`}>
+              <Icon name="calendar" size={18} /> Add to calendar
+            </a>
+          </>
+        }
+      />
+
+      {isPast && <p className="notice">This event has finished.</p>}
+
+      <div className="dbody">
+        <div className="dbody__main prose">
+          <h2 className="dbody__heading">About this event<WaveUnderline className="underline" /></h2>
           <RichText data={ev.description as any} />
-          {ev.accessibilityInfo && (<><h2>Accessibility</h2><p>{ev.accessibilityInfo}</p></>)}
-          {ev.otherInfo && (<><h2>Other information</h2><p>{ev.otherInfo}</p></>)}
+          {ev.accessibilityInfo && (
+            <div className="callout">
+              <h3><Icon name="access" /> Accessibility</h3>
+              <p>{ev.accessibilityInfo}</p>
+            </div>
+          )}
+          {ev.otherInfo && (
+            <>
+              <h3>Good to know</h3>
+              <p>{ev.otherInfo}</p>
+            </>
+          )}
         </div>
-        <aside className="facts" aria-label="Event details">
-          <dl>
-            <dt>When</dt>
-            <dd>
-              <time dateTime={next.toISOString()}>{formatDate(next)}, {formatTime(next)}</time>
-              {end && <> to {formatTime(end)}</>}
-              {repeats && <><br />Repeats {repeats}</>}
-            </dd>
+
+        <aside className="infocard" aria-label="Event details">
+          <h2 className="infocard__title">Event details</h2>
+          <dl className="infolist">
+            <div>
+              <dt><Icon name="calendar" /> When</dt>
+              <dd>
+                <time dateTime={next.toISOString()}>{formatDate(next)}</time>
+                <br />
+                {formatTime(next)}{end && ` – ${formatTime(end)}`}
+                {repeats && <span className="infolist__note"><Icon name="repeat" size={16} /> {repeats}</span>}
+              </dd>
+            </div>
             {venue && (
-              <>
-                <dt>Where</dt>
+              <div>
+                <dt><Icon name="pin" /> Where</dt>
                 <dd>
-                  <Link href={`/venues/${venue.slug}`}>{venue.name}</Link><br />
-                  {formatAddress(venue)}<br />
-                  <a href={directionsUrl(venue)} target="_blank" rel="noopener noreferrer">Get directions<span className="visually-hidden"> (opens Google Maps in a new tab)</span></a>
+                  <Link href={`/venues/${venue.slug}`}>{venue.name}</Link>
+                  <br />
+                  {formatAddress(venue)}
                 </dd>
-              </>
+              </div>
             )}
-            <dt>Price</dt>
-            <dd>{ev.price?.isFree ? 'Free' : ev.price?.priceText || 'See booking details'}</dd>
-            {ev.ageGroup && (<><dt>Suitable for</dt><dd>{ageLabel[ev.ageGroup]}</dd></>)}
-            {relName(ev.organisation) && typeof ev.organisation === 'object' && (
-              <><dt>Organised by</dt><dd><Link href={`/organisations/${ev.organisation!.slug}`}>{relName(ev.organisation)}</Link></dd></>
+            <div>
+              <dt><Icon name="ticket" /> Price</dt>
+              <dd>{price || 'See booking details'}</dd>
+            </div>
+            {ev.ageGroup && (
+              <div>
+                <dt><Icon name="people" /> Suitable for</dt>
+                <dd>{ageLabel[ev.ageGroup]}</dd>
+              </div>
             )}
-            {ev.bookingContact && (<><dt>Booking / contact</dt><dd>{ev.bookingContact}</dd></>)}
+            {org && (
+              <div>
+                <dt><Icon name="star" /> Organised by</dt>
+                <dd><Link href={`/organisations/${org.slug}`}>{org.name}</Link></dd>
+              </div>
+            )}
+            {ev.bookingContact && (
+              <div>
+                <dt><Icon name="phone" /> Booking &amp; contact</dt>
+                <dd>{ev.bookingContact}</dd>
+              </div>
+            )}
           </dl>
-          {ev.bookingUrl && <p><a className="button" href={ev.bookingUrl} target="_blank" rel="noopener noreferrer">Book / more info<span className="visually-hidden"> (opens in a new tab)</span></a></p>}
-          <p>
-            <a href={`/whats-on/${ev.slug}/ics`}>Add to calendar (.ics)</a><br />
-            <a href={gcal} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
-          </p>
+          <div className="infocard__actions">
+            {ev.bookingUrl && (
+              <a className="button" href={ev.bookingUrl} target="_blank" rel="noopener noreferrer">
+                Book / more info<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            )}
+            {venue && (
+              <a className="button button--ghost" href={directionsUrl(venue)} target="_blank" rel="noopener noreferrer">
+                <Icon name="pin" size={18} /> Get directions<span className="visually-hidden"> (opens Google Maps in a new tab)</span>
+              </a>
+            )}
+            <a className="infocard__link" href={gcal} target="_blank" rel="noopener noreferrer">
+              Add to Google Calendar<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
         </aside>
       </div>
+
+      {related.length > 0 && (
+        <section className="section" aria-labelledby="related">
+          <div className="section__head">
+            <h2 id="related">You might also like<WaveUnderline className="underline" /></h2>
+            <Link href="/whats-on">See all events</Link>
+          </div>
+          <div className="grid grid--4">{related.map(({ ev: e, next: n }) => <EventCard key={e.id} ev={e} next={n} />)}</div>
+        </section>
+      )}
     </article>
   )
 }
-
-const ageLabel: Record<string, string> = { all: 'All ages', family: 'Families and children', '12': 'Ages 12+', '16': 'Ages 16+', '18': 'Over 18s only' }
-const toGCal = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')

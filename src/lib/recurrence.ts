@@ -73,8 +73,23 @@ export function computeListUntil(start: Date, end: Date | null, rec?: Recurrence
   return new Date(last.getTime() + duration)
 }
 
+const PATTERN_TEXT: Record<string, string> = {
+  weekly: 'Every week',
+  fortnightly: 'Every two weeks',
+  monthly_date: 'Every month',
+  monthly_weekday: 'Monthly',
+}
+const ORDINAL = ['first', 'second', 'third', 'fourth', 'last']
+const DAY = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'Europe/London' })
+const UNTIL = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+
+/** Plain British-English summary, e.g. "Every week until 23 December 2026". */
 export function describeRecurrence(start: Date, rec?: RecurrenceInput | null): string | null {
-  const set = buildRuleSet(start, rec)
-  if (!set) return null
-  return set.rrules()[0]?.toText() ?? null
+  if (!buildRuleSet(start, rec) || !rec?.frequency || !rec.until) return null
+  let text = PATTERN_TEXT[rec.frequency] ?? 'Repeats'
+  if (rec.frequency === 'monthly_weekday') {
+    const nth = Math.ceil(start.getDate() / 7)
+    text = `Monthly on the ${ORDINAL[Math.min(nth, 5) - 1]} ${DAY.format(start)}`
+  }
+  return `${text} until ${UNTIL.format(new Date(rec.until))}`
 }
