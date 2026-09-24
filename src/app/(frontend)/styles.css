@@ -81,7 +81,11 @@ h1 { font-size: clamp(2.1rem, 5.4vw, 3.5rem); font-weight: 700; margin: 0.3em 0;
 h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 650; margin: 1.2em 0 0.5em; }
 h3 { font-size: 1.2rem; font-weight: 650; }
 .script { font-family: var(--font-script); font-weight: 400; letter-spacing: 0.01em; }
-.hero__eyebrow { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; line-height: 1; transform: rotate(-2deg); transform-origin: left; }
+.hero__eyebrow {
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 0; line-height: 1; transform: rotate(-2deg); transform-origin: left;
+  /* Decorative (aria-hidden): white with a soft navy shadow for legibility on the logo blue */
+  color: #fff !important; text-shadow: 0 2px 0 rgb(11 42 63 / 45%), 0 0 12px rgb(11 42 63 / 25%);
+}
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 16px; }
 @media (min-width: 700px) { .wrap { padding: 0 28px; } }
@@ -290,3 +294,60 @@ button:hover, .button:hover { background: var(--sun-hover); border-color: var(--
 
 .inline-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; }
 .prose { max-width: 72ch; }
+
+/* ---------- Explore BAM: seaside postcards ---------- */
+.postcards-section .section__head { align-items: center; }
+.postcards-section__tag { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--sea); transform: rotate(-3deg); }
+.postcards {
+  list-style: none; margin: 8px 0 0; padding: 12px 0 8px;
+  display: grid; gap: 28px 22px; grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+@media (max-width: 1100px) { .postcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) and (min-width: 561px) { .postcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .postcard:last-child { grid-column: 1 / -1; } }
+.postcard { --tilt: -2deg; }
+.postcard:nth-child(2) { --tilt: 1.6deg; }
+.postcard:nth-child(3) { --tilt: -1deg; }
+.postcard:nth-child(4) { --tilt: 2.2deg; }
+.postcard:nth-child(5) { --tilt: -1.6deg; }
+.postcard__link {
+  position: relative; display: flex; flex-direction: column; height: 100%;
+  background: #fff; color: var(--navy); text-decoration: none; padding: 10px 10px 16px; border-radius: 6px;
+  box-shadow: 0 2px 4px rgb(11 42 63 / 10%), 0 12px 28px rgb(11 42 63 / 14%);
+  transform: rotate(var(--tilt)); transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.postcard__link:hover, .postcard__link:focus-visible {
+  transform: rotate(0deg) translateY(-6px) scale(1.02); color: var(--navy);
+  box-shadow: 0 4px 8px rgb(11 42 63 / 12%), 0 22px 40px rgb(11 42 63 / 20%);
+}
+.postcard__img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; }
+/* Stamp: white stamp with dotted "perforated" edge and the BAM logo */
+.postcard__stamp {
+  position: absolute; top: 18px; right: 18px; width: 56px; height: 64px; display: grid; place-items: center;
+  background: #fff; border: 3px dotted #fff; outline: 2px solid rgb(11 42 63 / 12%); outline-offset: -7px;
+  border-radius: 2px; transform: rotate(6deg); box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+}
+/* Postmark: wavy cancellation lines next to the stamp */
+.postcard__postmark {
+  position: absolute; top: 30px; right: 66px; width: 60px; height: 34px; opacity: 0.55; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 34'%3E%3Cg fill='none' stroke='%230b2a3f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 7c8-5 14 5 22 0s14-5 22 0 14 5 22 0'/%3E%3Cpath d='M2 17c8-5 14 5 22 0s14-5 22 0 14 5 22 0'/%3E%3Cpath d='M2 27c8-5 14 5 22 0s14-5 22 0 14 5 22 0'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.postcard__caption { display: block; padding: 12px 6px 0; }
+.postcard__title { display: block; font-family: var(--font-script); font-size: 1.7rem; line-height: 1; color: var(--navy); }
+.postcard__desc { display: block; margin-top: 6px; font-size: 0.95rem; color: var(--muted); border-top: 1.5px dashed var(--border); padding-top: 8px; }
+@media (max-width: 560px) {
+  .postcards { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+  .postcard__title { font-size: 1.45rem; }
+  .postcard__stamp { width: 44px; height: 50px; top: 14px; right: 14px; }
+  .postcard__stamp img { width: 32px; height: 32px; }
+  .postcard__postmark { display: none; }
+  .postcard:last-child { grid-column: 1 / -1; }
+  .postcard:last-child .postcard__img { aspect-ratio: 16 / 7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard__link, .postcard__link:hover, .postcard__link:focus-visible { transform: none; }
+}
+@media (prefers-color-scheme: dark) {
+  .postcard__link { background: #f4efe4; }
+  .postcard__stamp { background: #f4efe4; }
+  .postcard__desc { color: #4a5b66; border-top-color: #d6ccb8; }
+}

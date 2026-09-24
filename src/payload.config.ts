@@ -4,7 +4,6 @@ import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -23,6 +22,7 @@ import { taxonomies } from './collections/taxonomies'
 import { Users } from './collections/Users'
 import { Venues } from './collections/Venues'
 import { Navigation, SiteSettings } from './globals/SiteSettings'
+import { blobStorage } from './lib/blobStorage'
 import { migrations } from './migrations'
 import { deleteSampleContent, loadSampleContent } from './seed/endpoints'
 
@@ -120,10 +120,6 @@ export default buildConfig({
       formOverrides: { labels: { singular: 'Form', plural: 'Forms' }, admin: { group: 'Settings', description: 'Website forms such as the contact form. You can add or change the questions without a developer.', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') }, access: { read: () => true, create: staff, update: staff, delete: staff } },
       formSubmissionOverrides: { labels: { singular: 'Form response', plural: 'Form responses' }, admin: { group: 'Settings', description: 'Messages people have sent using the website forms.', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') } },
     }),
-    vercelBlobStorage({
-      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
-      collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN,
-    }),
+    blobStorage({ collections: ['media'] }),
   ],
 })

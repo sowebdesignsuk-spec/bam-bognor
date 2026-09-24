@@ -11,7 +11,7 @@ export default async function HomePage() {
   const [featured, upcoming, news, categories] = await Promise.all([
     getUpcomingEvents({ featured: true, limit: 4 }),
     getUpcomingEvents({ limit: 8 }),
-    payload.find({ collection: 'posts', sort: '-publishedAt', limit: 3, depth: 1, overrideAccess: false }),
+    payload.find({ collection: 'posts', sort: '-publishedAt', limit: 4, depth: 1, overrideAccess: false }),
     payload.find({ collection: 'event-categories', sort: 'name', limit: 20, depth: 0 }),
   ])
   // Four cards: featured events first, topped up with the next upcoming events.
@@ -24,7 +24,7 @@ export default async function HomePage() {
         <div className="hero__grid">
           <div>
             {/* Placeholder copy: BAM to supply the final introduction (spec s4). */}
-            <p className="script hero__eyebrow">what&apos;s on in bognor</p>
+            <p className="script hero__eyebrow" aria-hidden="true">what&apos;s on in bognor</p>
             <h1 id="hero-title">Arts, music, heritage &amp; community in Bognor Regis</h1>
             <p className="lede">
               Bognor Arts &amp; Music brings together the town&apos;s artists, musicians, venues and community groups, so there&apos;s always something on.
@@ -66,9 +66,14 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="section section--sand bleed" aria-labelledby="explore">
-        <div className="section__head"><h2 id="explore">Explore BAM<WaveUnderline className="underline" /></h2></div>
-        <ul className="explore">
+      <section className="section section--sand bleed postcards-section" aria-labelledby="explore">
+        <div className="section__head">
+          <h2 id="explore">
+            Explore BAM<WaveUnderline className="underline" />
+          </h2>
+          <p className="script postcards-section__tag" aria-hidden="true">wish you were here!</p>
+        </div>
+        <ul className="postcards">
           {[
             { href: '/whats-on', label: "What's On", desc: 'Gigs, shows, exhibitions & more', img: 'whats-on' },
             { href: '/venues', label: 'Venues', desc: 'Find a space for your event', img: 'venues' },
@@ -76,14 +81,19 @@ export default async function HomePage() {
             { href: '/membership', label: 'Membership', desc: 'Join the BAM community', img: 'membership' },
             { href: '/news', label: 'News', desc: 'Stories from around town', img: 'news' },
           ].map((t) => (
-            <li key={t.href}>
-              <Link href={t.href}>
+            <li key={t.href} className="postcard">
+              <Link href={t.href} className="postcard__link">
                 {/* Decorative illustration: the link text says where it goes. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/brand/explore/${t.img}.jpg`} alt="" width={800} height={500} loading="lazy" />
-                <span className="explore__text">
-                  {t.label}
-                  <span>{t.desc}</span>
+                <img className="postcard__img" src={`/brand/explore/${t.img}.jpg`} alt="" width={800} height={500} loading="lazy" />
+                <span className="postcard__stamp" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/brand/bam-logo-128.png" alt="" width={44} height={44} />
+                </span>
+                <span className="postcard__postmark" aria-hidden="true" />
+                <span className="postcard__caption">
+                  <span className="postcard__title">{t.label}</span>
+                  <span className="postcard__desc">{t.desc}</span>
                 </span>
               </Link>
             </li>
@@ -97,7 +107,7 @@ export default async function HomePage() {
           <Link href="/news">All news</Link>
         </div>
         {news.docs.length ? (
-          <div className="grid">
+          <div className="grid grid--4">
             {news.docs.map((p) => (
               <article className="card" key={p.id}>
                 {mediaUrl(p.heroImage, 'card') ? (
