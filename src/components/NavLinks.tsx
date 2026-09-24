@@ -64,7 +64,14 @@ export function HeaderNav({ links }: { links: NavLink[] }) {
         </nav>
         <form action="/search" role="search" className="header-search">
           <label htmlFor="site-q" className="visually-hidden">Search the site</label>
-          <input id="site-q" name="q" type="search" placeholder="Search BAM" />
+          <input id="site-q" name="q" type="search" placeholder="Search…" autoComplete="off" />
+          <button type="submit" className="header-search__btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span className="visually-hidden">Search</span>
+          </button>
         </form>
         <Link href="/members" className="menu-members">Member login</Link>
       </div>

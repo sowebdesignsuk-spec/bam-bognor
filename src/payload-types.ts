@@ -956,6 +956,8 @@ export interface Search {
   createdAt: string;
 }
 /**
+ * Website forms such as the contact form. You can add or change the questions without a developer.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forms".
  */
@@ -1126,6 +1128,8 @@ export interface Form {
   createdAt: string;
 }
 /**
+ * Messages people have sent using the website forms.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
  */

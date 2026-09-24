@@ -27,6 +27,40 @@ const inDays = (d: number, hour = 19, minute = 30) => {
 
 const SAMPLE_NOTE = 'This is a sample listing used to demonstrate the website.'
 
+/** Alt text for each sample illustration (original artwork in public/sample, see scripts/generate-sample-images.py). */
+export const SAMPLE_IMAGES: Record<string, string> = {
+  'jazz-pier': 'Illustration of a pier at night under a full moon, with music notes in the sky',
+  'open-mic': 'Illustration of a microphone on stage in a spotlight',
+  choir: 'Illustration of a choir singing in two rows',
+  'heritage-walk': 'Illustration of colourful seafront buildings beside the sea',
+  exhibition: 'Illustration of seaside paintings hanging in a gallery',
+  theatre: 'Illustration of a lighthouse on a theatre stage between red curtains',
+  'family-art': 'Illustration of a paint palette and brush surrounded by colourful paint splodges',
+  folk: 'Illustration of an acoustic guitar on a pub stage under fairy lights',
+  brass: 'Illustration of a brass band playing in a park bandstand on a sunny day',
+  talk: 'Illustration of historic seafront buildings at sunset',
+  jam: 'Illustration of piano keys with colourful music notes',
+  welcome: 'Illustration of a sunny beach with seagulls',
+  venue: 'Illustration of a venue building with a map pin',
+}
+
+/** Loads a sample image from disk (local) or from the site itself (Vercel, where /public is served by the CDN). */
+async function loadSampleImage(key: string, baseUrl?: string): Promise<Buffer | null> {
+  try {
+    const fs = await import('fs/promises')
+    const path = await import('path')
+    return await fs.readFile(path.join(process.cwd(), 'public', 'sample', `${key}.jpg`))
+  } catch {
+    if (!baseUrl) return null
+    try {
+      const res = await fetch(`${baseUrl}/sample/${key}.jpg`)
+      return res.ok ? Buffer.from(await res.arrayBuffer()) : null
+    } catch {
+      return null
+    }
+  }
+}
+
 /* ---------------- starter data (kept) ---------------- */
 const STARTER = {
   'event-categories': ['Music', 'Arts', 'Theatre', 'Heritage', 'Community', 'Family'],
@@ -60,27 +94,27 @@ export const SAMPLE_ORGS = [
   { key: 'jazz', name: 'Promenade Jazz Collective', type: 'Band / Ensemble', short: 'Local jazz musicians running regular gigs and jam sessions.', activities: 'Monthly jazz nights, open jam sessions, school workshops.' },
 ]
 
-type SampleEvent = { title: string; cats: string[]; start: [number, number, number]; end?: [number, number, number]; venue?: string; org?: string; price: { isFree?: boolean; priceText?: string }; summary: string; featured?: boolean; age?: string; weekly?: number }
+type SampleEvent = { image: string; title: string; cats: string[]; start: [number, number, number]; end?: [number, number, number]; venue?: string; org?: string; price: { isFree?: boolean; priceText?: string }; summary: string; featured?: boolean; age?: string; weekly?: number }
 export const SAMPLE_EVENTS: SampleEvent[] = [
-  { title: 'Jazz on the Pier', cats: ['Music'], start: [5, 19, 30], end: [5, 22, 30], venue: 'pier', org: 'jazz', price: { priceText: '£12 / £10 concessions' }, summary: 'An evening of swinging standards and new tunes by the sea.', featured: true },
-  { title: 'Open Mic at Driftwood', cats: ['Music', 'Community'], start: [2, 20, 0], end: [2, 23, 0], venue: 'cafe', price: { isFree: true }, summary: 'Weekly open mic: musicians, poets and comedians all welcome.', weekly: 90 },
-  { title: 'Seaside Voices Autumn Concert', cats: ['Music', 'Family'], start: [12, 15, 0], end: [12, 17, 0], venue: 'hall', org: 'choir', price: { priceText: '£6, under-16s free' }, summary: 'Songs for autumn from our community choir, with tea and cake.', age: 'all', featured: true },
-  { title: 'Hidden Bognor Heritage Walk', cats: ['Heritage'], start: [9, 10, 30], end: [9, 12, 0], org: 'heritage', price: { isFree: true }, summary: 'A guided stroll through the stories behind the seafront.', featured: true },
-  { title: 'Coastlines: Pop-up Exhibition', cats: ['Arts'], start: [20, 10, 0], end: [20, 17, 0], venue: 'cafe', price: { isFree: true }, summary: 'Paintings and prints of the Sussex coast by local artists.' },
-  { title: 'Tidewater Players: The Lighthouse Keeper', cats: ['Theatre'], start: [16, 19, 30], end: [16, 22, 0], venue: 'pier', org: 'theatre', price: { priceText: '£14' }, summary: 'A new comedy-drama about the last keeper of a Sussex lighthouse.', age: '12' },
-  { title: 'Family Art Morning', cats: ['Arts', 'Family'], start: [6, 10, 0], end: [6, 12, 0], venue: 'hall', price: { priceText: '£3 per child' }, summary: 'Messy painting and collage for children aged 4–11 and their grown-ups.', age: 'family' },
-  { title: 'Folk Session at The Anchor', cats: ['Music'], start: [4, 20, 0], end: [4, 23, 0], venue: 'anchor', price: { isFree: true }, summary: 'Bring an instrument or just come and listen.', weekly: 60 },
-  { title: 'Bandstand Brass Afternoon', cats: ['Music', 'Community'], start: [13, 14, 0], end: [13, 16, 0], venue: 'gardens', price: { isFree: true }, summary: 'Brass band favourites on Hotham Green. Bring a picnic.' },
-  { title: 'Talk: Bognor Before the Pier', cats: ['Heritage', 'Community'], start: [23, 19, 0], end: [23, 20, 30], venue: 'hall', org: 'heritage', price: { priceText: '£4, members free' }, summary: 'An illustrated talk on Bognor’s early days as a seaside resort.' },
-  { title: 'Jazz Jam Session', cats: ['Music'], start: [27, 20, 0], end: [27, 23, 0], venue: 'anchor', org: 'jazz', price: { isFree: true }, summary: 'Open jam with a house rhythm section. All levels welcome.' },
-  { title: 'Sample Past Event', cats: ['Arts'], start: [-10, 19, 0], venue: 'hall', price: { isFree: true }, summary: 'This event has finished and should not appear in listings.' },
+  { image: 'jazz-pier', title: 'Jazz on the Pier', cats: ['Music'], start: [5, 19, 30], end: [5, 22, 30], venue: 'pier', org: 'jazz', price: { priceText: '£12 / £10 concessions' }, summary: 'An evening of swinging standards and new tunes by the sea.', featured: true },
+  { image: 'open-mic', title: 'Open Mic at Driftwood', cats: ['Music', 'Community'], start: [2, 20, 0], end: [2, 23, 0], venue: 'cafe', price: { isFree: true }, summary: 'Weekly open mic: musicians, poets and comedians all welcome.', weekly: 90 },
+  { image: 'choir', title: 'Seaside Voices Autumn Concert', cats: ['Music', 'Family'], start: [12, 15, 0], end: [12, 17, 0], venue: 'hall', org: 'choir', price: { priceText: '£6, under-16s free' }, summary: 'Songs for autumn from our community choir, with tea and cake.', age: 'all', featured: true },
+  { image: 'heritage-walk', title: 'Hidden Bognor Heritage Walk', cats: ['Heritage'], start: [9, 10, 30], end: [9, 12, 0], org: 'heritage', price: { isFree: true }, summary: 'A guided stroll through the stories behind the seafront.', featured: true },
+  { image: 'exhibition', title: 'Coastlines: Pop-up Exhibition', cats: ['Arts'], start: [20, 10, 0], end: [20, 17, 0], venue: 'cafe', price: { isFree: true }, summary: 'Paintings and prints of the Sussex coast by local artists.' },
+  { image: 'theatre', title: 'Tidewater Players: The Lighthouse Keeper', cats: ['Theatre'], start: [16, 19, 30], end: [16, 22, 0], venue: 'pier', org: 'theatre', price: { priceText: '£14' }, summary: 'A new comedy-drama about the last keeper of a Sussex lighthouse.', age: '12' },
+  { image: 'family-art', title: 'Family Art Morning', cats: ['Arts', 'Family'], start: [6, 10, 0], end: [6, 12, 0], venue: 'hall', price: { priceText: '£3 per child' }, summary: 'Messy painting and collage for children aged 4–11 and their grown-ups.', age: 'family' },
+  { image: 'folk', title: 'Folk Session at The Anchor', cats: ['Music'], start: [4, 20, 0], end: [4, 23, 0], venue: 'anchor', price: { isFree: true }, summary: 'Bring an instrument or just come and listen.', weekly: 60 },
+  { image: 'brass', title: 'Bandstand Brass Afternoon', cats: ['Music', 'Community'], start: [13, 14, 0], end: [13, 16, 0], venue: 'gardens', price: { isFree: true }, summary: 'Brass band favourites on Hotham Green. Bring a picnic.' },
+  { image: 'talk', title: 'Talk: Bognor Before the Pier', cats: ['Heritage', 'Community'], start: [23, 19, 0], end: [23, 20, 30], venue: 'hall', org: 'heritage', price: { priceText: '£4, members free' }, summary: 'An illustrated talk on Bognor’s early days as a seaside resort.' },
+  { image: 'jam', title: 'Jazz Jam Session', cats: ['Music'], start: [27, 20, 0], end: [27, 23, 0], venue: 'anchor', org: 'jazz', price: { isFree: true }, summary: 'Open jam with a house rhythm section. All levels welcome.' },
+  { image: 'exhibition', title: 'Sample Past Event', cats: ['Arts'], start: [-10, 19, 0], venue: 'hall', price: { isFree: true }, summary: 'This event has finished and should not appear in listings.' },
 ]
 
 export const SAMPLE_POSTS = [
-  { title: 'Welcome to the new BAM website', cat: 'Announcements', excerpt: 'Everything happening in Bognor’s arts, music and community scene, in one place.' },
-  { title: 'Call for artists: Coastlines exhibition', cat: 'Calls for Participation', excerpt: 'We’re looking for local artists to take part in our autumn pop-up exhibition.' },
-  { title: 'Meet the Promenade Jazz Collective', cat: 'Interviews', excerpt: 'We chat to the musicians bringing live jazz back to the seafront.' },
-  { title: 'Venue survey: help us map Bognor’s spaces', cat: 'Project Updates', excerpt: 'Run a venue? Tell us about it so we can build the directory.' },
+  { image: 'welcome', title: 'Welcome to the new BAM website', cat: 'Announcements', excerpt: 'Everything happening in Bognor’s arts, music and community scene, in one place.' },
+  { image: 'exhibition', title: 'Call for artists: Coastlines exhibition', cat: 'Calls for Participation', excerpt: 'We’re looking for local artists to take part in our autumn pop-up exhibition.' },
+  { image: 'jazz-pier', title: 'Meet the Promenade Jazz Collective', cat: 'Interviews', excerpt: 'We chat to the musicians bringing live jazz back to the seafront.' },
+  { image: 'venue', title: 'Venue survey: help us map Bognor’s spaces', cat: 'Project Updates', excerpt: 'Run a venue? Tell us about it so we can build the directory.' },
 ]
 
 export const STARTER_PAGES: [string, string][] = [
@@ -88,9 +122,44 @@ export const STARTER_PAGES: [string, string][] = [
   ['Cookie policy', 'cookies'], ['Accessibility statement', 'accessibility'], ['Submission guidelines', 'submission-guidelines'],
 ]
 
-export async function seedDatabase(payload: Payload): Promise<{ created: number }> {
+export async function seedDatabase(
+  payload: Payload,
+  opts: { baseUrl?: string } = {},
+): Promise<{ created: number; images: number; imageError?: string }> {
   const ctx = { skipNotifications: true }
   let created = 0
+  let images = 0
+  let imageError: string | undefined
+
+  // One media record per sample illustration (file name prefixed "sample-" so it can be removed later).
+  const mediaIds: Record<string, number> = {}
+  const mediaFor = async (key: string): Promise<number | undefined> => {
+    if (imageError) return undefined
+    if (mediaIds[key]) return mediaIds[key]
+    const filename = `sample-${key}.jpg`
+    const existing = await payload.find({ collection: 'media', where: { filename: { like: `sample-${key}` } }, limit: 1, depth: 0, overrideAccess: true })
+    if (existing.docs[0]) return (mediaIds[key] = existing.docs[0].id as number)
+    const data = await loadSampleImage(key, opts.baseUrl)
+    if (!data) {
+      imageError = 'Sample images could not be read.'
+      return undefined
+    }
+    try {
+      const doc = await payload.create({
+        collection: 'media',
+        data: { alt: SAMPLE_IMAGES[key] ?? 'Sample illustration' },
+        file: { data, mimetype: 'image/jpeg', name: filename, size: data.length },
+        overrideAccess: true,
+        context: ctx,
+      })
+      images++
+      return (mediaIds[key] = doc.id as number)
+    } catch (err: any) {
+      imageError = `Images could not be uploaded (${err?.message ?? 'unknown error'}). Is image storage connected in Vercel?`
+      payload.logger.error({ err, msg: 'Sample image upload failed' })
+      return undefined
+    }
+  }
 
   async function ensure(collection: any, where: any, data: any): Promise<any> {
     const found = await payload.find({ collection, where, limit: 1, depth: 0, overrideAccess: true })
@@ -143,7 +212,9 @@ export async function seedDatabase(payload: Payload): Promise<{ created: number 
 
   // Events
   for (const e of SAMPLE_EVENTS) {
-    await ensure('events', { title: { equals: e.title } }, {
+    const poster = await mediaFor(e.image)
+    const ev = await ensure('events', { title: { equals: e.title } }, {
+      poster,
       title: e.title, status: 'published', summary: e.summary, featured: Boolean(e.featured),
       description: lexical(e.summary, SAMPLE_NOTE),
       categories: e.cats.map((c) => id('event-categories', c)),
@@ -152,14 +223,23 @@ export async function seedDatabase(payload: Payload): Promise<{ created: number 
       price: e.price, ageGroup: e.age,
       recurrence: e.weekly ? { frequency: 'weekly', until: inDays(e.weekly) } : undefined,
     })
+    // Sample events loaded before images existed: add the picture now.
+    if (poster && !ev.poster) {
+      await payload.update({ collection: 'events', id: ev.id, data: { poster }, overrideAccess: true, context: ctx })
+    }
   }
 
   // News
   for (const [i, p] of SAMPLE_POSTS.entries()) {
-    await ensure('posts', { title: { equals: p.title } }, {
+    const heroImage = await mediaFor(p.image)
+    const post = await ensure('posts', { title: { equals: p.title } }, {
+      heroImage,
       title: p.title, _status: 'published', category: id('news-categories', p.cat),
       publishedAt: inDays(-i * 4, 9, 0), excerpt: p.excerpt, content: lexical(p.excerpt, SAMPLE_NOTE),
     })
+    if (heroImage && !post.heroImage) {
+      await payload.update({ collection: 'posts', id: post.id, data: { heroImage }, overrideAccess: true, context: ctx })
+    }
   }
 
   // Starter pages (kept: BAM edits these into the real pages)
@@ -167,7 +247,7 @@ export async function seedDatabase(payload: Payload): Promise<{ created: number 
     await ensure('pages', { slug: { equals: slug } }, { title, slug, _status: 'published', intro: 'Placeholder page: BAM to supply the final copy.' })
   }
 
-  return { created }
+  return { created, images, imageError }
 }
 
 /** Deletes only the sample venues, organisations, events and news listed above. */
@@ -181,5 +261,7 @@ export async function removeSampleContent(payload: Payload): Promise<{ deleted: 
   await del('posts', 'title', SAMPLE_POSTS.map((p) => p.title))
   await del('organisations', 'name', SAMPLE_ORGS.map((o) => o.name))
   await del('venues', 'name', SAMPLE_VENUES.map((v) => v.name))
+  const media = await payload.delete({ collection: 'media', where: { filename: { like: 'sample-' } }, overrideAccess: true })
+  deleted += media.docs.length
   return { deleted }
 }

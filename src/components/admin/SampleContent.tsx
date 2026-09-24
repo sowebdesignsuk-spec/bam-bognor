@@ -22,7 +22,11 @@ export function SampleContent() {
       const res = await fetch('/api/sample-content', { method, credentials: 'include' })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || res.statusText)
-      setStatus(method === 'POST' ? `Done: ${json.created} records created. Refresh the website to see them.` : `Done: ${json.deleted} sample records removed.`)
+      setStatus(
+        method === 'POST'
+          ? `Done: ${json.created} records and ${json.images} images added. Open the website to see them.${json.imageError ? ` Note: ${json.imageError}` : ''}`
+          : `Done: ${json.deleted} sample records removed.`,
+      )
     } catch (e: any) {
       setStatus(`Something went wrong: ${e.message}`)
     } finally {

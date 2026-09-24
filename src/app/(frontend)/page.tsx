@@ -2,7 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 import { EventCard } from '@/components/EventCard'
 import { WaveDivider, WaveUnderline } from '@/components/Wave'
-import { formatDate, getPayloadClient, getUpcomingEvents } from '@/lib/site'
+import { formatDate, getPayloadClient, getUpcomingEvents, mediaUrl } from '@/lib/site'
 
 export const revalidate = 300
 
@@ -11,7 +11,7 @@ export default async function HomePage() {
   const [featured, upcoming, news, categories] = await Promise.all([
     getUpcomingEvents({ featured: true, limit: 3 }),
     getUpcomingEvents({ limit: 6 }),
-    payload.find({ collection: 'posts', sort: '-publishedAt', limit: 3, depth: 0, overrideAccess: false }),
+    payload.find({ collection: 'posts', sort: '-publishedAt', limit: 3, depth: 1, overrideAccess: false }),
     payload.find({ collection: 'event-categories', sort: 'name', limit: 20, depth: 0 }),
   ])
   const highlight = featured.length ? featured : upcoming.slice(0, 3)
@@ -67,11 +67,25 @@ export default async function HomePage() {
       <section className="section section--sand bleed" aria-labelledby="explore">
         <div className="section__head"><h2 id="explore">Explore BAM<WaveUnderline className="underline" /></h2></div>
         <ul className="explore">
-          <li><Link href="/whats-on">What&apos;s On<span>Gigs, shows, exhibitions &amp; more</span></Link></li>
-          <li><Link href="/venues">Venues<span>Find a space for your event</span></Link></li>
-          <li><Link href="/organisations">Organisations<span>Local groups &amp; societies</span></Link></li>
-          <li><Link href="/membership">Membership<span>Join the BAM community</span></Link></li>
-          <li><Link href="/news">News<span>Stories from around town</span></Link></li>
+          {[
+            { href: '/whats-on', label: "What's On", desc: 'Gigs, shows, exhibitions & more', img: 'whats-on' },
+            { href: '/venues', label: 'Venues', desc: 'Find a space for your event', img: 'venues' },
+            { href: '/organisations', label: 'Organisations', desc: 'Local groups & societies', img: 'organisations' },
+            { href: '/membership', label: 'Membership', desc: 'Join the BAM community', img: 'membership' },
+            { href: '/news', label: 'News', desc: 'Stories from around town', img: 'news' },
+          ].map((t) => (
+            <li key={t.href}>
+              <Link href={t.href}>
+                {/* Decorative illustration: the link text says where it goes. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/brand/explore/${t.img}.jpg`} alt="" width={800} height={500} loading="lazy" />
+                <span className="explore__text">
+                  {t.label}
+                  <span>{t.desc}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -84,6 +98,12 @@ export default async function HomePage() {
           <div className="grid">
             {news.docs.map((p) => (
               <article className="card" key={p.id}>
+                {mediaUrl(p.heroImage, 'card') ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="card__img" src={mediaUrl(p.heroImage, 'card')!} alt="" loading="lazy" />
+                ) : (
+                  <div className="card__img card__img--placeholder" aria-hidden="true" />
+                )}
                 <div className="card__body">
                   <h3 className="card__title"><Link href={`/news/${p.slug}`}>{p.title}</Link></h3>
                   {p.publishedAt && <p className="card__meta">{formatDate(p.publishedAt)}</p>}

@@ -11,7 +11,9 @@ export const loadSampleContent: Endpoint = {
   method: 'post',
   handler: async (req) => {
     if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
-    const result = await seedDatabase(req.payload)
+    const host = req.headers.get('x-forwarded-host') || req.headers.get('host')
+    const proto = req.headers.get('x-forwarded-proto') || 'https'
+    const result = await seedDatabase(req.payload, { baseUrl: host ? `${proto}://${host}` : process.env.NEXT_PUBLIC_SITE_URL })
     await revalidatePaths(req.payload, REVALIDATE)
     return Response.json({ ok: true, ...result })
   },
