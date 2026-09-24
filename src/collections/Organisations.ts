@@ -7,11 +7,13 @@ import { revalidatePaths } from '../lib/revalidate'
 /** Local organisations directory (spec s8). Upcoming events are pulled in via the `organisation` field on events. */
 export const Organisations: CollectionConfig = {
   slug: 'organisations',
+  defaultSort: 'name',
   labels: { singular: 'Organisation', plural: 'Organisations' },
   admin: {
     useAsTitle: 'name',
     group: "What's On",
     defaultColumns: ['name', 'organisationType', '_status'],
+    description: 'Local groups, societies and companies. Their upcoming events show on their page automatically.',
   },
   versions: { drafts: true },
   access: { read: publishedOrStaff, create: staff, update: staff, delete: staff },

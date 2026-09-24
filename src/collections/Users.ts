@@ -4,11 +4,13 @@ import { adminField, adminOrSelf, adminsOnly, staff } from '../access'
 /** BAM staff accounts — the only accounts that can sign in to /admin. */
 export const Users: CollectionConfig = {
   slug: 'users',
-  labels: { singular: 'Staff user', plural: 'Staff users' },
+  labels: { singular: 'Staff account', plural: 'Staff accounts' },
   admin: {
     useAsTitle: 'name',
     group: 'Settings',
     defaultColumns: ['name', 'email', 'roles'],
+    description: 'People who can log in to this admin area. Administrators can change everything; Editors can manage content only.',
+    hidden: ({ user }) => !(user as any)?.roles?.includes('admin'),
   },
   auth: {
     maxLoginAttempts: 5,

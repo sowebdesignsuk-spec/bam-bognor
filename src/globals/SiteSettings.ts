@@ -5,7 +5,7 @@ import { socialLinksField } from '../fields/socials'
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
-  admin: { group: 'Settings' },
+  admin: { group: 'Settings', description: 'Contact details and social media links shown in the website footer, and the email addresses that receive notifications.' },
   access: { read: anyone, update: adminsOnly },
   fields: [
     { name: 'siteName', type: 'text', defaultValue: 'Bognor Arts & Music' },
@@ -37,8 +37,8 @@ export const SiteSettings: GlobalConfig = {
 
 export const Navigation: GlobalConfig = {
   slug: 'navigation',
-  label: 'Navigation',
-  admin: { group: 'Settings' },
+  label: 'Menus',
+  admin: { group: 'Settings', description: 'The links shown in the website header and footer. Leave empty to use the standard menu.' },
   access: { read: anyone, update: staff },
   fields: [
     {

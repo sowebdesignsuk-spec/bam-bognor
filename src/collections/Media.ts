@@ -3,7 +3,11 @@ import { anyone, staff, staffOrMember } from '../access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { group: 'News & pages', description: 'Images and posters. Every image needs alt text.' },
+  labels: { singular: 'Image', plural: 'Image library' },
+  admin: {
+    group: 'Website content',
+    description: 'Photos, posters and logos used on the website. Every image needs a short description ("alt text") so people using screen readers know what it shows.',
+  },
   access: {
     read: anyone,
     create: staffOrMember, // members upload event posters via the submission form

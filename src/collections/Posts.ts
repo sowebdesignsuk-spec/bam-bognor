@@ -6,10 +6,12 @@ import { revalidatePaths } from '../lib/revalidate'
 /** News / What's Happening (spec s11). */
 export const Posts: CollectionConfig = {
   slug: 'posts',
-  labels: { singular: 'News article', plural: 'News' },
+  defaultSort: '-publishedAt',
+  labels: { singular: 'News story', plural: 'News' },
   admin: {
     useAsTitle: 'title',
-    group: 'News & pages',
+    group: 'Website content',
+    description: 'News stories, interviews and announcements. Save as a draft while you write, then press Publish when it is ready to go on the website.',
     defaultColumns: ['title', 'category', 'publishedAt', '_status'],
   },
   versions: { drafts: { schedulePublish: true } },

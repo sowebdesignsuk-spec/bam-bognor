@@ -33,13 +33,16 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
   admin: {
     user: Users.slug,
+    avatar: 'default', // built-in icon (no external Gravatar request)
     meta: {
       titleSuffix: ' | BAM admin',
       icons: [{ rel: 'icon', type: 'image/png', url: '/brand/bam-logo-128.png' }],
     },
     importMap: { baseDir: path.resolve(dirname) },
     components: {
-      beforeDashboard: ['/components/admin/ReviewQueue#ReviewQueue', '/components/admin/SampleContent#SampleContent'],
+      views: {
+        dashboard: { Component: '/components/admin/Dashboard#Dashboard' },
+      },
       graphics: {
         Logo: '/components/admin/Brand#AdminLogo',
         Icon: '/components/admin/Brand#AdminIcon',
@@ -93,7 +96,7 @@ export default buildConfig({
       collections: ['events', 'venues', 'organisations', 'posts'],
       defaultPriorities: { events: 10, venues: 20, organisations: 30, posts: 40 },
       searchOverrides: {
-        admin: { group: 'Settings' },
+        admin: { group: 'Settings', hidden: true },
         fields: ({ defaultFields }) => [
           ...defaultFields,
           { name: 'excerpt', type: 'textarea', admin: { readOnly: true } },
@@ -113,8 +116,8 @@ export default buildConfig({
     formBuilderPlugin({
       fields: { payment: false },
       redirectRelationships: ['pages'],
-      formOverrides: { admin: { group: 'Settings' }, access: { read: () => true, create: staff, update: staff, delete: staff } },
-      formSubmissionOverrides: { admin: { group: 'Settings' } },
+      formOverrides: { admin: { group: 'Settings', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') }, access: { read: () => true, create: staff, update: staff, delete: staff } },
+      formSubmissionOverrides: { admin: { group: 'Settings', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') } },
     }),
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),

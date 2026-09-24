@@ -185,7 +185,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Member submissions arrive as "Pending review". Past events drop off the public site automatically but stay here.
+ * Everything listed on What's On. Events sent in by members show as "Waiting for review": open one, check it, then change its Status to Published or Rejected. Past events disappear from the website automatically but stay here.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
@@ -269,6 +269,9 @@ export interface Event {
    * Web address for this page. Leave blank to create it automatically from the name.
    */
   slug?: string | null;
+  /**
+   * Only Published events appear on the website.
+   */
   status: 'pending' | 'published' | 'rejected';
   /**
    * Sent to the member.
@@ -284,7 +287,7 @@ export interface Event {
   createdAt: string;
 }
 /**
- * Images and posters. Every image needs alt text.
+ * Photos, posters and logos used on the website. Every image needs a short description ("alt text") so people using screen readers know what it shows.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -355,6 +358,8 @@ export interface Media {
   };
 }
 /**
+ * Approved BAM members. Members are added automatically when you approve a membership application.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "members".
  */
@@ -426,6 +431,8 @@ export interface Member {
   collection: 'members';
 }
 /**
+ * Local groups, societies and companies. Their upcoming events show on their page automatically.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "organisations".
  */
@@ -506,6 +513,8 @@ export interface OrganisationType {
   createdAt: string;
 }
 /**
+ * The kinds of membership people can apply for (for example free and paid), their price and what each one allows.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "membership-tiers".
  */
@@ -547,6 +556,8 @@ export interface MembershipTier {
   createdAt: string;
 }
 /**
+ * People who have filled in the "Join BAM" form. Open an application, read it, then set its Status. Approving one creates their member account and emails them automatically.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "membership-applications".
  */
@@ -595,6 +606,9 @@ export interface MembershipApplication {
   privacyConsent: boolean;
   newsletterOptIn?: boolean | null;
   consentedAt?: string | null;
+  /**
+   * Changing this sends the applicant an email.
+   */
   status: 'new' | 'more_info_requested' | 'approved' | 'rejected';
   /**
    * Included in the email when requesting more information or rejecting.
@@ -629,6 +643,8 @@ export interface EventCategory {
   createdAt: string;
 }
 /**
+ * Places where events happen. These appear in the venue directory, and events can be linked to them.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "venues".
  */
@@ -773,6 +789,8 @@ export interface AccessibilityFeature {
   createdAt: string;
 }
 /**
+ * News stories, interviews and announcements. Save as a draft while you write, then press Publish when it is ready to go on the website.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -831,6 +849,8 @@ export interface NewsCategory {
   createdAt: string;
 }
 /**
+ * People who can log in to this admin area. Administrators can change everything; Editors can manage content only.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -862,6 +882,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Information pages such as About, Contact and Privacy. Changes appear on the website once you press Publish.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -2077,6 +2099,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Contact details and social media links shown in the website footer, and the email addresses that receive notifications.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -2115,6 +2139,8 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * The links shown in the website header and footer. Leave empty to use the standard menu.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "navigation".
  */

@@ -15,6 +15,7 @@ export const Members: CollectionConfig = {
     group: 'Membership',
     defaultColumns: ['name', 'email', 'tier', 'membershipStatus', 'memberSince'],
     listSearchableFields: ['name', 'email'],
+    description: 'Approved BAM members. Members are added automatically when you approve a membership application.',
   },
   auth: {
     maxLoginAttempts: 5,
@@ -66,7 +67,7 @@ export const Members: CollectionConfig = {
       required: true,
       defaultValue: 'active',
       access: { update: staffField },
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', components: { Cell: '/components/admin/StatusCell#StatusCell' } },
       options: [
         { label: 'Awaiting payment', value: 'awaiting_payment' },
         { label: 'Active', value: 'active' },

@@ -10,7 +10,12 @@ import { revalidatePaths } from '../lib/revalidate'
 export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: { singular: 'Page', plural: 'Pages' },
-  admin: { useAsTitle: 'title', group: 'News & pages', defaultColumns: ['title', 'slug', '_status'] },
+  admin: {
+    useAsTitle: 'title',
+    group: 'Website content',
+    defaultColumns: ['title', 'slug', '_status'],
+    description: 'Information pages such as About, Contact and Privacy. Changes appear on the website once you press Publish.',
+  },
   versions: { drafts: true },
   access: { read: publishedOrStaff, create: staff, update: staff, delete: staff },
   hooks: {

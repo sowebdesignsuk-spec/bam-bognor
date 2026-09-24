@@ -24,11 +24,13 @@ export const bandForCapacity = (n?: number | null): string | undefined => {
 /** Venue directory (spec s7). Exact fields to be finalised against BAM's venue survey. */
 export const Venues: CollectionConfig = {
   slug: 'venues',
+  defaultSort: 'name',
   labels: { singular: 'Venue', plural: 'Venues' },
   admin: {
     useAsTitle: 'name',
     group: "What's On",
-    defaultColumns: ['name', 'venueType', 'capacity', '_status'],
+    defaultColumns: ['name', 'venueType', 'area', 'capacity', '_status'],
+    description: 'Places where events happen. These appear in the venue directory, and events can be linked to them.',
   },
   versions: { drafts: true },
   access: { read: publishedOrStaff, create: staff, update: staff, delete: staff },

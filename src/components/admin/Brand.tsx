@@ -1,3 +1,5 @@
+import '@fontsource-variable/fraunces/soft.css'
+import '@fontsource-variable/nunito'
 import React from 'react'
 
 /** BAM logo on the admin login screen. */

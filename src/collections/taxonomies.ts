@@ -8,7 +8,7 @@ const taxonomy = (slug: string, singular: string, plural: string, description?: 
   labels: { singular, plural },
   admin: {
     useAsTitle: 'name',
-    group: 'Categories',
+    group: 'Lists & categories',
     defaultColumns: ['name', 'slug'],
     description,
   },

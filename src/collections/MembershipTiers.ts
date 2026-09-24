@@ -8,11 +8,12 @@ import { slugField } from '../fields/slug'
  */
 export const MembershipTiers: CollectionConfig = {
   slug: 'membership-tiers',
-  labels: { singular: 'Membership tier', plural: 'Membership tiers' },
+  labels: { singular: 'Membership type', plural: 'Membership types' },
   admin: {
     useAsTitle: 'name',
     group: 'Membership',
     defaultColumns: ['name', 'isPaid', 'annualPrice', 'active'],
+    description: 'The kinds of membership people can apply for (for example free and paid), their price and what each one allows.',
   },
   access: { read: anyone, create: staff, update: staff, delete: staff },
   fields: [

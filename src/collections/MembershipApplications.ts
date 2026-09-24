@@ -123,11 +123,13 @@ const onStatusChange: CollectionAfterChangeHook = async ({ doc, previousDoc, ope
 
 export const MembershipApplications: CollectionConfig = {
   slug: 'membership-applications',
+  defaultSort: '-createdAt',
   labels: { singular: 'Membership application', plural: 'Membership applications' },
   admin: {
     useAsTitle: 'name',
     group: 'Membership',
     defaultColumns: ['name', 'organisationName', 'requestedTier', 'status', 'createdAt'],
+    description: 'People who have filled in the "Join BAM" form. Open an application, read it, then set its Status. Approving one creates their member account and emails them automatically.',
     listSearchableFields: ['name', 'email', 'organisationName'],
   },
   access: {
@@ -208,9 +210,13 @@ export const MembershipApplications: CollectionConfig = {
       required: true,
       defaultValue: 'new',
       access: { update: staffField },
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: 'Changing this sends the applicant an email.',
+        components: { Cell: '/components/admin/StatusCell#StatusCell' },
+      },
       options: [
-        { label: 'New', value: 'new' },
+        { label: 'New: please review', value: 'new' },
         { label: 'More information requested', value: 'more_info_requested' },
         { label: 'Approved', value: 'approved' },
         { label: 'Rejected', value: 'rejected' },
