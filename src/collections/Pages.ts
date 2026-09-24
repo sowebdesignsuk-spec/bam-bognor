@@ -1,0 +1,30 @@
+import type { CollectionConfig } from 'payload'
+import { publishedOrStaff, staff } from '../access'
+import { slugField } from '../fields/slug'
+import { revalidatePaths } from '../lib/revalidate'
+
+/**
+ * General content pages: About, Membership info, legal pages.
+ * Layout blocks (hero, CTA, cards) are added in the design phase.
+ */
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  labels: { singular: 'Page', plural: 'Pages' },
+  admin: { useAsTitle: 'title', group: 'News & pages', defaultColumns: ['title', 'slug', '_status'] },
+  versions: { drafts: true },
+  access: { read: publishedOrStaff, create: staff, update: staff, delete: staff },
+  hooks: {
+    afterChange: [
+      async ({ doc, req }) => {
+        await revalidatePaths(req.payload, [`/${doc.slug}`])
+        return doc
+      },
+    ],
+  },
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    { name: 'intro', type: 'textarea' },
+    { name: 'content', type: 'richText' },
+    slugField('title'),
+  ],
+}

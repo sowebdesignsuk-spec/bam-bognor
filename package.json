@@ -1,8 +1,8 @@
 {
   "name": "bam-bognor",
   "version": "1.0.0",
-  "description": "A blank template to get started with Payload 3.0",
-  "license": "MIT",
+  "description": "Bognor Arts & Music (BAM) website: Next.js + Payload CMS on Vercel",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
@@ -15,11 +15,20 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
+    "seed": "tsx --env-file-if-exists=.env src/seed/index.ts",
+    "typecheck": "tsc --noEmit",
+    "ci": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && pnpm build"
   },
   "dependencies": {
+    "@payloadcms/db-postgres": "3.90.2",
+    "@payloadcms/email-resend": "3.90.2",
     "@payloadcms/next": "3.90.2",
+    "@payloadcms/plugin-form-builder": "3.90.2",
+    "@payloadcms/plugin-search": "3.90.2",
+    "@payloadcms/plugin-seo": "3.90.2",
     "@payloadcms/richtext-lexical": "3.90.2",
+    "@payloadcms/storage-vercel-blob": "3.90.2",
     "@payloadcms/ui": "3.90.2",
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
@@ -28,8 +37,9 @@
     "payload": "3.90.2",
     "react": "19.2.6",
     "react-dom": "19.2.6",
+    "rrule": "^2.8.1",
     "sharp": "0.35.4",
-    "@payloadcms/db-postgres": "3.90.2"
+    "stripe": "^22.6.2"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
@@ -57,5 +67,7 @@
       "esbuild",
       "unrs-resolver"
     ]
-  }
+  },
+  "private": true,
+  "packageManager": "pnpm@10.28.0"
 }

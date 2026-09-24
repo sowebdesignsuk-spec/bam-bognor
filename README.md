@@ -1,67 +1,72 @@
-# Payload Blank Template
+# BAM: Bognor Arts & Music website
 
-This template comes configured with the bare minimum to get started on anything you need.
+Phase 1 website for Bognor Arts & Music: a moderated What's On listing, venue and organisation
+directories, membership applications, a member area, and news.
 
-## Quick start
+**Stack:** Next.js (App Router) · Payload CMS 3 (admin at `/admin`) · Postgres (Neon) · Vercel Blob · Resend · Vercel
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+See [`docs/plan.md`](docs/plan.md) for the full project plan.
 
-## Quick Start - local setup
+## Local development
 
-To spin up this template locally, follow these steps:
+```bash
+pnpm install
+docker compose up -d          # local Postgres (or use any Postgres 14+)
+cp .env.example .env          # set PAYLOAD_SECRET at minimum
+pnpm dev                      # http://localhost:3000, admin at /admin
+pnpm seed                     # optional: categories, tiers and sample content
+```
 
-### Clone
+In development the database schema is pushed automatically. When you change a collection's fields,
+create a migration before deploying:
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+```bash
+pnpm payload migrate:create describe-the-change
+```
 
-### Development
+## Scripts
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+| Script | What it does |
+|---|---|
+| `pnpm dev` | Dev server |
+| `pnpm ci` | Run migrations, then production build (Vercel build command) |
+| `pnpm seed` | Seed categories, membership tiers and **placeholder** sample content |
+| `pnpm test:int` | Access-control and workflow integration tests (needs `DATABASE_URL`) |
+| `pnpm typecheck` | TypeScript check |
+| `pnpm generate:types` | Regenerate `src/payload-types.ts` after changing collections |
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+## Structure
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+```
+src/
+  access/        role checks: staff (users: admin/editor) vs members
+  collections/   Events, Venues, Organisations, Posts, Pages, Media, Members,
+                 MembershipTiers, MembershipApplications, taxonomies
+  globals/       Site settings (email routing, footer), Navigation
+  components/    front-end + admin components (ReviewQueue dashboard panel)
+  lib/           recurrence (rrule), email helpers, revalidation, queries
+  migrations/    database migrations (applied on deploy)
+  seed/          seed script
+  app/(frontend) public site routes
+  app/(payload)  Payload admin + API
+tests/int/       integration tests
+```
 
-#### Docker (Optional)
+## Roles
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+| Role | Signs in at | Can do |
+|---|---|---|
+| Administrator (`users`, role admin) | `/admin` | Everything incl. staff accounts & site settings |
+| Editor (`users`, role editor) | `/admin` | All content, approvals, members. No staff/settings |
+| Member (`members`) | `/members` (front end) | Submit events (per tier), see own submissions, edit own profile. **No `/admin`** |
 
-To do so, follow these steps:
+## Deploying (Vercel)
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+1. Import the repo into BAM's Vercel team (framework: Next.js). `vercel.json` sets the build to `pnpm run ci`.
+2. Storage → add **Neon Postgres** (London) and **Blob**, connected to the project.
+3. Env vars: `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL` (+ Resend vars when ready).
+4. Deploy. Migrations run automatically. Then visit `/admin` to create the first administrator.
 
-## How it works
+## Continuous integration
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
-
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+`docs/ci-workflow.yml` runs typecheck + integration tests on every push. To enable it, copy it to `.github/workflows/ci.yml` (needs a token or login with the **workflow** permission, or add it via the GitHub web UI).

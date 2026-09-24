@@ -1,0 +1,100 @@
+import type { CollectionConfig } from 'payload'
+import { staff, staffField, staffOrSelfMember } from '../access'
+import { socialLinksField } from '../fields/socials'
+
+/**
+ * Approved BAM members. A separate auth collection from staff `users`, so members can never
+ * sign in to /admin. They use the front-end member portal (/members) instead.
+ * Members are created by approving a membership application, not by self-registration.
+ */
+export const Members: CollectionConfig = {
+  slug: 'members',
+  labels: { singular: 'Member', plural: 'Members' },
+  admin: {
+    useAsTitle: 'name',
+    group: 'Membership',
+    defaultColumns: ['name', 'email', 'tier', 'membershipStatus', 'memberSince'],
+    listSearchableFields: ['name', 'email'],
+  },
+  auth: {
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
+    tokenExpiration: 60 * 60 * 24 * 7,
+  },
+  access: {
+    create: staff,
+    read: staffOrSelfMember,
+    update: staffOrSelfMember,
+    delete: staff,
+  },
+  fields: [
+    { name: 'name', type: 'text', required: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'phone', type: 'text' },
+        { name: 'location', type: 'text', admin: { description: 'Town / area' } },
+      ],
+    },
+    { name: 'website', type: 'text' },
+    socialLinksField,
+    {
+      name: 'organisations',
+      type: 'relationship',
+      relationTo: 'organisations',
+      hasMany: true,
+      access: { update: staffField },
+      admin: { description: 'Organisation profiles this member can manage and submit events for.' },
+    },
+    { name: 'practiceType', type: 'text', label: 'Type of practice / activity' },
+    { name: 'practiceDescription', type: 'textarea', label: 'Artistic / creative / community practice' },
+    { name: 'areasOfInterest', type: 'textarea' },
+    { name: 'skills', type: 'textarea', label: 'Relevant skills or experience' },
+
+    // ---- Membership & billing (staff / Stripe webhooks only) ----
+    {
+      name: 'tier',
+      type: 'relationship',
+      relationTo: 'membership-tiers',
+      required: true,
+      access: { update: staffField },
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'membershipStatus',
+      type: 'select',
+      required: true,
+      defaultValue: 'active',
+      access: { update: staffField },
+      admin: { position: 'sidebar' },
+      options: [
+        { label: 'Awaiting payment', value: 'awaiting_payment' },
+        { label: 'Active', value: 'active' },
+        { label: 'Payment overdue', value: 'past_due' },
+        { label: 'Lapsed', value: 'lapsed' },
+        { label: 'Cancelled', value: 'cancelled' },
+        { label: 'Suspended', value: 'suspended' },
+      ],
+    },
+    { name: 'memberSince', type: 'date', access: { update: staffField }, admin: { position: 'sidebar' } },
+    {
+      name: 'billing',
+      type: 'group',
+      access: { update: staffField },
+      admin: { description: 'Maintained automatically by Stripe (Phase 4).' },
+      fields: [
+        { name: 'stripeCustomerId', type: 'text', admin: { readOnly: true } },
+        { name: 'stripeSubscriptionId', type: 'text', admin: { readOnly: true } },
+        { name: 'currentPeriodEnd', type: 'date', admin: { readOnly: true } },
+      ],
+    },
+    {
+      name: 'application',
+      type: 'relationship',
+      relationTo: 'membership-applications',
+      access: { update: staffField },
+      admin: { readOnly: true, position: 'sidebar' },
+    },
+    { name: 'adminNotes', type: 'textarea', access: { read: staffField, update: staffField } },
+  ],
+}

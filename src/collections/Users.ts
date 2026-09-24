@@ -1,13 +1,53 @@
 import type { CollectionConfig } from 'payload'
+import { adminField, adminOrSelf, adminsOnly, staff } from '../access'
 
+/** BAM staff accounts — the only accounts that can sign in to /admin. */
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: { singular: 'Staff user', plural: 'Staff users' },
   admin: {
-    useAsTitle: 'email',
+    useAsTitle: 'name',
+    group: 'Settings',
+    defaultColumns: ['name', 'email', 'roles'],
   },
-  auth: true,
+  auth: {
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
+  },
+  access: {
+    admin: ({ req: { user } }) => user?.collection === 'users',
+    read: staff,
+    create: adminsOnly,
+    update: adminOrSelf,
+    delete: adminsOnly,
+  },
+  hooks: {
+    beforeChange: [
+      // The very first account created becomes an Administrator.
+      async ({ req, operation, data }) => {
+        if (operation === 'create') {
+          const { totalDocs } = await req.payload.count({ collection: 'users', overrideAccess: true })
+          if (totalDocs === 0) data.roles = ['admin']
+        }
+        return data
+      },
+    ],
+  },
   fields: [
-    // Email added by default
-    // Add more fields as needed
+    { name: 'name', type: 'text', required: true },
+    {
+      name: 'roles',
+      type: 'select',
+      hasMany: true,
+      required: true,
+      defaultValue: ['editor'],
+      saveToJWT: true,
+      access: { create: adminField, update: adminField },
+      options: [
+        { label: 'Administrator (full access)', value: 'admin' },
+        { label: 'Editor (content only)', value: 'editor' },
+      ],
+      admin: { description: 'Editors manage content but not staff accounts or site settings.' },
+    },
   ],
 }

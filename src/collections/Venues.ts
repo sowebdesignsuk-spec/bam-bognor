@@ -1,0 +1,127 @@
+import type { CollectionConfig } from 'payload'
+import { publishedOrStaff, staff } from '../access'
+import { contactField, socialLinksField } from '../fields/socials'
+import { slugField } from '../fields/slug'
+import { revalidatePaths } from '../lib/revalidate'
+
+export const capacityBands = [
+  { label: 'Up to 50', value: 'xs' },
+  { label: '51–100', value: 's' },
+  { label: '101–250', value: 'm' },
+  { label: '251–500', value: 'l' },
+  { label: '500+', value: 'xl' },
+]
+
+export const bandForCapacity = (n?: number | null): string | undefined => {
+  if (n == null) return undefined
+  if (n <= 50) return 'xs'
+  if (n <= 100) return 's'
+  if (n <= 250) return 'm'
+  if (n <= 500) return 'l'
+  return 'xl'
+}
+
+/** Venue directory (spec s7). Exact fields to be finalised against BAM's venue survey. */
+export const Venues: CollectionConfig = {
+  slug: 'venues',
+  labels: { singular: 'Venue', plural: 'Venues' },
+  admin: {
+    useAsTitle: 'name',
+    group: "What's On",
+    defaultColumns: ['name', 'venueType', 'capacity', '_status'],
+  },
+  versions: { drafts: true },
+  access: { read: publishedOrStaff, create: staff, update: staff, delete: staff },
+  hooks: {
+    beforeChange: [
+      ({ data }) => {
+        data.capacityBand = bandForCapacity(data.capacity)
+        return data
+      },
+    ],
+    afterChange: [
+      async ({ doc, req }) => {
+        await revalidatePaths(req.payload, ['/venues', `/venues/${doc.slug}`])
+        return doc
+      },
+    ],
+  },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Overview',
+          fields: [
+            { name: 'name', type: 'text', required: true },
+            { name: 'venueType', type: 'relationship', relationTo: 'venue-types', hasMany: true },
+            { name: 'description', type: 'richText' },
+            { name: 'images', type: 'upload', relationTo: 'media', hasMany: true },
+            {
+              type: 'row',
+              fields: [
+                { name: 'capacity', type: 'number', min: 0, admin: { description: 'Maximum audience capacity' } },
+                { name: 'capacityBand', type: 'select', options: capacityBands, admin: { readOnly: true, description: 'Set automatically from capacity' } },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Location & contact',
+          fields: [
+            {
+              name: 'address',
+              type: 'group',
+              fields: [
+                { name: 'line1', type: 'text', label: 'Address line 1' },
+                { name: 'line2', type: 'text', label: 'Address line 2' },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'town', type: 'text', defaultValue: 'Bognor Regis' },
+                    { name: 'postcode', type: 'text' },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'area',
+              type: 'text',
+              admin: { description: 'Neighbourhood or area, used for filtering (e.g. Town Centre, Felpham, Aldwick).' },
+            },
+            {
+              name: 'geo',
+              type: 'group',
+              admin: { description: 'Optional. Used for the Phase 2 cultural map.' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'lat', type: 'number' },
+                    { name: 'lng', type: 'number' },
+                  ],
+                },
+              ],
+            },
+            contactField,
+            { name: 'website', type: 'text' },
+            socialLinksField,
+          ],
+        },
+        {
+          label: 'Facilities & access',
+          fields: [
+            { name: 'facilities', type: 'relationship', relationTo: 'facilities', hasMany: true },
+            { name: 'performanceFacilities', type: 'textarea', label: 'Performance / event facilities (details)' },
+            { name: 'accessibilityFeatures', type: 'relationship', relationTo: 'accessibility-features', hasMany: true },
+            { name: 'accessibilityNotes', type: 'textarea', label: 'Accessibility information (details)' },
+            { name: 'parking', type: 'textarea', label: 'Parking information' },
+            { name: 'publicTransport', type: 'textarea', label: 'Public transport information' },
+            { name: 'otherInfo', type: 'textarea', label: 'Other information (from venue survey)' },
+          ],
+        },
+      ],
+    },
+    slugField('name'),
+  ],
+}
