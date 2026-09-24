@@ -1,9 +1,10 @@
-import '@fontsource-variable/bitter'
-import '@fontsource-variable/source-sans-3'
+import '@fontsource-variable/fraunces/full.css'
+import '@fontsource-variable/nunito'
+import '@fontsource/caveat-brush'
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import React from 'react'
-import { NavLinks } from '@/components/NavLinks'
+import { HeaderNav } from '@/components/NavLinks'
 import { WaveDivider } from '@/components/Wave'
 import { getPayloadClient } from '@/lib/site'
 import './styles.css'
@@ -55,13 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <small>Arts · Music · Heritage · Community</small>
               </span>
             </Link>
-            <nav aria-label="Main" style={{ flex: '1 1 auto' }}>
-              <NavLinks links={links} />
-            </nav>
-            <form action="/search" role="search" className="header-search">
-              <label htmlFor="site-q" className="visually-hidden">Search the site</label>
-              <input id="site-q" name="q" type="search" placeholder="Search BAM" />
-            </form>
+            <HeaderNav links={links} />
           </div>
         </header>
 

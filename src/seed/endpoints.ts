@@ -1,0 +1,30 @@
+import type { Endpoint } from 'payload'
+import { isAdminUser } from '../access'
+import { revalidatePaths } from '../lib/revalidate'
+import { removeSampleContent, seedDatabase } from './seed'
+
+const REVALIDATE = ['/', '/whats-on', '/venues', '/organisations', '/news', '/sitemap.xml']
+
+/** POST /api/sample-content: load sample content (administrators only). */
+export const loadSampleContent: Endpoint = {
+  path: '/sample-content',
+  method: 'post',
+  handler: async (req) => {
+    if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
+    const result = await seedDatabase(req.payload)
+    await revalidatePaths(req.payload, REVALIDATE)
+    return Response.json({ ok: true, ...result })
+  },
+}
+
+/** DELETE /api/sample-content: remove only the sample records (administrators only). */
+export const deleteSampleContent: Endpoint = {
+  path: '/sample-content',
+  method: 'delete',
+  handler: async (req) => {
+    if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
+    const result = await removeSampleContent(req.payload)
+    await revalidatePaths(req.payload, REVALIDATE)
+    return Response.json({ ok: true, ...result })
+  },
+}

@@ -22,6 +22,7 @@ export default async function HomePage() {
         <div className="hero__grid">
           <div>
             {/* Placeholder copy: BAM to supply the final introduction (spec s4). */}
+            <p className="script hero__eyebrow">what&apos;s on in bognor</p>
             <h1 id="hero-title">Arts, music, heritage &amp; community in Bognor Regis</h1>
             <p className="lede">
               Bognor Arts &amp; Music brings together the town&apos;s artists, musicians, venues and community groups, so there&apos;s always something on.

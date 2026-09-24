@@ -24,6 +24,7 @@ import { Users } from './collections/Users'
 import { Venues } from './collections/Venues'
 import { Navigation, SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
+import { deleteSampleContent, loadSampleContent } from './seed/endpoints'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -38,7 +39,7 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
     components: {
-      beforeDashboard: ['/components/admin/ReviewQueue#ReviewQueue'],
+      beforeDashboard: ['/components/admin/ReviewQueue#ReviewQueue', '/components/admin/SampleContent#SampleContent'],
       graphics: {
         Logo: '/components/admin/Brand#AdminLogo',
         Icon: '/components/admin/Brand#AdminIcon',
@@ -59,6 +60,7 @@ export default buildConfig({
     Users,
   ],
   globals: [SiteSettings, Navigation],
+  endpoints: [loadSampleContent, deleteSampleContent],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

@@ -21,8 +21,9 @@
     "ci": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && pnpm build"
   },
   "dependencies": {
-    "@fontsource-variable/bitter": "^5.3.0",
-    "@fontsource-variable/source-sans-3": "^5.3.0",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource/caveat-brush": "^5.3.0",
     "@payloadcms/db-postgres": "3.90.2",
     "@payloadcms/email-resend": "3.90.2",
     "@payloadcms/next": "3.90.2",
