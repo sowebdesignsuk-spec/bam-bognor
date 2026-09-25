@@ -40,18 +40,14 @@ export function DonationForm({
   const total = amount === 'other' ? Number(other.replace(/[£,\s]/g, '')) || 0 : Number(amount)
   const inv = (k: string) => (err?.[k] ? { 'aria-invalid': true as const, 'aria-describedby': `e-${k}` } : {})
 
-  if (!ready) {
-    return (
-      <div className="donate-card donate-card--soon">
-        <h3>Online donations are coming soon</h3>
-        <p>We’re setting up secure card payments. In the meantime, <Link href="/contact">get in touch</Link> if you’d like to support BAM.</p>
-      </div>
-    )
-  }
-
   return (
-    <form action={action} className="donate-card bam-form" noValidate>
-      {testMode && <p className="donate-test" role="note">Test mode: no real money will be taken. Use card 4242 4242 4242 4242.</p>}
+    <form action={action} className={`donate-card bam-form${ready ? '' : ' donate-card--preview'}`} noValidate onSubmit={(e) => { if (!ready) e.preventDefault() }}>
+      {!ready && (
+        <p className="donate-soon" role="note">
+          <strong>Online donations open soon.</strong> We’re setting up secure card payments. In the meantime, <Link href="/contact">get in touch</Link> if you’d like to support BAM.
+        </p>
+      )}
+      {ready && testMode && <p className="donate-test" role="note">Test mode: no real money will be taken. Use card 4242 4242 4242 4242.</p>}
       <FormErrors message={state.message} fieldErrors={err} />
 
       {allowMonthly && (
@@ -152,9 +148,10 @@ export function DonationForm({
       )}
 
       <SpamGuard siteKey={siteKey} />
-      <button type="submit" className="donate-submit" disabled={pending || !total}>
+      <button type="submit" className="donate-submit" disabled={!ready || pending || !total} aria-describedby={!ready ? 'donate-soon-note' : undefined}>
         {pending ? 'Taking you to secure payment…' : total ? `Donate ${money(total)}${frequency === 'monthly' ? ' a month' : ''}` : 'Donate'}
       </button>
+      {!ready && <p className="donate-secure" id="donate-soon-note">Online donations open soon.</p>}
       <p className="donate-secure">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
         Secure payment by Stripe. Card, Apple Pay and Google Pay accepted.{frequency === 'monthly' ? ' Cancel monthly giving at any time.' : ''}

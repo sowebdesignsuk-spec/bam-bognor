@@ -863,3 +863,6 @@ button:hover, .button:hover { background: var(--sun-hover); border-color: var(--
 .supporter p { margin: 4px 0 0; color: var(--muted); font-style: italic; }
 .supporter .supporter__memory { font-style: normal; font-size: 0.9rem; }
 .supporter__tag { margin-left: 8px; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sea); }
+
+.donate-soon { margin: 0; background: var(--sand); border: 1.5px solid var(--sun); border-radius: 12px; padding: 10px 14px; }
+.donate-card--preview .donate-submit[disabled] { background: var(--border); border-color: var(--border); color: var(--muted); cursor: not-allowed; opacity: 1; }
