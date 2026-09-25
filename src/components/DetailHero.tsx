@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 import { Icon, type IconName } from './Icons'
+import { PhotoCredit } from './PhotoCredit'
 import { WaveDivider } from './Wave'
 
 export type Chip = { icon: IconName; text: React.ReactNode }
@@ -17,6 +18,7 @@ export function DetailHero({
   chips = [],
   image,
   imageAlt = '',
+  imageMedia,
   actions,
   tagline,
   children,
@@ -30,6 +32,8 @@ export function DetailHero({
   chips?: Chip[]
   image?: string | null
   imageAlt?: string
+  /** The media record behind `image`, used to show a photo credit when it has one. */
+  imageMedia?: unknown
   actions?: React.ReactNode
 }) {
   return (
@@ -72,6 +76,7 @@ export function DetailHero({
             <figure className="dhero__postcard">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={image} alt={imageAlt} width={900} height={675} />
+              <PhotoCredit media={imageMedia} className="dhero__credit" />
             </figure>
           </div>
         )}

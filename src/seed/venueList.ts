@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 import { textToRichText } from '../lib/datetime'
 import list from './data/venue-list-2026-09.json'
+import photos from './data/venue-photos-2026-09.json'
 
 type Row = (typeof list)[number]
 
@@ -59,3 +60,56 @@ export async function importVenueList(payload: Payload): Promise<{ created: numb
 }
 
 export const VENUE_LIST_COUNT = list.length
+
+
+type Photo = { url: string; filename: string; alt: string; credit: string; creditUrl: string; licenceUrl: string }
+
+/**
+ * Adds openly licensed photos (Geograph, CC BY-SA) to the imported venues, with credits.
+ * Only venues that have no photos yet are touched, so it never replaces a venue's own photos.
+ */
+export async function importVenuePhotos(payload: Payload): Promise<{ venues: number; photos: number; failed: string[] }> {
+  let venues = 0
+  let added = 0
+  const failed: string[] = []
+  for (const [name, list] of Object.entries(photos as Record<string, Photo[]>)) {
+    const found = await payload.find({ collection: 'venues', where: { name: { equals: name } }, limit: 1, depth: 0, overrideAccess: true, draft: true })
+    const venue: any = found.docs[0]
+    if (!venue || (venue.images ?? []).length > 0) continue
+    const ids: number[] = []
+    for (const p of list) {
+      try {
+        const existing = await payload.find({ collection: 'media', where: { filename: { equals: p.filename } }, limit: 1, depth: 0, overrideAccess: true })
+        if (existing.docs[0]) {
+          ids.push(existing.docs[0].id as number)
+          continue
+        }
+        const res = await fetch(p.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BAM-website/1.0; Bognor Arts & Music venue directory)', Referer: p.creditUrl } })
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const data = Buffer.from(await res.arrayBuffer())
+        const doc = await payload.create({
+          collection: 'media',
+          overrideAccess: true,
+          data: { alt: p.alt, credit: p.credit, creditUrl: p.creditUrl, licenceUrl: p.licenceUrl } as any,
+          file: { data, mimetype: 'image/jpeg', name: p.filename, size: data.length },
+        })
+        ids.push(doc.id as number)
+        added++
+      } catch (err: any) {
+        failed.push(`${name}: ${err.message}`)
+      }
+    }
+    if (ids.length) {
+      await payload.update({
+        collection: 'venues',
+        id: venue.id,
+        draft: venue._status !== 'published',
+        overrideAccess: true,
+        context: { skipNotifications: true },
+        data: { images: ids } as any,
+      })
+      venues++
+    }
+  }
+  return { venues, photos: added, failed }
+}

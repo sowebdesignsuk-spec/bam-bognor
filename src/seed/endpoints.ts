@@ -2,7 +2,7 @@ import type { Endpoint } from 'payload'
 import { isAdminUser } from '../access'
 import { revalidatePaths } from '../lib/revalidate'
 import { removeSampleContent, seedDatabase } from './seed'
-import { importVenueList } from './venueList'
+import { importVenueList, importVenuePhotos } from './venueList'
 
 const REVALIDATE = ['/', '/whats-on', '/venues', '/organisations', '/news', '/sitemap.xml']
 
@@ -39,6 +39,17 @@ export const importVenues: Endpoint = {
   handler: async (req) => {
     if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
     const result = await importVenueList(req.payload)
+    return Response.json({ ok: true, ...result })
+  },
+}
+
+/** POST /api/venue-photos: add openly licensed photos to imported venues that have none (administrators only). */
+export const importPhotos: Endpoint = {
+  path: '/venue-photos',
+  method: 'post',
+  handler: async (req) => {
+    if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
+    const result = await importVenuePhotos(req.payload)
     return Response.json({ ok: true, ...result })
   },
 }

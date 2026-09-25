@@ -313,9 +313,17 @@ export interface Media {
    */
   alt: string;
   /**
-   * Photographer / artist credit, if required.
+   * Photographer / artist credit, if required, e.g. "Jane Smith, CC BY-SA 2.0". Shown under the photo.
    */
   credit?: string | null;
+  /**
+   * Where the photo came from (optional).
+   */
+  creditUrl?: string | null;
+  /**
+   * Link to the licence, for Creative Commons photos (optional).
+   */
+  licenceUrl?: string | null;
   uploadedByMember?: (number | null) | Member;
   prefix?: string | null;
   _objectKey?: string | null;
@@ -2210,6 +2218,8 @@ export interface PagesSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   credit?: T;
+  creditUrl?: T;
+  licenceUrl?: T;
   uploadedByMember?: T;
   prefix?: T;
   _objectKey?: T;

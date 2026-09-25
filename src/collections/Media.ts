@@ -30,7 +30,14 @@ export const Media: CollectionConfig = {
       required: true,
       admin: { description: 'Describe the image for people using screen readers. For posters, summarise what the poster says.' },
     },
-    { name: 'credit', type: 'text', admin: { description: 'Photographer / artist credit, if required.' } },
+    {
+      type: 'row',
+      fields: [
+        { name: 'credit', type: 'text', admin: { width: '40%', description: 'Photographer / artist credit, if required, e.g. "Jane Smith, CC BY-SA 2.0". Shown under the photo.' } },
+        { name: 'creditUrl', type: 'text', label: 'Credit link', admin: { width: '30%', description: 'Where the photo came from (optional).' } },
+        { name: 'licenceUrl', type: 'text', label: 'Licence link', admin: { width: '30%', description: 'Link to the licence, for Creative Commons photos (optional).' } },
+      ],
+    },
     {
       name: 'uploadedByMember',
       type: 'relationship',

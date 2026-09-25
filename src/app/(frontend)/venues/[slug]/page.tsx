@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 import { DetailHero, type Chip } from '@/components/DetailHero'
 import { ListingStatus } from '@/components/listings/ListingStatus'
+import { PhotoCredit } from '@/components/PhotoCredit'
 import { EventCard } from '@/components/EventCard'
 import { Icon } from '@/components/Icons'
 import { WaveUnderline } from '@/components/Wave'
@@ -32,7 +33,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
   const facilities = list(v.facilities)
   const access = list(v.accessibilityFeatures)
   const img = mediaUrl(v.images?.[0], 'card') ?? mediaUrl(v.images?.[0])
-  const gallery = (v.images ?? []).slice(1).map((m) => ({ url: mediaUrl(m, 'card'), alt: typeof m === 'object' ? m.alt : '' })).filter((g) => g.url)
+  const gallery = (v.images ?? []).slice(1).map((m) => ({ url: mediaUrl(m, 'card'), alt: typeof m === 'object' ? m.alt : '', media: m })).filter((g) => g.url)
 
   const chips: Chip[] = []
   if (v.area) chips.push({ icon: 'pin', text: v.area })
@@ -50,6 +51,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
         chips={chips}
         image={img}
         imageAlt={typeof v.images?.[0] === 'object' ? v.images?.[0]?.alt ?? '' : ''}
+        imageMedia={v.images?.[0]}
         actions={
           <>
             <a className="button" href={directionsUrl(v)} target="_blank" rel="noopener noreferrer">
@@ -119,8 +121,11 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
           {gallery.length > 0 && (
             <div className="gallery">
               {gallery.map((g, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={g.url!} alt={g.alt ?? ''} loading="lazy" />
+                <figure key={i} className="gallery__item">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={g.url!} alt={g.alt ?? ''} loading="lazy" />
+                  <PhotoCredit media={g.media} />
+                </figure>
               ))}
             </div>
           )}

@@ -908,3 +908,8 @@ button:hover, .button:hover { background: var(--sun-hover); border-color: var(--
 .claim-card__title { font-size: 1.05rem; margin: 0; }
 .claim-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .claim-card .button { justify-content: center; }
+
+.dhero__credit { font-size: 0.75rem; line-height: 1.3; color: #4a5a66; margin-top: 6px; text-align: right; }
+.dhero__credit a, .photo-credit a { color: inherit; }
+.gallery__item { margin: 0; }
+.photo-credit { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }

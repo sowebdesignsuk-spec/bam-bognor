@@ -10,14 +10,18 @@ export function VenueImport() {
   const [busy, setBusy] = useState(false)
   if (!user || user.collection !== 'users' || !user.roles?.includes('admin')) return null
 
-  const run = async () => {
+  const run = async (what: 'list' | 'photos') => {
     setBusy(true)
-    setStatus('Importing venues… (this can take a minute)')
+    setStatus(what === 'list' ? 'Importing venues… (this can take a minute)' : 'Adding photos… (this can take a minute)')
     try {
-      const res = await fetch('/api/venue-list', { method: 'POST', credentials: 'include' })
+      const res = await fetch(what === 'list' ? '/api/venue-list' : '/api/venue-photos', { method: 'POST', credentials: 'include' })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || res.statusText)
-      setStatus(`Done: ${json.created} venues added as drafts${json.skipped.length ? `, ${json.skipped.length} already there` : ''}. Review them under Venues, then publish.`)
+      setStatus(
+        what === 'list'
+          ? `Done: ${json.created} venues added as drafts${json.skipped.length ? `, ${json.skipped.length} already there` : ''}. Review them under Venues, then publish.`
+          : `Done: ${json.photos} photos added to ${json.venues} venues.${json.failed.length ? ` Couldn't fetch: ${json.failed.join('; ')}` : ''}`,
+      )
     } catch (e: any) {
       setStatus(`Something went wrong: ${e.message}`)
     } finally {
@@ -30,11 +34,16 @@ export function VenueImport() {
       <h3 id="bam-venue-import" style={{ marginTop: 0 }}>Venue list</h3>
       <p style={{ marginTop: 0 }}>
         Add the venues from BAM&apos;s spreadsheet (with addresses and details found online) as drafts. Nothing goes live until you publish each one.
-        Venues that already exist are skipped, so it&apos;s safe to run again.
+        Venues that already exist are skipped, so it&apos;s safe to run again. The photos come from Geograph (free to use with a credit, which is shown under each photo) and are only added to venues that have none.
       </p>
-      <button type="button" className="btn btn--style-secondary btn--size-small" disabled={busy} onClick={run}>
-        Import venue list
-      </button>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <button type="button" className="btn btn--style-secondary btn--size-small" disabled={busy} onClick={() => run('list')}>
+          Import venue list
+        </button>
+        <button type="button" className="btn btn--style-secondary btn--size-small" disabled={busy} onClick={() => run('photos')}>
+          Add free-to-use photos
+        </button>
+      </div>
       {status && <p role="status" style={{ marginBottom: 0 }}>{status}</p>}
     </section>
   )
