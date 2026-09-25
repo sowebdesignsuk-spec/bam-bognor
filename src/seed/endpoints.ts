@@ -2,6 +2,7 @@ import type { Endpoint } from 'payload'
 import { isAdminUser } from '../access'
 import { revalidatePaths } from '../lib/revalidate'
 import { removeSampleContent, seedDatabase } from './seed'
+import { importVenueList } from './venueList'
 
 const REVALIDATE = ['/', '/whats-on', '/venues', '/organisations', '/news', '/sitemap.xml']
 
@@ -27,6 +28,17 @@ export const deleteSampleContent: Endpoint = {
     if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
     const result = await removeSampleContent(req.payload)
     await revalidatePaths(req.payload, REVALIDATE)
+    return Response.json({ ok: true, ...result })
+  },
+}
+
+/** POST /api/venue-list: import BAM's venue spreadsheet as draft venues (administrators only). */
+export const importVenues: Endpoint = {
+  path: '/venue-list',
+  method: 'post',
+  handler: async (req) => {
+    if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
+    const result = await importVenueList(req.payload)
     return Response.json({ ok: true, ...result })
   },
 }

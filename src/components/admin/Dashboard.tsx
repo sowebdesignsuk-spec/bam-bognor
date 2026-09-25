@@ -2,6 +2,7 @@ import { Gutter } from '@payloadcms/ui'
 import type { Payload } from 'payload'
 import React from 'react'
 import { SampleContent } from './SampleContent'
+import { VenueImport } from './VenueImport'
 import { getDonationTotals } from '../../lib/donations/service'
 
 /**
@@ -230,6 +231,7 @@ export async function Dashboard({ payload, user }: Props) {
         </div>
       </section>
 
+      {isAdmin && <VenueImport />}
       {isAdmin && <SampleContent />}
     </Gutter>
   )

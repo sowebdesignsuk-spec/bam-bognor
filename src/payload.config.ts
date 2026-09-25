@@ -27,7 +27,7 @@ import { DonationSettings } from './globals/DonationSettings'
 import { Navigation, SiteSettings } from './globals/SiteSettings'
 import { blobStorage } from './lib/blobStorage'
 import { migrations } from './migrations'
-import { deleteSampleContent, loadSampleContent } from './seed/endpoints'
+import { deleteSampleContent, importVenues, loadSampleContent } from './seed/endpoints'
 import { notifyFormSubmission } from './lib/forms'
 import { exportDonations, stripeWebhook } from './lib/donations/endpoints'
 import { listingViewEndpoint } from './lib/listingViews'
@@ -75,7 +75,7 @@ export default buildConfig({
     Users,
   ],
   globals: [SiteSettings, Navigation, DonationSettings],
-  endpoints: [loadSampleContent, deleteSampleContent, stripeWebhook, exportDonations, listingViewEndpoint],
+  endpoints: [loadSampleContent, deleteSampleContent, importVenues, stripeWebhook, exportDonations, listingViewEndpoint],
   // Creates the agreed membership types, the Homepage and the contact form if they are missing.
   onInit: ensureStarterData,
   editor: bamEditor,

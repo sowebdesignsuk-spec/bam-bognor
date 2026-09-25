@@ -804,6 +804,10 @@ export interface Venue {
    * People who can update this listing from the member area (up to 3). Added automatically when you approve a claim; you can also add or remove people here.
    */
   managers?: (number | Member)[] | null;
+  /**
+   * Only BAM staff see this. Never shown on the website.
+   */
+  staffNotes?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1984,6 +1988,7 @@ export interface VenuesSelect<T extends boolean = true> {
       };
   slug?: T;
   managers?: T;
+  staffNotes?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

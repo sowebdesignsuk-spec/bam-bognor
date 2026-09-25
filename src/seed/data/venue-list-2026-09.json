@@ -1,0 +1,1203 @@
+[
+ {
+  "name": "Venue 24 at The Pier",
+  "types": [
+   "Pub / Bar",
+   "Music Venue"
+  ],
+  "description": "Venue 24 is the main entertainment space at Bognor Regis Pier, right on the seafront. It shares the pier building with the Legends and Sheiks late-night venues and runs a busy calendar of tribute nights, disco and DJ events, silent discos and daytime clubbing.\n\nThe room has a stage, dance floor, bar, PA and backstage changing rooms, with seating that can be laid out to suit the event. It is available for private hire, including parties, Christmas dos, corporate evenings, school and dance-school shows and awards nights.\n\nTickets for public events are usually sold online through Ticket Tailor.",
+  "capacity": null,
+  "address": {
+   "line1": "Bognor Regis Pier",
+   "line2": "The Esplanade",
+   "town": "Bognor Regis",
+   "postcode": "PO21 1SY"
+  },
+  "area": "Seafront",
+  "website": "https://bognorpier.co.uk/venue-24/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/venue24bognor/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/venue24bognor/"
+   }
+  ],
+  "contact": {
+   "email": "venue24@bognorpier.co.uk",
+   "phone": "01243 863786"
+  },
+  "facilities": [
+   "Stage",
+   "PA system",
+   "Bar",
+   "Green room"
+  ],
+  "access": [],
+  "performanceFacilities": "Stage, dance floor, PA system, backstage area with changing rooms, flexible seating",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Short walk from Bognor Regis railway station and town centre bus stops",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Capacity not published; spreadsheet blank.\n- Pier website also lists Instagram @venue24_legends_sheiks for the combined venues.\n\nOriginal spreadsheet row:\n- venue: Venue 24 – The Pier\n- type: Live music / event venue\n- licensing: Yes – bar\n- events: Regular live entertainment, discos and day-clubbing\n- hire: Yes\n- email: venue24@bognorpier.co.uk\n- phone: 01243 863786\n\nSources:\n- https://bognorpier.co.uk/venue-24/\n- https://www.facebook.com/venue24bognor/\n- https://www.tickettailor.com/events/venue24"
+ },
+ {
+  "name": "Regis Centre & Alexandra Theatre",
+  "types": [
+   "Theatre"
+  ],
+  "description": "The Alexandra Theatre, housed in the Regis Centre on Belmont Street, is Bognor Regis's main theatre and arts centre, a short walk from the seafront. The main auditorium seats around 357, and the building also includes smaller studio spaces such as the Little Alex (around 60).\n\nThe venue has hosted comedy, drama, concerts, pantomime, meetings and exhibitions, and spaces have been available to hire.\n\nPlease note: the building is currently closed for a major council-led redevelopment, with construction continuing through 2026. Check for a reopening date before planning any events here.",
+  "capacity": 357,
+  "address": {
+   "line1": "Belmont Street",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1BL"
+  },
+  "area": "Town Centre",
+  "website": "https://www.alexandratheatre.co.uk",
+  "socials": [],
+  "contact": {
+   "email": null,
+   "phone": "01243 867676"
+  },
+  "facilities": [
+   "Stage",
+   "Stage lighting",
+   "PA system",
+   "Bar"
+  ],
+  "access": [],
+  "performanceFacilities": "Proscenium main auditorium (approx. 357 seats) plus studio spaces; redevelopment adds a new auditorium lighting bridge",
+  "accessibilityNotes": "Redevelopment is intended to create a more accessible venue; details not yet published",
+  "parking": null,
+  "publicTransport": "Close to Bognor Regis town centre and railway station",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- TEMPORARILY CLOSED for redevelopment (Arun District Council / Neilcott Construction); still under construction as of March 2026, no reopening date announced. Not permanently closed.\n- Spreadsheet email hazellatus@regiscentre.co.uk looks like a personal staff address, could not be verified and may be out of date; phone also unverified while closed.\n- Future operator and post-refurbishment capacity not confirmed; 357 is the pre-closure figure.\n\nOriginal spreadsheet row:\n- venue: Regis Centre / Alexandra Theatre\n- type: Theatre / arts venue\n- licensing: Entertainment licensed\n- events: Concerts, performances, meetings and exhibitions\n- hire: Yes\n- capacity: 357 main theatre; Little Alex 60\n- email: hazellatus@regiscentre.co.uk\n- phone: 01243 867676\n\nSources:\n- https://www.britishtheatreguide.info/venues/690\n- https://en.wikipedia.org/wiki/Alexandra_Theatre,_Bognor_Regis\n- https://www.arun.gov.uk/news-archive/alexandra-theatre-redevelopment-sees-major-progress-on-roofing-and-internal-work-10352/\n- https://www.arun.gov.uk/news-archive/alexandra-theatre-construction-work-6-march-2026-10436"
+ },
+ {
+  "name": "Seasons at Bognor",
+  "types": [
+   "Function Venue"
+  ],
+  "description": "Seasons is the function suite at Bognor Regis Town Football Club on Nyewood Lane. The air-conditioned room seats around 130, or takes up to about 230 standing, and has a fully stocked bar, stage area, media equipment and access to outside space.\n\nAs well as weddings, parties and wakes, it hosts live music, recitals, quiz nights, workshops, craft fairs and community events, and is available for private and corporate hire. Staff can help on the day and the team can recommend local DJs, caterers and entertainers.\n\nParking is available on site.",
+  "capacity": 230,
+  "address": {
+   "line1": "Bognor Regis Town FC",
+   "line2": "Nyewood Lane",
+   "town": "Bognor Regis",
+   "postcode": "PO21 2TY"
+  },
+  "area": "Aldwick",
+  "website": "https://seasonsatbognor.com",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/seasonsatbognorregis/"
+   }
+  ],
+  "contact": {
+   "email": "Seasons@outlook.com",
+   "phone": "01243 862045"
+  },
+  "facilities": [
+   "Stage",
+   "Bar",
+   "PA system"
+  ],
+  "access": [],
+  "performanceFacilities": "Stage area, media/AV equipment, air conditioning",
+  "accessibilityNotes": null,
+  "parking": "On-site parking at the football ground",
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet email Jack@brtfc.co.uk is a personal club address; the venue's published hire email is Seasons@outlook.com.\n- Phone 01243 862045 not confirmed on the venue site (may be the football club line).\n- Capacity 130 seated / 230 max from spreadsheet only, not verified.\n\nOriginal spreadsheet row:\n- venue: Seasons @ Bognor Regis Town FC\n- type: Event / function venue\n- licensing: Yes – fully stocked bar\n- events: Live music, recitals, quizzes, workshops and community events\n- hire: Yes\n- capacity: 130 seated / up to 230\n- email: Jack@brtfc.co.uk\n- phone: 01243 862045\n\nSources:\n- https://bognorregistownfc.co.uk/venue-hire/\n- https://seasonsatbognor.com/\n- https://www.facebook.com/seasonsatbognorregis/"
+ },
+ {
+  "name": "The 381 Club (RAFA Bognor Regis)",
+  "types": [
+   "Pub / Bar",
+   "Social Club"
+  ],
+  "description": "The 381 Club is the Royal Air Forces Association club for Bognor Regis, overlooking Waterloo Square just off the seafront. It welcomes visitors as well as members and has a bar and a veranda.\n\nThere is regular entertainment, with Saturday nights normally kept for the club's own events, plus dance and darts nights and groups including a choir, line dancing, whist and crafts.\n\nThe function room holds around 80 people and a smaller meeting room takes about 14. Both can be hired, with drinks served during licensing hours.",
+  "capacity": 80,
+  "address": {
+   "line1": "19 Waterloo Square",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1TE"
+  },
+  "area": "Seafront",
+  "website": "https://www.381club.com",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/RAFABranch381BognorRegis/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/the381club/"
+   }
+  ],
+  "contact": {
+   "email": "admin@381club.com",
+   "phone": "01243 865615"
+  },
+  "facilities": [
+   "Bar",
+   "Stage",
+   "PA system",
+   "Kitchen"
+  ],
+  "access": [],
+  "performanceFacilities": "Function room with stage and PA",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Central location close to Bognor Regis town centre buses and railway station",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet email admin@rafa381.co.uk does not match the club website, which gives admin@381club.com. The older site rafabognorregis.co.uk also exists.\n- Saturday nights normally reserved for club entertainment (limits hire availability).\n\nOriginal spreadsheet row:\n- venue: RAFA 381 Club\n- type: Club / function room\n- licensing: Yes – alcohol during licensing hours\n- events: Regular entertainment; Saturday nights normally used for club entertainment\n- hire: Yes\n- capacity: 80 function room; 14 meeting room\n- email: admin@rafa381.co.uk\n- phone: 01243 865615\n\nSources:\n- https://www.381club.com/\n- https://bognorregis.u3asite.uk/u3a_venues/rafa-club/\n- https://www.facebook.com/RAFABranch381BognorRegis/"
+ },
+ {
+  "name": "The Phoenix Centre",
+  "types": [
+   "Community Centre"
+  ],
+  "description": "The Phoenix Centre is a newly built, eco-friendly community hub on The Regis Campus in Westloats Lane, run as part of United Learning alongside The Regis School. It was designed to be fully inclusive and serves young people and the wider community.\n\nSpaces include a main hall, meeting room, foyer, garden and café, plus a recording studio. The centre hosts functions, community gatherings and workshops, and rooms are available for event hire.\n\nContact the centre for capacities, prices and availability.",
+  "capacity": null,
+  "address": {
+   "line1": "The Regis Campus",
+   "line2": "Westloats Lane",
+   "town": "Bognor Regis",
+   "postcode": "PO21 5LH"
+  },
+  "area": "Other",
+  "website": "https://www.phoenixcentre.uk",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/people/Phoenix-Centre-Bognor-Regis/61561249261365/"
+   }
+  ],
+  "contact": {
+   "email": "info@phoenixcentre.uk",
+   "phone": null
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": "Main hall; recording studio on site",
+  "accessibilityNotes": "Described by the operator as a fully inclusive space; specific features not listed",
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: medium.\n\nTo check:\n- Official website could not be fetched; address taken from a United Learning job listing (Westloats Lane, PO21 5LH). Email not independently verified.\n- No phone number published; capacity unknown.\n- Area set to Other (north-west Bognor, Aldwick/Rose Green edge); could be Aldwick.\n\nOriginal spreadsheet row:\n- venue: Phoenix Centre\n- type: Community / event venue\n- licensing: Check with venue\n- events: Functions, community gatherings and workshops\n- hire: Yes\n- email: info@phoenixcentre.uk\n\nSources:\n- https://www.phoenixcentre.uk/\n- https://www.phoenixcentre.uk/facilities/event-hire\n- https://www.tes.com/jobs/vacancy/community-hub-co-ordinator-phoenix-centre-bognor-regis-west-sussex-2150423"
+ },
+ {
+  "name": "Regis School of Music",
+  "types": [
+   "Music School"
+  ],
+  "description": "The Regis School of Music is a local music charity on Sudley Road in central Bognor Regis. As well as individual lessons on a range of instruments and music exams, it acts as a dedicated venue for rehearsals and performances by local musicians and groups.\n\nIts recital hall hosts a long-running series of Sunday afternoon recitals, chamber music and occasional folk gigs, and it is home to groups such as the West Sussex Guitar Club.\n\nThe recital hall and other rooms can be hired for concerts, rehearsals and community groups.",
+  "capacity": null,
+  "address": {
+   "line1": "46 Sudley Road",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1ER"
+  },
+  "area": "Town Centre",
+  "website": "https://regisschoolofmusic.org.uk",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/RegisSchoolOfMusic"
+   }
+  ],
+  "contact": {
+   "email": "info@regisschoolofmusic.org.uk",
+   "phone": "01243 866462"
+  },
+  "facilities": [
+   "Piano"
+  ],
+  "access": [],
+  "performanceFacilities": "Recital hall used for piano and chamber recitals, plus smaller teaching/rehearsal rooms",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Central Bognor Regis, walking distance from the railway station",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet email info@regisschoolofmusic.org.uk not verified; Charity Commission lists recital@tiscali.co.uk.\n- Piano inferred from regular piano recitals (e.g. piano and cello recitals); recital hall capacity not published.\n\nOriginal spreadsheet row:\n- venue: Regis School of Music\n- type: Music / recital venue\n- licensing: Check with venue\n- events: Recitals, concerts, rehearsals and community groups\n- hire: Yes\n- capacity: Recital Hall; other rooms\n- email: info@regisschoolofmusic.org.uk\n- phone: 01243 866462\n\nSources:\n- https://southernclassical.co.uk/venue/the-regis-school-of-music\n- https://festivalofchichester.co.uk/venue/the-regis-school-of-music/\n- https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5041845/contact-information"
+ },
+ {
+  "name": "The Parish Centre (Catholic Parish of Bognor Regis)",
+  "types": [
+   "Church / Hall"
+  ],
+  "description": "The Parish Centre on Hislop Walk belongs to the Roman Catholic Parish of Bognor Regis and Slindon, close to the town centre. Its main hall offers around 1,300 sq ft of space for up to 100 people.\n\nIt is available to hire on weekdays and at weekends for celebrations, meetings, classes and events, with rates starting from about £15 an hour and special terms for charities. A fully equipped kitchen adjoins the hall, and there is a secure paved garden.\n\nThere is a private car park and accessible toilet facilities. Check with the parish about alcohol, which may need a Temporary Event Notice.",
+  "capacity": 100,
+  "address": {
+   "line1": "Hislop Walk",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1LP"
+  },
+  "area": "Town Centre",
+  "website": "https://www.bognorcatholicparish.co.uk/venue-hire.html",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/p/The-Parish-Centre-Bognor-Regis-100090728003718/"
+   }
+  ],
+  "contact": {
+   "email": "parish@bognorcatholicparish.co.uk",
+   "phone": "01243 823619"
+  },
+  "facilities": [
+   "Kitchen"
+  ],
+  "access": [
+   "Accessible toilet"
+  ],
+  "performanceFacilities": null,
+  "accessibilityNotes": "Accessible toilets and changing facilities",
+  "parking": "Private car park",
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Email is protected on the website so could not be read directly; spreadsheet email assumed correct.\n\nOriginal spreadsheet row:\n- venue: Roman Catholic Parish Centre, Hislop Walk\n- type: Community hall\n- licensing: Check with venue / TEN may be required\n- events: Celebrations, meetings, classes and events\n- hire: Yes\n- capacity: Up to 100\n- email: parish@bognorcatholicparish.co.uk\n- phone: 01243 823619\n\nSources:\n- https://www.bognorcatholicparish.co.uk/venue-hire.html\n- https://www.bognorcatholicparish.co.uk/contact.html"
+ },
+ {
+  "name": "The Rowland Rank Centre",
+  "types": [
+   "Community Centre"
+  ],
+  "description": "The Rowland Rank Centre is a converted Sussex barn set in its own grounds on the Aldwick side of Bognor Regis. It is run by the Bognor Regis Lions Club as a registered charity.\n\nThe main hall seats around 90, and there is a separate lounge and a fully equipped kitchen. It is used for community events, meetings, training, parties, weddings and playgroups, and is available for private hire through the booking manager.\n\nThere is on-site parking for around 25 cars, and the operator describes the building as disabled-friendly.",
+  "capacity": 90,
+  "address": {
+   "line1": "Aldwick Road",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 3QG"
+  },
+  "area": "Aldwick",
+  "website": "https://www.rowlandrank.com",
+  "socials": [],
+  "contact": {
+   "email": "RowlandRank@gmail.com",
+   "phone": "07592 700259"
+  },
+  "facilities": [
+   "Kitchen"
+  ],
+  "access": [],
+  "performanceFacilities": null,
+  "accessibilityNotes": "Described as disabled-friendly by the operator",
+  "parking": "On-site parking for about 25 cars",
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: medium.\n\nTo check:\n- Postcode PO21 3QG and 'Aldwick Rd' come from directory listings (Yell, venues4hire); the official site does not show the street address. Book-Online uses PO21 4LT, which is the charity's correspondence address (Grangewood Drive), not the venue.\n- Email RowlandRank@gmail.com not verified (website uses a contact form).\n\nOriginal spreadsheet row:\n- venue: Rowland Rank Centre\n- type: Community hall\n- licensing: Check with venue\n- events: Community events / private hire\n- hire: Yes\n- capacity: 90 seated\n- email: RowlandRank@gmail.com\n- phone: 07592 700259\n\nSources:\n- https://www.rowlandrank.com/\n- https://venues4hire.org/venue/details/24631/\n- https://www.yell.com/biz/rowland-rank-centre-bognor-regis-9104778/\n- https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/291625/contact-information"
+ },
+ {
+  "name": "Willowhale Community Centre",
+  "types": [
+   "Community Centre"
+  ],
+  "description": "Willowhale Community Centre is a community-run hall on Pryors Lane in Aldwick, managed by the Willowhale Community Association charity.\n\nIt is a well-used local venue for classes, clubs and activities such as dance, yoga and the Bognor Regis u3a, and is suited to a wide range of social, educational and business functions. It is available for hire; contact the centre for room sizes and rates.\n\nThe centre is reported to have good wheelchair access.",
+  "capacity": null,
+  "address": {
+   "line1": "90 Pryors Lane",
+   "line2": null,
+   "town": "Aldwick",
+   "postcode": "PO21 4JF"
+  },
+  "area": "Aldwick",
+  "website": null,
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/willowhalecommunitycentre/"
+   }
+  ],
+  "contact": {
+   "email": null,
+   "phone": "07931 966026"
+  },
+  "facilities": [],
+  "access": [
+   "Step-free access"
+  ],
+  "performanceFacilities": null,
+  "accessibilityNotes": "Good wheelchair access (per Bognor Regis u3a venue listing)",
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- No website or email found. An older listing gives landline 01243 265115; spreadsheet mobile 07931 966026 matches the u3a listing.\n- Capacity not published (directory classes it as medium, up to 150).\n\nOriginal spreadsheet row:\n- venue: Willowhale Community Centre\n- type: Community centre\n- licensing: Check with venue\n- events: Community activities / potential hire\n- hire: Yes\n- phone: 07931 966026\n\nSources:\n- https://bognorregis.u3asite.uk/u3a_venues/willowhale-community-centre/\n- https://venues4hire.org/venue/details/3223/willowhale-centre\n- https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/271379/full-print"
+ },
+ {
+  "name": "Bognor Regis Youth & Community Centre",
+  "types": [
+   "Community Centre"
+  ],
+  "description": "Bognor Regis Youth & Community Centre is a charity-run building on Westloats Lane, first built in 1938 and refurbished in 2024. It runs a weekly youth drop-in alongside low-cost activities for children, young people and the wider community.\n\nThe centre is available to hire at reasonable hourly rates. The main space is a large gym hall with a sprung floor and a stage, well suited to dance, performances and parties, and it can take around 200 seated or 400 standing. There is also a lounge room, a smaller mini hall, a full kitchen and a music room kitted out for band practice. Parking is available at the rear.",
+  "capacity": 200,
+  "address": {
+   "line1": "Westloats Lane",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 5JZ"
+  },
+  "area": "Other",
+  "website": "https://www.brycc.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/brycc22"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/brycc22/"
+   }
+  ],
+  "contact": {
+   "email": "brycc22@gmail.com",
+   "phone": "07516 719298"
+  },
+  "facilities": [
+   "Stage",
+   "Kitchen"
+  ],
+  "access": [
+   "Step-free access",
+   "Accessible toilet",
+   "Accessible parking"
+  ],
+  "performanceFacilities": "Large gym hall with sprung floor and staging area; mini hall; lounge room; equipped music/band practice room; full kitchen.",
+  "accessibilityNotes": "Listed with wheelchair access, accessible toilets and baby-changing facilities.",
+  "parking": "Ample free parking at the rear of the building.",
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet had no email or capacity; official email is brycc22@gmail.com. Capacity 200 seated / 400 standing from Hallshire listing (unverified by venue). Social URLs inferred from the @brycc22 handle shown on the official site - worth a quick click-check. Area set to 'Other' (west Bognor, between town centre and Bersted/Aldwick).\n\nOriginal spreadsheet row:\n- venue: Bognor Regis Youth & Community Centre\n- type: Community centre\n- licensing: Check with venue\n- events: Community activities / events\n- hire: Yes\n- phone: 07516 719298\n\nSources:\n- https://www.brycc.uk/\n- https://www.hallshire.com/halls/view/8153/bognor-regis-youth-community-centre\n- https://book-online.co.uk/venue/PO21-5JZ/bognor-regis-youth-and-community-centre/11522\n- https://bognorcan.wordpress.com/bognor-regis-youth-club-and-community-centre/"
+ },
+ {
+  "name": "The Hothampton Arms",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The Hothampton Arms is a town-centre pub on London Road, a short walk from the station and shopping streets. It has a strong reputation locally as a live music pub, with rock, blues and covers bands playing regularly, usually at weekends.\n\nIt also serves real ale and has pub games. Opening is mainly from midweek evenings through to Sunday, so check before planning anything early in the week. Bands and promoters looking for a gig, or anyone interested in private use of the space, should get in touch with the pub directly.",
+  "capacity": null,
+  "address": {
+   "line1": "49-51 London Road",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1PR"
+  },
+  "area": "Town Centre",
+  "website": null,
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/HothamptonArms/"
+   }
+  ],
+  "contact": {
+   "email": null,
+   "phone": "01243 681895"
+  },
+  "facilities": [
+   "Bar"
+  ],
+  "access": [],
+  "performanceFacilities": "Regular live band nights (rock/covers) - details of stage/PA not published.",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Town centre location, a few minutes' walk from Bognor Regis railway station and bus stops.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Email looks unreliable: spreadsheet has dan.07@hotmail.co.uk, CAMRA shows a garbled 'dan.70@thomail.co.uk' - probably dan.70@hotmail.co.uk; digits don't match, so email left null pending confirmation. Lemonrock lists an older phone (01243 921191, from when it was 'Jacks Beer & Burger Joint'); CAMRA confirms 01243 681895. Still trading - gigs listed into Oct 2026. Closed Mon-Tue.\n\nOriginal spreadsheet row:\n- venue: Hothampton Arms\n- type: Pub / music venue\n- licensing: Yes – pub\n- events: Live music; described as a popular pub/music venue\n- hire: Possible – enquire\n- email: dan.07@hotmail.co.uk\n- phone: 01243 681895\n\nSources:\n- https://southeast.camra.org.uk/viewnode.php?id=234092\n- https://www.lemonrock.com/hothamptonarmsbognorregis\n- https://www.facebook.com/HothamptonArms/\n- https://www.bandsintown.com/e/1036385325-hot-tamales-(uk)-at-the-hothampton-arms?came_from=209"
+ },
+ {
+  "name": "The William Hardwicke",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The William Hardwicke is a large pub and late bar on the High Street, in the building that was once the Sussex Hotel. By day it serves food and drinks, and at weekends it turns into one of the town's later-opening spots, with DJs playing into the early hours on Fridays and Saturdays.\n\nThe pub also puts on entertainment such as bottomless brunches and other themed nights. It advertises an event space that can be booked free of charge, making it worth a look for parties or social events. Contact the venue for availability and details.",
+  "capacity": null,
+  "address": {
+   "line1": "12 High Street",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1SR"
+  },
+  "area": "Town Centre",
+  "website": "https://www.thewilliamhardwicke.co.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/thewilliamhardwickebognor/"
+   }
+  ],
+  "contact": {
+   "email": "info@thewilliamhardwicke.co.uk",
+   "phone": "01243 931324"
+  },
+  "facilities": [
+   "Bar"
+  ],
+  "access": [],
+  "performanceFacilities": "Weekend DJ sets; free-to-book event space (size not published).",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Stagecoach 600 stops on the High Street about 100m away; Bognor Regis railway station about 500m.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Official site gives info@thewilliamhardwicke.co.uk (spreadsheet: hardwicke.bognor@gmail.com; CAMRA: william.hardwicke@gmail.com) - used the official one. Phone 01243 931324 matches the official site (CAMRA's 01243 868165 appears outdated). Spreadsheet says 'live music'; current site mainly promotes DJs rather than bands.\n\nOriginal spreadsheet row:\n- venue: The William Hardwicke\n- type: Pub / bar\n- licensing: Yes – full bar\n- events: Live music and other entertainment\n- hire: Possible – enquire\n- email: hardwicke.bognor@gmail.com\n- phone: 01243 931324\n\nSources:\n- https://www.thewilliamhardwicke.co.uk/\n- https://camra.org.uk/pubs/william-hardwicke-bognor-regis-135392\n- https://www.facebook.com/thewilliamhardwickebognor/"
+ },
+ {
+  "name": "The Waverley",
+  "types": [
+   "Pub / Bar",
+   "Outdoor Space"
+  ],
+  "description": "The Waverley sits right on the seafront at the western end of the Bognor promenade, towards Aldwick, with big windows and covered decking looking straight out to sea. It opens from breakfast time and serves food through the day, and it is both family and dog friendly.\n\nThere is a regular events programme including live music (often outdoor sets on weekend afternoons, weather permitting), comedy nights and charity quizzes, with some ticketed events. A function room is available to hire, and the pub is step-free throughout. Contact the pub to discuss bookings.",
+  "capacity": null,
+  "address": {
+   "line1": "18 Marine Drive West",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 2QA"
+  },
+  "area": "Aldwick",
+  "website": "https://www.waverleypub.co.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/Waverleypub/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/waverleyaldwick/"
+   }
+  ],
+  "contact": {
+   "email": "aldwickpubcompany@gmail.com",
+   "phone": "01243 955557"
+  },
+  "facilities": [
+   "Bar",
+   "Kitchen"
+  ],
+  "access": [
+   "Step-free access",
+   "Assistance dogs welcome"
+  ],
+  "performanceFacilities": "Function room for hire; live music including outdoor weekend afternoon sets on the covered decking; comedy and quiz nights.",
+  "accessibilityNotes": "Step-free throughout (CAMRA). Dog friendly.",
+  "parking": null,
+  "publicTransport": "Stagecoach 600 (Aldwick Post Office stop, about 200m); Bognor Regis railway station about 1.2km.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet email waverley@youngs.co.uk is out of date - the pub is now independently run by the Aldwick Pub Company (CAMRA email: aldwickpubcompany@gmail.com). The pub's what's-on page also shows 01243 823137; CAMRA and the spreadsheet agree on 01243 955557 - worth confirming. 'Assistance dogs welcome' inferred from dog-friendly listing.\n\nOriginal spreadsheet row:\n- venue: The Waverley\n- type: Pub / restaurant\n- licensing: Yes – pub\n- events: Live music; function room listed by CAMRA\n- hire: Yes / enquire\n- email: waverley@youngs.co.uk\n- phone: 01243 955557\n\nSources:\n- https://camra.org.uk/pubs/waverley-bognor-regis-135388\n- https://www.waverleypub.co.uk/whats-on\n- https://www.sussexexpress.co.uk/business/seaside-favourite-pub-in-bognor-regis-is-now-independently-owned-3661690\n- https://www.facebook.com/Waverleypub/"
+ },
+ {
+  "name": "Dog & Duck at the Claremont",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The Dog & Duck at the Claremont is a traditional two-bar pub on Scott Street, close to the town centre and seafront, with a lounge bar and a public bar with darts, pool and sports TV. The building keeps some attractive inter-war features such as panelling and period fireplaces.\n\nIt has been known for cask ales, beer festivals, a weekly quiz and live music, mainly at weekends. Please note that the pub was reported closed from July 2026 and its future is uncertain, so check its current status before making any plans.",
+  "capacity": null,
+  "address": {
+   "line1": "Scott Street",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1UH"
+  },
+  "area": "Town Centre",
+  "website": null,
+  "socials": [
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/dogandduckbognor/"
+   }
+  ],
+  "contact": {
+   "email": "dogandduckbognor@outlook.com",
+   "phone": "01243 865482"
+  },
+  "facilities": [
+   "Bar"
+  ],
+  "access": [],
+  "performanceFacilities": "Live music mainly at weekends; two bars (lounge and public).",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Stagecoach 600 (Bognor Museum stop, about 45m); Bognor Regis railway station about 600m.",
+  "staffNotes": "CLOSED: reported closed since July 2026 (CAMRA). Only publish if it reopens.\n\nImported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- CLOSED LONG TERM - CAMRA lists it as closed since 05/07/2026 with future uncertain (not confirmed permanent). Recommend hiding or marking closed until it reopens. Same operator/email as the Green Dragon (row 15).\n\nOriginal spreadsheet row:\n- venue: Dog & Duck at the Claremont\n- type: Pub\n- licensing: Yes – pub\n- events: Live music\n- hire: Possible – enquire\n- email: dogandduckbognor@outlook.com\n- phone: 01243 865482\n\nSources:\n- https://camra.org.uk/pubs/dog-duck-at-the-claremont-bognor-regis-135351\n- https://southeast.camra.org.uk/viewnode.php?id=234083\n- https://www.instagram.com/dogandduckbognor/"
+ },
+ {
+  "name": "The Green Dragon",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The Green Dragon is a long-established pub overlooking Steyne Gardens, just back from the seafront. It has changed name several times over the years (including the Queen Elizabeth II, Star & Garter and Dog & Duck) and now focuses on real cider alongside changing cask ales from local brewers.\n\nIt hosts beer festivals in spring and autumn, tap takeovers and live music, mostly at weekends. Opening hours are limited to Friday evenings and weekends, so plan around those. It is family and dog friendly. Speak to the pub about gigs or private events.",
+  "capacity": null,
+  "address": {
+   "line1": "3 The Steyne",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1TX"
+  },
+  "area": "Town Centre",
+  "website": null,
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/dogduckbognor/"
+   }
+  ],
+  "contact": {
+   "email": "dogandduckbognor@outlook.com",
+   "phone": "01243 865751"
+  },
+  "facilities": [
+   "Bar"
+  ],
+  "access": [],
+  "performanceFacilities": "Live music mostly at weekends; beer/cider festivals (March and October) and tap takeovers.",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Close to Stagecoach route 600; Bognor Regis railway station about 600m.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: medium.\n\nTo check:\n- Email dogandduckbognor@outlook.com is shared with Dog & Duck at the Claremont (row 14) - CAMRA lists it for both, as this pub was previously the Dog & Duck, so it may be correct but a venue-specific address would be better. Facebook page URL is still /dogduckbognor (now titled 'The Green Dragon'). Limited hours: closed Mon-Thu. Medium confidence as the recent rename is only documented on CAMRA/Facebook.\n\nOriginal spreadsheet row:\n- venue: Green Dragon\n- type: Pub\n- licensing: Yes – pub\n- events: Cider-focused pub; events to enquire\n- hire: Possible – enquire\n- email: dogandduckbognor@outlook.com\n- phone: 01243 865751\n\nSources:\n- https://camra.org.uk/pubs/green-dragon-bognor-regis-135353\n- https://www.facebook.com/dogduckbognor/"
+ },
+ {
+  "name": "The Hatter's Inn",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The Hatter's Inn is the town's Wetherspoon pub, on Queensway in the heart of the shopping area. It is named after Sir Richard Hotham, the 18th-century hat maker who set out to turn Bognor into a fashionable seaside resort.\n\nLike other Wetherspoon pubs it serves food and drink all day at budget prices, and it takes part in the chain's regular real ale festivals, sometimes with brewer events. There are TV screens, a projector and screen, and a licensed outside area. It is not a live music venue, but it is a handy, step-free meeting point in the town centre.",
+  "capacity": null,
+  "address": {
+   "line1": "2-10 Queensway",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1QT"
+  },
+  "area": "Town Centre",
+  "website": "https://www.jdwetherspoon.com/pubs/the-hatters-inn-bognor-regis",
+  "socials": [],
+  "contact": {
+   "email": null,
+   "phone": "01243 840206"
+  },
+  "facilities": [
+   "Bar",
+   "Kitchen",
+   "Projector"
+  ],
+  "access": [
+   "Step-free access"
+  ],
+  "performanceFacilities": "TV screens plus projector and screen; licensed outdoor area.",
+  "accessibilityNotes": "Step-free access (Wetherspoon listing).",
+  "parking": null,
+  "publicTransport": "Town centre, a short walk from Bognor Regis railway station and High Street bus stops.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet email p712@jdwetherspoon.co.uk not shown publicly on the Wetherspoon page (unverified, left null; Wetherspoon uses a web form). Website given is the Wetherspoon chain page rather than a standalone site.\n\nOriginal spreadsheet row:\n- venue: The Hatter's Inn\n- type: Pub / Wetherspoon\n- licensing: Yes – pub\n- events: Beer festivals and occasional brewer events\n- hire: Possible – enquire\n- email: p712@jdwetherspoon.co.uk\n- phone: 01243 840206\n\nSources:\n- https://www.jdwetherspoon.com/pubs/the-hatters-inn-bognor-regis\n- https://camra.org.uk/pubs/hatters-inn-bognor-regis-135357\n- https://www.inapub.co.uk/venues/the-hatters-inn/bognor-regis/po211qt/20942"
+ },
+ {
+  "name": "The Station Sports Bar",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The Station is a sports bar on Station Road, right opposite Bognor Regis railway station, which makes it easy to reach by train. It shows Sky Sports and TNT Sports daily on screens throughout and has pool tables, darts and a large open garden.\n\nAs well as sport, it puts on lively weekend events including karaoke, and it serves cask ale from Wadworth. There is no published function room, but event organisers can contact the bar to ask about using the space.",
+  "capacity": null,
+  "address": {
+   "line1": "26 Station Road",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1QF"
+  },
+  "area": "Town Centre",
+  "website": "https://www.thestationsportsbar.co.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/TheStationBognor/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/thestationbognor/"
+   }
+  ],
+  "contact": {
+   "email": "info@thestationsportsbar.co.uk",
+   "phone": "01243 864148"
+  },
+  "facilities": [
+   "Bar"
+  ],
+  "access": [],
+  "performanceFacilities": "Weekend events including karaoke; pool and darts; large garden.",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Bognor Regis railway station about 100m; Stagecoach 700 about 140m.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Phone conflict: official site shows 01243 864724, while CAMRA and spreadsheet show 01243 864148 - confirm with venue. Official email info@thestationsportsbar.co.uk; spreadsheet's thestationbognor@gmail.com also appears on CAMRA (both likely valid). Official site's title oddly says 'Littlehampton Pub' but the address is Bognor.\n\nOriginal spreadsheet row:\n- venue: The Station\n- type: Sports bar / pub\n- licensing: Yes – pub\n- events: Sports bar; events to enquire\n- hire: Possible – enquire\n- email: thestationbognor@gmail.com\n- phone: 01243 864148\n\nSources:\n- https://www.thestationsportsbar.co.uk/\n- https://camra.org.uk/pubs/station-bognor-regis-135380\n- https://www.facebook.com/TheStationBognor/"
+ },
+ {
+  "name": "Rocks Bar & Grill",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "Rocks Bar & Grill is a sports bar and restaurant on the High Street in the town centre. It serves freshly cooked food including Sunday roasts, and shows live sport across more than a dozen screens.\n\nThe bar has resident DJs and runs its own events programme, with later opening on Friday and Saturday nights. It is child and pet friendly. There is a function room available for private hire and larger parties, so it could suit celebrations or social events. Get in touch with the venue for booking details.",
+  "capacity": null,
+  "address": {
+   "line1": "41-43 High Street",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1RX"
+  },
+  "area": "Town Centre",
+  "website": "https://www.rocksbognor.com/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/rocksbarandrestaurant/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/rocksbognor/"
+   }
+  ],
+  "contact": {
+   "email": "info@rocksbognor.com",
+   "phone": "01243 859452"
+  },
+  "facilities": [
+   "Bar",
+   "Kitchen"
+  ],
+  "access": [],
+  "performanceFacilities": "Resident DJs; function room for private hire; 13+ screens for live sport.",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Town centre High Street location, short walk from Bognor Regis railway station and bus stops.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet columns swapped/wrong: phone column holds a CAMRA URL and email column holds a mobile number (07513 420922, unverified). Official contact: 01243 859452 / info@rocksbognor.com. Also has TikTok (rocks-bognor-regis) and LinkedIn (rocks-bar-grill) listed on its site - exact URLs not captured.\n\nOriginal spreadsheet row:\n- venue: Rocks Bar & Grill\n- type: Bar / grill\n- licensing: Yes – bar\n- events: Sports bar; events to enquire\n- hire: Possible – enquire\n- email: 07513 420922\n- phone: https://southeast.camra.org.uk/pubguide\n\nSources:\n- https://www.rocksbognor.com/\n- https://lovebognorregis.co.uk/eat-and-drink/rocks/\n- https://ratings.food.gov.uk/business/1671009/rocks-bar-grill-bognor-regis"
+ },
+ {
+  "name": "Felpham Memorial Village Hall",
+  "types": [
+   "Church / Hall",
+   "Community Centre"
+  ],
+  "description": "Felpham Memorial Village Hall is a charity-run community hall in the heart of Felpham village, on Vicarage Lane. It is home to the popular Jazz at the Village nights, alongside regular classes, clubs and community activities.\n\nThe main hall has a wood-block dance floor and a stage with microphones and lighting, and it is licensed by Arun District Council for public entertainment and theatre. A separate Jubilee Room is also available.\n\nBoth rooms can be hired for one-off events or regular sessions. Hirers can bring their own caterers, and a servery can be used as a bar, with alcohol covered by the hirer's own Temporary Event Notice.",
+  "capacity": null,
+  "address": {
+   "line1": "17-19 Vicarage Lane",
+   "line2": null,
+   "town": "Felpham",
+   "postcode": "PO22 7DZ"
+  },
+  "area": "Felpham",
+  "website": "https://felphamvillagehall.org.uk/",
+  "socials": [],
+  "contact": {
+   "email": "felphamvillagehall@gmail.com",
+   "phone": "07748 739385"
+  },
+  "facilities": [
+   "Stage",
+   "PA system",
+   "Stage lighting",
+   "Kitchen"
+  ],
+  "access": [
+   "Step-free access",
+   "Accessible toilet"
+  ],
+  "performanceFacilities": "Stage with microphones and stage lighting; wood-block dance floor; kitchen/servery usable as a bar",
+  "accessibilityNotes": "Easy level access to the main hall and a disabled toilet",
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Registered charity no. 305367; spreadsheet phone and email match the official site. Capacity not published.\n\nOriginal spreadsheet row:\n- venue: Felpham Memorial Village Hall\n- type: Village hall\n- licensing: Entertainment licence; alcohol via hirer/TEN if charged\n- events: Regular Jazz at the Village, classes and other activities\n- hire: Yes\n- email: felphamvillagehall@gmail.com\n- phone: 07748 739385\n\nSources:\n- https://felphamvillagehall.org.uk/\n- https://www.felphamvillageconservation.co.uk/living-history-locations/felpham-memorial-village-hall\n- https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/305367/contact-information"
+ },
+ {
+  "name": "Felpham Community Hall",
+  "types": [
+   "Community Centre"
+  ],
+  "description": "Felpham Community Hall is a modern community centre run by Felpham Parish Council. It opened in 2017 on the Blake's Mead estate off Meaden Way and hosts a busy weekly programme including preschool sessions, dance, yoga, martial arts and fitness classes.\n\nThe main hall seats about 150 at tables or holds around 350 standing, which makes it one of the larger hireable rooms in the area. A second room, a conference room and a lobby area are also available for meetings and smaller events.\n\nThe hall can be booked by the hour for private functions, performances and community events. Evening and weekend rates are published on the parish council website.",
+  "capacity": 150,
+  "address": {
+   "line1": "Meaden Way",
+   "line2": "Blake's Mead",
+   "town": "Felpham",
+   "postcode": "PO22 8FA"
+  },
+  "area": "Felpham",
+  "website": "https://felphampc.gov.uk/about-felpham/felpham-community-hall",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/FelphamCommunityHall/"
+   },
+   {
+    "platform": "X / Twitter",
+    "url": "https://twitter.com/FelphamPC"
+   }
+  ],
+  "contact": {
+   "email": "CommunityHallFelpham@gmail.com",
+   "phone": "07927 032444"
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": "Main hall of 180 sq m (about 150 seated at tables or 350 standing), plus Room 2, a conference room and a lobby",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- The official name is 'Felpham Community Hall' (run by Felpham Parish Council). 'Conference Centre' is used by some listings only.\n- The spreadsheet's capacity of 50–150 understates it: the official figure is 150 seated or 350 standing.\n- The outdoor sports areas and changing rooms are managed by Arun District Council, not the parish council.\n\nOriginal spreadsheet row:\n- venue: Felpham Community Hall & Conference Centre\n- type: Community / conference venue\n- licensing: Check with venue\n- events: Community events, meetings and private functions\n- hire: Yes\n- capacity: 50–150 (community audit)\n- email: CommunityHallFelpham@gmail.com\n- phone: 07927 032444\n\nSources:\n- https://felphampc.gov.uk/about-felpham/felpham-community-hall\n- https://felphampc.gov.uk/about-felpham/main-hall/\n- https://www.facebook.com/FelphamCommunityHall/"
+ },
+ {
+  "name": "Beachcroft Hotel",
+  "types": [
+   "Hotel",
+   "Pub / Bar"
+  ],
+  "description": "The Beachcroft is an independent seafront hotel on Clyde Road in Felpham, just east of Bognor Regis. As well as bedrooms and beach hut suites, it has several places to eat and drink, including a restaurant, a bistro bar and a beach terrace bar.\n\nThe hotel publishes a yearly events guide, with dinner events, party nights and festive celebrations. It also hosts private functions such as birthdays and anniversaries.\n\nDining spaces take roughly 16 to 60 guests, and some events can hold up to about 100. Organisers looking for a function room with catering and a bar on site should contact the events team.",
+  "capacity": 100,
+  "address": {
+   "line1": "Clyde Road",
+   "line2": null,
+   "town": "Felpham",
+   "postcode": "PO22 7AH"
+  },
+  "area": "Felpham",
+  "website": "https://beachcroft-hotel.co.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/BeachcroftHotel"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/beachcroftbeachhuts"
+   },
+   {
+    "platform": "X / Twitter",
+    "url": "https://twitter.com/Beachcrofthotel"
+   }
+  ],
+  "contact": {
+   "email": "reservations@beachcroft-hotel.co.uk",
+   "phone": "01243 827142"
+  },
+  "facilities": [
+   "Bar",
+   "Kitchen"
+  ],
+  "access": [],
+  "performanceFacilities": "Restaurant and bar spaces used for functions and party nights; no dedicated stage found",
+  "accessibilityNotes": "The hotel publishes an access statement on its website",
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- The capacity of 100 is taken from the spreadsheet ('up to 100 for certain events') and is not verified.\n- Booking.com lists the hotel as 'BW Signature Collection'. The official site uses 'Beachcroft Hotel & Beach Hut Suites'.\n\nOriginal spreadsheet row:\n- venue: Beachcroft Hotel\n- type: Hotel / function venue\n- licensing: Yes – hotel / bar\n- events: Regular hotel events; private celebrations\n- hire: Yes\n- capacity: 16–60 dining; up to 100 certain events\n- email: reservations@beachcroft-hotel.co.uk\n- phone: 01243 827142\n\nSources:\n- https://beachcroft-hotel.co.uk/contact-us/\n- https://beachcroft-hotel.co.uk/\n- https://beachcroft-hotel.co.uk/content/uploads/2025/06/2025.26-Events-Guide.pdf"
+ },
+ {
+  "name": "The George Inn",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The George Inn is a 16th-century former coaching inn in the middle of Felpham village. It has two bars, a dining area, a conservatory and an enclosed garden. Food is served, and it is family and dog friendly.\n\nAs well as occasional live music, the pub has hosted a comedy club, a guitar club, and paint-and-sip evenings.\n\nA function room is available to hire, which could suit small gigs, workshops or private parties. Contact the pub directly to discuss dates and numbers.",
+  "capacity": null,
+  "address": {
+   "line1": "102 Felpham Road",
+   "line2": null,
+   "town": "Felpham",
+   "postcode": "PO22 7PL"
+  },
+  "area": "Felpham",
+  "website": "https://www.georgeinnfelpham.co.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/GeorgeInnFelpham/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/georgeinnfelpham"
+   }
+  ],
+  "contact": {
+   "email": "info@georgeinnfelpham.co.uk",
+   "phone": "01243 824177"
+  },
+  "facilities": [
+   "Bar",
+   "Kitchen"
+  ],
+  "access": [],
+  "performanceFacilities": "Function room available to hire; occasional live music",
+  "accessibilityNotes": "CAMRA notes mobility access is via the garden or a narrower side door",
+  "parking": "Parking available (per CAMRA)",
+  "publicTransport": "Stagecoach buses 63 and 700 stop within about 100m; Bognor Regis station is about 2km away",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- The spreadsheet had no email. The official site gives info@georgeinnfelpham.co.uk.\n\nOriginal spreadsheet row:\n- venue: The George Inn\n- type: Pub\n- licensing: Yes – pub\n- events: Events to enquire\n- hire: Possible – enquire\n- phone: 01243 824177\n\nSources:\n- https://www.georgeinnfelpham.co.uk/\n- https://camra.org.uk/pubs/george-inn-felpham-135515\n- https://www.facebook.com/GeorgeInnFelpham/"
+ },
+ {
+  "name": "The Fox Inn",
+  "types": [
+   "Pub / Bar"
+  ],
+  "description": "The Fox Inn is an independent pub on Waterloo Road, a short walk from Felpham beach. The current building dates from 1949 and still has its original wood panelling. A blue plaque marks William Blake's arrest on the site in 1803.\n\nThe pub hosts live music and other events, which are listed on its What's On page. It serves food and a changing range of real ales.\n\nThere is a function room for private hire and a large garden. It is worth contacting the pub about gigs, launches or private parties.",
+  "capacity": null,
+  "address": {
+   "line1": "Waterloo Road",
+   "line2": null,
+   "town": "Felpham",
+   "postcode": "PO22 7EH"
+  },
+  "area": "Felpham",
+  "website": "https://www.thefoxfelpham.com/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/felphamFox"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/felphamfox"
+   }
+  ],
+  "contact": {
+   "email": "info@thefoxfelpham.com",
+   "phone": "01243 829363"
+  },
+  "facilities": [
+   "Bar",
+   "Kitchen"
+  ],
+  "access": [
+   "Step-free access"
+  ],
+  "performanceFacilities": "Live music; function room; large beer garden (CAMRA lists garden seating for up to 300)",
+  "accessibilityNotes": "CAMRA lists step-free access to all areas",
+  "parking": "Car park on site (per CAMRA)",
+  "publicTransport": "Stagecoach buses 63 and 700 stop about 120m away; Bognor Regis station is about 1.75km away",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nOriginal spreadsheet row:\n- venue: The Fox Inn\n- type: Pub\n- licensing: Yes – pub\n- events: Events to enquire\n- hire: Possible – enquire\n- email: info@thefoxfelpham.com\n- phone: 01243 829363\n\nSources:\n- https://camra.org.uk/pubs/fox-inn-felpham-135513\n- https://www.thefoxfelpham.com/whats-on\n- https://www.bognorregisbeach.co.uk/eating-and-drinking/pubs-bars/fox-inn-felpham"
+ },
+ {
+  "name": "Felpham Community College",
+  "types": [
+   "School"
+  ],
+  "description": "Felpham Community College is a large 11–18 secondary school on Felpham Way. It shares its campus with Arun Leisure Centre. Drama and music are taught in the Blake Building, which opened in 2020, and the school stages its own productions and concerts during the year.\n\nOutside school hours, spaces including the main hall can be hired through the SchoolHire booking platform. This could suit rehearsals, performances, workshops and community events.\n\nCheck availability, prices and room details on SchoolHire.",
+  "capacity": null,
+  "address": {
+   "line1": "Felpham Way",
+   "line2": null,
+   "town": "Felpham",
+   "postcode": "PO22 8EL"
+  },
+  "area": "Felpham",
+  "website": "https://www.felpham.com/",
+  "socials": [
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/felphamcc/"
+   }
+  ],
+  "contact": {
+   "email": "fcc@felpham.org.uk",
+   "phone": "01243 826511"
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": "Main hall is bookable via SchoolHire; Drama and Music are based in the Blake Building (opened 2020)",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- The phone (01243 826511) and email (fcc@felpham.org.uk) could not be verified in this pass. The school's website domain is felpham.com, so the email domain should be checked. Hire enquiries should go via SchoolHire.\n\nOriginal spreadsheet row:\n- venue: Felpham Community College\n- type: School / community event space\n- licensing: Check with venue\n- events: School performances and community events\n- hire: Yes / via SchoolHire\n- email: fcc@felpham.org.uk\n- phone: 01243 826511\n\nSources:\n- https://en.wikipedia.org/wiki/Felpham_Community_College\n- https://schoolhire.co.uk/bognorregis/felpham\n- https://schoolhire.co.uk/bognorregis/felpham/main-hall/35865\n- https://www.felpham.com/2025/03/17/performing-arts-students-perform-as-part-of-national-theatre-connections/"
+ },
+ {
+  "name": "King George V Playing Field",
+  "types": [
+   "Outdoor Space"
+  ],
+  "description": "King George V Playing Field is a 13-acre public green space on Summerley Lane in Felpham, owned and managed by Arun District Council. Day to day, it is used for football, walking and play, with a children's play area and a surfaced path around the field.\n\nThe field also works as an outdoor event space and has hosted community events and travelling funfairs. It already holds a premises licence for music and regulated entertainment.\n\nOrganisers wanting to use the field should apply through Arun District Council's events team.",
+  "capacity": null,
+  "address": {
+   "line1": "Summerley Lane",
+   "line2": null,
+   "town": "Felpham",
+   "postcode": "PO22 7HY"
+  },
+  "area": "Felpham",
+  "website": "https://www.arun.gov.uk/event-maps/",
+  "socials": [],
+  "contact": {
+   "email": "events@arun.gov.uk",
+   "phone": null
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": "Open grass field of about 13 acres; no permanent stage or power confirmed",
+  "accessibilityNotes": "Tarmac path of about 3/4 mile around the field",
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- The spreadsheet email licensing@arun.gov.uk is for licensing. Event bookings on council land go to events@arun.gov.uk, and a premises licence or TEN is handled separately by licensing.\n- The field is held as a registered charity (King George V Field, Summerley Lane, Felpham, 1086365).\n\nOriginal spreadsheet row:\n- venue: King George V Playing Field\n- type: Outdoor event site\n- licensing: Existing premises licence for music/regulated entertainment\n- events: Council/community events\n- hire: By arrangement\n- email: licensing@arun.gov.uk\n\nSources:\n- https://www.bognorregisbeach.co.uk/what-to-see-and-do-bognor-regis/parks-gardens/king-george-v-playing-fields\n- https://www.arun.gov.uk/event-maps/\n- https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/3980991/full-print"
+ },
+ {
+  "name": "Bognor Regis Seafront & Esplanade",
+  "types": [
+   "Outdoor Space"
+  ],
+  "description": "Bognor Regis seafront, running along the Esplanade and promenade, is the town's main outdoor event space. The area includes Place St Maur, a refurbished public square by the Edwardian arcade with water jets, seating and a space set aside for community events.\n\nThe seafront hosts large public events through the year, including summer festivals, funfairs and the Illuminate light event. It already holds a premises licence for music and regulated entertainment.\n\nBookings for events on the seafront go through Arun District Council's events team.",
+  "capacity": null,
+  "address": {
+   "line1": "The Esplanade",
+   "line2": "Promenade (incl. Place St Maur)",
+   "town": "Bognor Regis",
+   "postcode": "PO21 1BL"
+  },
+  "area": "Seafront",
+  "website": "https://www.arun.gov.uk/event-maps/",
+  "socials": [],
+  "contact": {
+   "email": "events@arun.gov.uk",
+   "phone": null
+  },
+  "facilities": [],
+  "access": [
+   "Step-free access",
+   "Accessible parking"
+  ],
+  "performanceFacilities": "Open promenade and Place St Maur event square; no permanent stage confirmed",
+  "accessibilityNotes": "Level access along the promenade and at Place St Maur, with disabled parking nearby",
+  "parking": "Seafront and town-centre car parks nearby",
+  "publicTransport": "Bognor Regis railway station and the bus station are a short walk away",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: medium.\n\nTo check:\n- This is a stretch of seafront, not a single address. The postcode PO21 1BL is for Place St Maur and is used as a representative point.\n- The spreadsheet email licensing@arun.gov.uk should be events@arun.gov.uk for event bookings. Some town events are run by Bognor Regis Town Council.\n\nOriginal spreadsheet row:\n- venue: Bognor Regis Seafront / The Esplanade\n- type: Outdoor event site\n- licensing: Existing premises licence for music/regulated entertainment\n- events: Council / public events\n- hire: By arrangement\n- email: licensing@arun.gov.uk\n\nSources:\n- https://lovebognorregis.co.uk/see-and-do/placestmaur/\n- https://www.arun.gov.uk/event-maps/\n- https://www.visitsoutheastengland.com/events/illuminate-bognor-regis-p2419891"
+ },
+ {
+  "name": "The Shore Community Church",
+  "types": [
+   "Church / Hall"
+  ],
+  "description": "The Shore is a friendly, modern church on Victoria Drive, a short walk from Bognor Regis town centre. It is the town's Baptist congregation and describes itself as welcoming to everyone, with a particular focus on young people.\n\nAlongside Sunday worship (with coffee beforehand), the church is involved in local community work, including support for the Bognor Regis foodbank and a Renew wellbeing space. Organisers interested in using the building for concerts, rehearsals or community events should contact the church office to ask about room availability and hire.",
+  "capacity": null,
+  "address": {
+   "line1": "73 Victoria Drive",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 2TD"
+  },
+  "area": "Town Centre",
+  "website": "https://www.theshorecommunity.church",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/theshorecommunity/"
+   }
+  ],
+  "contact": {
+   "email": null,
+   "phone": "01243 821891"
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": null,
+  "accessibilityNotes": null,
+  "parking": "Parking available on site (per Love Bognor Regis listing).",
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Church website could not be fetched (redirect loop), so no email, capacity or hire details confirmed. Findachurch notes 73 Victoria Drive may be the office rather than the worship venue, though Love Bognor Regis lists the same address for the church.\n\nOriginal spreadsheet row:\n- venue: Shore\n- type: Community church\n\nSources:\n- https://www.findachurch.co.uk/church/bognor-regis/23886.htm\n- https://lovebognorregis.co.uk/see-and-do/the-shore-community-church/\n- https://www.facebook.com/theshorecommunity/\n- https://www.renewwellbeing.org.uk/our-centres/south-east/171-west-sussex/588-bognor-regis-renew-139"
+ },
+ {
+  "name": "Jeneses Community Centre & Foodbank",
+  "types": [
+   "Community Centre"
+  ],
+  "description": "Jeneses is a grassroots community centre and foodbank on Linden Road, on the western side of Bognor Regis town centre. Its main work is supporting local people with food parcels, and it relies on donations of food, money and volunteers' time.\n\nThe centre also works as a community hub and posts its news and current needs on Facebook. It is a small, informal space rather than a performance venue, but it could suit community-focused events, workshops or fundraisers. Get in touch with the team directly to ask about using the space.",
+  "capacity": null,
+  "address": {
+   "line1": "45 Linden Road",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 2AP"
+  },
+  "area": "Town Centre",
+  "website": null,
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/jenesescommunitycentre/"
+   }
+  ],
+  "contact": {
+   "email": "jenesescommunity@gmail.com",
+   "phone": "07782 982894"
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": null,
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet spelling 'Jenesis'; the organisation spells itself 'Jeneses'. No official website; contact email is a gmail organisational address. No details found on rooms, capacity or accessibility.\n\nOriginal spreadsheet row:\n- venue: Jenesis\n- type: Community centre and food bank\n\nSources:\n- https://www.givefood.org.uk/needs/at/jeneses-community-centre/\n- https://www.foodbanks.co.uk/foodbank-listing/jeneses-community-centre-food-bank-linden-road/\n- https://ratings.food.gov.uk/business/1631500/jeneses-community-centre-foodbank-bognor-regis\n- https://www.facebook.com/jenesescommunitycentre/"
+ },
+ {
+  "name": "Newtown Sports & Social Club",
+  "types": [
+   "Social Club",
+   "Pub / Bar"
+  ],
+  "description": "Newtown Sports & Social Club is a members' club in North Bersted, run on a not-for-profit basis by and for its members. It is a sizeable place, with several bars, a large hall, a smaller function room, a snooker room, and pool and darts areas, plus an outdoor grassy area.\n\nThe club hosts a mix of entertainment, including live music, comedy nights, karaoke, quizzes, DJs and live sport on big screens. Its function rooms are available for parties and events, which makes it a good option for gigs and community fundraisers in the north of town. There is plenty of parking.",
+  "capacity": null,
+  "address": {
+   "line1": "16A Greencourt Drive",
+   "line2": "North Bersted",
+   "town": "Bognor Regis",
+   "postcode": "PO21 5EU"
+  },
+  "area": "Bersted",
+  "website": "http://www.newtownsocial.co.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/newtown.socialclub/"
+   }
+  ],
+  "contact": {
+   "email": null,
+   "phone": "01243 823930"
+  },
+  "facilities": [
+   "Bar"
+  ],
+  "access": [],
+  "performanceFacilities": "Large hall and a smaller function room; hosts live music, comedy, karaoke and DJ nights. Four bars.",
+  "accessibilityNotes": null,
+  "parking": "Ample on-site parking.",
+  "publicTransport": "About 1 mile from Bognor Regis railway station.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Club website is http only. Capacity not published (Venues4Hire says 'medium venue, up to 150'). No email found. Members' club: non-members may need to be signed in.\n\nOriginal spreadsheet row:\n- venue: The New Town Social club\n- type: Social Club \n\nSources:\n- http://www.newtownsocial.co.uk/\n- https://venues4hire.org/venue/details/24585/newtown-sports-social-club\n- https://www.useyourlocal.com/pubs/newtown-sports-and-social-club-bognor-regis-20890/\n- https://www.bognor.today/clubs-and-community-groups/newtown-social-club\n- https://www.facebook.com/newtown.socialclub/"
+ },
+ {
+  "name": "Heygates Bookshop",
+  "types": [
+   "Bookshop"
+  ],
+  "description": "Heygates is an independent, family-run bookshop inside the Grade II listed railway station building in Bognor Regis town centre. It sells new and second-hand books, along with antiquarian titles, maps, comics, jigsaws, cards and coffee.\n\nThe shop hosts book signings, author talks, reading groups and workshops, and has held larger celebrations of books with visiting best-selling writers. It suits literary events, readings and small, informal performances. Anyone hoping to put on an event there should contact the shop directly. It is open Monday to Saturday, 10am to 5pm.",
+  "capacity": null,
+  "address": {
+   "line1": "Station Square",
+   "line2": "Station Road",
+   "town": "Bognor Regis",
+   "postcode": "PO21 1BA"
+  },
+  "area": "Town Centre",
+  "website": "https://heygatesbooks.com/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/p/Heygates-Bookshop-100063466121399/"
+   },
+   {
+    "platform": "Instagram",
+    "url": "https://www.instagram.com/heygatesbooks/"
+   }
+  ],
+  "contact": {
+   "email": null,
+   "phone": "01243 860079"
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": "Hosts author talks, book signings, reading groups and workshops.",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Inside Bognor Regis railway station; bus stops nearby.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Spreadsheet spelling 'Haygates'; correct name is 'Heygates'. Shop email was obfuscated on the website, so not captured. The 'space' mentioned in the spreadsheet is not described online; capacity unknown.\n\nOriginal spreadsheet row:\n- venue: Haygates\n- type: Bookshop and Space\n\nSources:\n- https://heygatesbooks.com/\n- https://lovebognorregis.co.uk/see-and-do/heygates-bookshop/\n- https://www.sussexexpress.co.uk/news/people/chance-to-meet-sunday-times-best-selling-author-at-magic-of-books-day-in-bognor-regis-bookshop-4720403"
+ },
+ {
+  "name": "Aldwick Baptist Church",
+  "types": [
+   "Church / Hall"
+  ],
+  "description": "Aldwick Baptist Church is a friendly, relaxed church on Gossamer Lane in the heart of Aldwick. Its Sunday service starts at 10:30am and is followed by tea and coffee. Services are also live-streamed.\n\nDuring the week the church runs a range of groups for adults, children and young people. It is a local community base rather than a dedicated arts venue, but it could suit concerts, choirs or community events. Room hire is not advertised online, so organisers should contact the church to ask about availability.",
+  "capacity": null,
+  "address": {
+   "line1": "43 Gossamer Lane",
+   "line2": null,
+   "town": "Aldwick",
+   "postcode": "PO21 3DD"
+  },
+  "area": "Aldwick",
+  "website": "https://www.aldwickbaptist.co.uk/",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/AldwickBaptistChurch/"
+   }
+  ],
+  "contact": {
+   "email": "contact@aldwickbaptist.co.uk",
+   "phone": "07743 257860"
+  },
+  "facilities": [],
+  "access": [],
+  "performanceFacilities": null,
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- No details found on hall size, capacity, facilities or accessibility. Phone is a mobile number listed as the church contact.\n\nOriginal spreadsheet row:\n- venue: Aldwick Baptist Church\n- type: Church\n\nSources:\n- https://www.aldwickbaptist.co.uk/\n- https://www.aldwickbaptist.co.uk/contact\n- https://oscar.org.uk/organisations/aldwick-baptist-church\n- https://www.findachurch.co.uk/church/aldwick-bognor-regis/10200.htm"
+ },
+ {
+  "name": "Bognor Regis Quaker Meeting House",
+  "types": [
+   "Church / Hall"
+  ],
+  "description": "The Quaker Meeting House is a calm, central building on Victoria Drive, one block back from the seafront, with a secluded garden at the rear. Quakers meet for worship here every Sunday at 10:30am.\n\nThe building has two meeting rooms that can be hired separately or together by the hour, session or day. There is a well-equipped kitchen, a digital projector and screen, a whiteboard and free Wi-Fi. It suits workshops, rehearsals, talks, small recitals and classes, and the meeting says it is especially sympathetic on costs for start-ups. There is off-street parking.",
+  "capacity": null,
+  "address": {
+   "line1": "6 Victoria Drive",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 2RJ"
+  },
+  "area": "Town Centre",
+  "website": "https://bognor-regis.quakermeeting.org/",
+  "socials": [],
+  "contact": {
+   "email": "bognorquakers@gmail.com",
+   "phone": "01243 823980"
+  },
+  "facilities": [
+   "Kitchen",
+   "Projector"
+  ],
+  "access": [
+   "Step-free access"
+  ],
+  "performanceFacilities": "Two rooms, hireable separately or together; digital projector and screen, whiteboard, flip chart, Wi-Fi.",
+  "accessibilityNotes": "Website states there is easy disabled access to the building.",
+  "parking": "Off-street parking.",
+  "publicTransport": null,
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: high.\n\nTo check:\n- Room capacities not published. The 'Step-free access' tag is based on the website's 'easy disabled access' wording.\n\nOriginal spreadsheet row:\n- venue: Quakers Church \n- type: Church\n\nSources:\n- https://bognor-regis.quakermeeting.org/\n- https://bognor-regis.quakermeeting.org/room-hire/\n- https://www.quaker.org.uk/meetings/bognor-regis"
+ },
+ {
+  "name": "The Salvation Army Bognor Regis (The Hub)",
+  "types": [
+   "Church / Hall",
+   "Community Centre"
+  ],
+  "description": "The Hub is the Salvation Army's church and community centre in Bognor Regis town centre, on the corner of Canada Grove near Queensway. Sunday worship at 11am features a brass band, a pianist and a contemporary worship band.\n\nThrough the week there are drop-in Open House sessions, band practices, and children's and youth clubs in term time. The centre also hosts the Music Man Project, which offers accessible music tuition. The hall is available to hire on request, so it could suit concerts, rehearsals and community events.",
+  "capacity": null,
+  "address": {
+   "line1": "The Hub, Canada Grove",
+   "line2": null,
+   "town": "Bognor Regis",
+   "postcode": "PO21 1QL"
+  },
+  "area": "Town Centre",
+  "website": "https://www.salvationarmy.org.uk/bognor-regis",
+  "socials": [
+   {
+    "platform": "Facebook",
+    "url": "https://www.facebook.com/bognorSA/"
+   }
+  ],
+  "contact": {
+   "email": "bognor.regis@salvationarmy.org.uk",
+   "phone": "01243 870243"
+  },
+  "facilities": [
+   "Piano"
+  ],
+  "access": [],
+  "performanceFacilities": "Hall; home to a brass band and contemporary worship band; pianist plays at services.",
+  "accessibilityNotes": null,
+  "parking": null,
+  "publicTransport": "Town centre location, a short walk from Bognor Regis railway station and bus stops.",
+  "staffNotes": "Imported from BAM's venue spreadsheet and web research, September 2026. Check before publishing.\n\nAddress confidence: medium.\n\nTo check:\n- Address sources differ: the Salvation Army site gives Canada Grove PO21 1QL, Findachurch gives 'The Hub Community Centre, 73 Queensway' (same postcode), and Wikimedia captions the building as Crescent Road. It is probably one corner site; check the exact street address. A separate charity shop is at 35–37 Queensway. The 'Piano' tag is based on a pianist at services and should be confirmed.\n\nOriginal spreadsheet row:\n- venue: The salvation Army Hub\n- type: Church and Hall\n\nSources:\n- https://www.salvationarmy.org.uk/bognor-regis\n- https://www.findachurch.co.uk/church/bognor-regis/23894.htm\n- https://commons.wikimedia.org/wiki/File:The_Hub_(Salvation_Army),_Crescent_Road,_Bognor_Regis.JPG\n- https://www.facebook.com/bognorSA/"
+ }
+]

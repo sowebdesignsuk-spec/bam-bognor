@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { publishedOrStaff, staff } from '../access'
+import { publishedOrStaff, staff, staffField } from '../access'
 import { contactField, socialLinksField } from '../fields/socials'
 import { slugField } from '../fields/slug'
 import { listingUpdateAccess, managersField, memberEditStatus, notifyListingEdit } from '../lib/listings'
@@ -130,5 +130,12 @@ export const Venues: CollectionConfig = {
     },
     slugField('name'),
     managersField,
+    {
+      name: 'staffNotes',
+      type: 'textarea',
+      label: 'Staff notes',
+      access: { read: staffField, update: staffField, create: staffField },
+      admin: { position: 'sidebar', rows: 10, description: 'Only BAM staff see this. Never shown on the website.' },
+    },
   ],
 }

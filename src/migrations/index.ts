@@ -6,6 +6,7 @@ import * as migration_20260925_080423_page_name from './20260925_080423_page_nam
 import * as migration_20260925_090318_forms_orgs_profiles from './20260925_090318_forms_orgs_profiles';
 import * as migration_20260925_105544_donations from './20260925_105544_donations';
 import * as migration_20260925_133227_listings_claims from './20260925_133227_listings_claims';
+import * as migration_20260925_141334_venue_staff_notes from './20260925_141334_venue_staff_notes';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20260925_133227_listings_claims.up,
     down: migration_20260925_133227_listings_claims.down,
-    name: '20260925_133227_listings_claims'
+    name: '20260925_133227_listings_claims',
+  },
+  {
+    up: migration_20260925_141334_venue_staff_notes.up,
+    down: migration_20260925_141334_venue_staff_notes.down,
+    name: '20260925_141334_venue_staff_notes'
   },
 ];
