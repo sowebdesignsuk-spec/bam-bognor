@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return indexing ? [] : [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
   },
+  // Event posters are resized in the browser before upload, so 4MB is plenty (Vercel's request limit is 4.5MB).
+  experimental: { serverActions: { bodySizeLimit: '4mb' } },
   images: {
     localPatterns: [
       {

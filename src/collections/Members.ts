@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { staff, staffField, staffOrSelfMember } from '../access'
 import { socialLinksField } from '../fields/socials'
+import { layout, siteUrl } from '../lib/email'
 
 /**
  * Approved BAM members. A separate auth collection from staff `users`, so members can never
@@ -18,6 +19,13 @@ export const Members: CollectionConfig = {
     description: 'Approved BAM members. Members are added automatically when you approve a membership application.',
   },
   auth: {
+    forgotPassword: {
+      generateEmailSubject: () => 'Reset your BAM password',
+      generateEmailHTML: (args) => {
+        const url = `${siteUrl()}/members/reset-password?token=${args?.token}`
+        return layout('Reset your password', `<p>Someone asked to reset the password for your BAM member account. If that was you, use this link within the next hour:</p><p><a href="${url}">Choose a new password</a></p><p>If it wasn't you, you can ignore this email.</p>`)
+      },
+    },
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
     tokenExpiration: 60 * 60 * 24 * 7,
@@ -51,6 +59,7 @@ export const Members: CollectionConfig = {
     { name: 'practiceDescription', type: 'textarea', label: 'Artistic / creative / community practice' },
     { name: 'areasOfInterest', type: 'textarea' },
     { name: 'skills', type: 'textarea', label: 'Relevant skills or experience' },
+    { name: 'showInDirectory', type: 'checkbox', defaultValue: true, label: 'Show me in the member directory (paid members)' },
 
     // ---- Membership & billing (staff / Stripe webhooks only) ----
     {

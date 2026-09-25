@@ -1,12 +1,14 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import React from 'react'
+import { Blocks, Buttons } from '@/components/Blocks'
 import { DetailHero } from '@/components/DetailHero'
 import { Icon, type IconName } from '@/components/Icons'
 import { WaveUnderline } from '@/components/Wave'
-import { getPayloadClient } from '@/lib/site'
+import { pageMetadata } from '@/lib/pages'
+import { getPayloadClient, mediaUrl } from '@/lib/site'
 
 /** CMS-managed pages: About, Membership, Contact, Privacy, Cookies, Accessibility, etc. */
 export const revalidate = 300
@@ -19,31 +21,39 @@ const HERO: Record<string, { image?: string; tagline?: string }> = {
 
 async function getPage(slug: string) {
   const payload = await getPayloadClient()
-  const { docs } = await payload.find({ collection: 'pages', where: { slug: { equals: slug } }, depth: 1, limit: 1, overrideAccess: false })
+  const { docs } = await payload.find({ collection: 'pages', where: { slug: { equals: slug } }, depth: 2, limit: 1, overrideAccess: false })
   return docs[0] ?? null
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = await getPage((await params).slug)
-  return p ? { title: p.meta?.title || p.title, description: p.meta?.description || p.intro || undefined } : {}
+  return pageMetadata((await getPage((await params).slug)) as any)
 }
 
 const hasContent = (c: any) => Boolean(c?.root?.children?.some((n: any) => n.children?.length || n.type !== 'paragraph'))
 
 export default async function CmsPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  if (slug === 'home') permanentRedirect('/')
   const p = await getPage(slug)
   if (!p) notFound()
   const hero = HERO[slug] ?? {}
 
   return (
     <article>
-      <DetailHero tagline={hero.tagline} title={p.title} intro={p.intro} image={hero.image} />
+      <DetailHero
+        tagline={p.tagline || hero.tagline}
+        title={p.title}
+        intro={p.intro}
+        image={mediaUrl(p.heroImage, 'card') ?? mediaUrl(p.heroImage) ?? hero.image}
+        imageAlt={(p.heroImage as any)?.alt ?? ''}
+        actions={p.heroButtons?.length ? <Buttons items={p.heroButtons as any} /> : undefined}
+      />
       {hasContent(p.content) && (
         <div className="page-body prose">
           <RichText data={p.content as any} />
         </div>
       )}
+      <Blocks blocks={p.layout} />
       {slug === 'about' && <AboutExtras />}
       {slug === 'membership' && <MembershipExtras />}
       {slug === 'contact' && <ContactExtras />}
@@ -99,7 +109,7 @@ async function MembershipExtras() {
   const steps = [
     { n: 1, title: 'Apply online', text: 'Tell us a little about you and what you do. It takes about five minutes.' },
     { n: 2, title: 'We take a look', text: 'A BAM volunteer reviews your application, usually within a week.' },
-    { n: 3, title: 'You’re in!', text: 'We’ll email you a login so you can add events and manage your profile.' },
+    { n: 3, title: 'You’re in!', text: 'We’ll email you a link to set your password. Paid members get a secure payment link too.' },
   ]
   return (
     <>
@@ -107,25 +117,22 @@ async function MembershipExtras() {
         <section className="section" aria-labelledby="tiers">
           <div className="section__head"><h2 id="tiers">Choose your membership<WaveUnderline className="underline" /></h2></div>
           <ul className="tiers">
-            {tiers.docs.map((t, i) => {
-              const perks = [
-                t.permissions?.canSubmitEvents && 'List your events on What’s On',
-                t.permissions?.canManageOrganisation && 'Manage your organisation’s profile',
-                t.permissions?.hasPublicListing && 'Featured member listing',
-                'BAM newsletter and news of opportunities',
-              ].filter(Boolean) as string[]
+            {tiers.docs.map((t) => {
+              const perks = (t.benefits ?? []).map((b) => b.text).filter(Boolean)
               return (
-                <li key={t.id} className={`tier${i === tiers.docs.length - 1 && tiers.docs.length > 1 ? ' tier--highlight' : ''}`}>
+                <li key={t.id} className={`tier${t.highlightLabel ? ' tier--highlight' : ''}`} data-badge={t.highlightLabel || undefined}>
                   <h3>{t.name}</h3>
                   <p className="tier__price">
-                    {t.isPaid ? <><strong>£{t.annualPrice ?? '—'}</strong> <span>per year</span></> : <><strong>Free</strong> <span>always</span></>}
+                    {t.isPaid ? <><strong>£{t.annualPrice ?? '—'}</strong> <span>a year</span></> : <><strong>Free</strong></>}
                   </p>
                   {t.description && <p>{t.description}</p>}
-                  <ul className="tier__perks">
-                    {perks.map((perk) => <li key={perk}><Icon name="check" size={18} /> {perk}</li>)}
-                  </ul>
-                  <Link className={`button${i === tiers.docs.length - 1 && tiers.docs.length > 1 ? '' : ' button--ghost'}`} href={`/membership/apply?tier=${t.slug}`}>
-                    Apply for {t.name}
+                  {perks.length > 0 && (
+                    <ul className="tier__perks">
+                      {perks.map((perk) => <li key={perk}><Icon name="check" size={18} /> {perk}</li>)}
+                    </ul>
+                  )}
+                  <Link className={`button${t.highlightLabel ? '' : ' button--ghost'}`} href={`/membership/apply?tier=${t.slug}`}>
+                    Join as {t.name}
                   </Link>
                 </li>
               )

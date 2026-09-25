@@ -147,3 +147,33 @@ html[data-theme='dark'] {
   .bam-pill--info { background: #062c38; color: #b3ecfa; border-color: #0e5a70; }
   .bam-btn--primary { background: var(--bam-brand); color: var(--bam-navy) !important; }
 }
+
+/* ---------- Text editor: framed like a document, toolbar always visible ---------- */
+.rich-text-lexical .editor-container {
+  border: 1.5px solid var(--theme-elevation-150);
+  border-radius: var(--bam-radius);
+  background: var(--theme-input-bg, var(--theme-bg));
+  overflow: clip;
+}
+.rich-text-lexical .editor-container:focus-within { border-color: var(--bam-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bam-brand) 25%, transparent); }
+.rich-text-lexical .fixed-toolbar {
+  background: var(--theme-elevation-50);
+  border: 1.5px solid var(--theme-elevation-150);
+  border-bottom: 1px solid var(--theme-elevation-150);
+  padding: 6px 8px;
+  margin: 0;
+  border-radius: var(--bam-radius) var(--bam-radius) 0 0;
+  position: sticky;
+  top: var(--doc-controls-height, 0px);
+  z-index: 5;
+}
+.rich-text-lexical .fixed-toolbar + .editor-container,
+.rich-text-lexical .fixed-toolbar ~ .editor-container { border-top: 0; border-radius: 0 0 var(--bam-radius) var(--bam-radius); }
+.rich-text-lexical .ContentEditable__root, .rich-text-lexical .editor-placeholder { font-family: var(--font-body); }
+.rich-text-lexical .fixed-toolbar button { border-radius: 8px; }
+.rich-text-lexical .editor-scroller { min-height: 320px; }
+.rich-text-lexical .ContentEditable__root { padding: 18px 22px 28px; font-size: 1.05rem; line-height: 1.65; min-height: 300px; }
+.rich-text-lexical .LexicalEditorTheme__h2 { font-family: 'Fraunces Variable', Georgia, serif; font-size: 1.6rem; margin: 1.1em 0 0.4em; }
+.rich-text-lexical .LexicalEditorTheme__h3 { font-family: 'Fraunces Variable', Georgia, serif; font-size: 1.3rem; margin: 1em 0 0.35em; }
+.rich-text-lexical .LexicalEditorTheme__h4 { font-size: 1.1rem; margin: 1em 0 0.3em; }
+.rich-text-lexical .LexicalEditorTheme__paragraph { margin: 0 0 0.8em; }

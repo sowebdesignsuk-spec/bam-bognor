@@ -3,13 +3,13 @@ import { resendAdapter } from '@payloadcms/email-resend'
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { seoPlugin } from '@payloadcms/plugin-seo'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { staff } from './access'
+import { bamEditor } from './lib/editor'
 import { Events } from './collections/Events'
 import { Media } from './collections/Media'
 import { Members } from './collections/Members'
@@ -65,7 +65,7 @@ export default buildConfig({
   ],
   globals: [SiteSettings, Navigation],
   endpoints: [loadSampleContent, deleteSampleContent],
-  editor: lexicalEditor(),
+  editor: bamEditor,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

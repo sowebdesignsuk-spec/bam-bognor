@@ -1,64 +1,133 @@
 import type { CollectionConfig } from 'payload'
 import { anyone, staff } from '../access'
 import { slugField } from '../fields/slug'
+import { revalidatePaths } from '../lib/revalidate'
 
 /**
- * Membership tiers are data, not code, so BAM can rename tiers, change prices and decide
- * what each tier unlocks without a developer (paid benefits are still to be decided).
+ * Membership types are data, not code: BAM can add new types, rename them, change prices,
+ * reword the benefits list and switch features on or off per type without a developer.
  */
 export const MembershipTiers: CollectionConfig = {
   slug: 'membership-tiers',
+  defaultSort: 'sortOrder',
   labels: { singular: 'Membership type', plural: 'Membership types' },
   admin: {
     useAsTitle: 'name',
     group: 'Membership',
-    defaultColumns: ['name', 'isPaid', 'annualPrice', 'active'],
-    description: 'The kinds of membership people can apply for (for example free and paid), their price and what each one allows.',
+    defaultColumns: ['name', 'isPaid', 'annualPrice', 'active', 'sortOrder'],
+    description:
+      'The kinds of membership people can join. You can add a new type at any time, change prices, reword the benefits shown on the Membership page, and choose what each type can do on the website.',
   },
   access: { read: anyone, create: staff, update: staff, delete: staff },
+  hooks: {
+    afterChange: [
+      async ({ doc, req }) => {
+        await revalidatePaths(req.payload, ['/membership', '/membership/apply'])
+        return doc
+      },
+    ],
+  },
   fields: [
-    { name: 'name', type: 'text', required: true },
-    slugField('name'),
-    { name: 'description', type: 'textarea', admin: { description: 'Shown on the membership page.' } },
-    { name: 'active', type: 'checkbox', defaultValue: true, admin: { description: 'Untick to stop offering this tier to new applicants.' } },
-    { name: 'sortOrder', type: 'number', defaultValue: 0 },
     {
-      type: 'row',
-      fields: [
-        { name: 'isPaid', type: 'checkbox', label: 'Paid tier', defaultValue: false },
+      type: 'tabs',
+      tabs: [
         {
-          name: 'annualPrice',
-          type: 'number',
-          label: 'Annual price (£)',
-          min: 0,
-          admin: { condition: (data) => Boolean(data?.isPaid) },
+          label: 'About this type',
+          fields: [
+            { name: 'name', type: 'text', required: true, admin: { description: 'For example "Plus" or "Plus Organisation".' } },
+            { name: 'description', type: 'textarea', admin: { description: 'One or two sentences shown on the Membership page and the application form.' } },
+            {
+              type: 'row',
+              fields: [
+                { name: 'isPaid', type: 'checkbox', label: 'Paid membership', defaultValue: false },
+                {
+                  name: 'annualPrice',
+                  type: 'number',
+                  label: 'Price per year (£)',
+                  min: 0,
+                  admin: { condition: (data) => Boolean(data?.isPaid) },
+                },
+              ],
+            },
+            {
+              name: 'requiresConcessionDeclaration',
+              type: 'checkbox',
+              label: 'Concession rate',
+              admin: { description: 'Applicants for this type must tick a box confirming they qualify (student, over 65 or unwaged). No proof is asked for.' },
+            },
+            {
+              name: 'forOrganisations',
+              type: 'checkbox',
+              label: 'For organisations',
+              admin: { description: 'Asks applicants for their organisation name.' },
+            },
+            {
+              name: 'benefits',
+              type: 'array',
+              labels: { singular: 'Benefit', plural: 'Benefits' },
+              admin: {
+                description: 'The ticked list shown on the Membership page. Add, reword, reorder or remove benefits freely. Changing this text does not change what members can do; use the Website features tab for that.',
+                initCollapsed: true,
+                components: { RowLabel: '/components/admin/BenefitRowLabel#BenefitRowLabel' },
+              },
+              fields: [{ name: 'text', type: 'text', required: true, label: 'Benefit' }],
+            },
+          ],
+        },
+        {
+          label: 'Website features',
+          description: 'What members on this type can do on the website.',
+          fields: [
+            {
+              name: 'permissions',
+              type: 'group',
+              label: false,
+              fields: [
+                { name: 'canSubmitEvents', type: 'checkbox', defaultValue: true, label: 'Can submit events to What’s On' },
+                {
+                  name: 'eventSubmissionLimit',
+                  type: 'number',
+                  label: 'Events per year',
+                  min: 0,
+                  admin: {
+                    description: 'How many events a member can submit in each membership year. Leave blank for unlimited.',
+                    condition: (_, sibling) => Boolean(sibling?.canSubmitEvents),
+                  },
+                },
+                { name: 'canRequestFeatured', type: 'checkbox', defaultValue: false, label: 'Can ask for events to be featured on the homepage' },
+                { name: 'canManageOrganisation', type: 'checkbox', defaultValue: false, label: 'Can manage an organisation profile' },
+                {
+                  name: 'organisationLogins',
+                  type: 'number',
+                  label: 'People who can manage the organisation',
+                  min: 1,
+                  admin: {
+                    description: 'How many member logins can share one organisation. Leave blank for one.',
+                    condition: (_, sibling) => Boolean(sibling?.canManageOrganisation),
+                  },
+                },
+                { name: 'hasPublicListing', type: 'checkbox', defaultValue: false, label: 'Listed in the member directory' },
+              ],
+            },
+          ],
         },
       ],
     },
+    // ---- Sidebar ----
+    slugField('name'),
+    { name: 'active', type: 'checkbox', defaultValue: true, label: 'Open to new members', admin: { position: 'sidebar', description: 'Untick to stop offering this type. Existing members keep it.' } },
+    { name: 'sortOrder', type: 'number', defaultValue: 0, label: 'Order on the page', admin: { position: 'sidebar', description: 'Lower numbers show first.' } },
+    { name: 'highlightLabel', type: 'text', label: 'Highlight label', admin: { position: 'sidebar', description: 'Optional badge such as "Most popular". Leave blank for none.' } },
     {
       name: 'stripePriceId',
       type: 'text',
-      label: 'Stripe Price ID',
+      label: 'Stripe price ID',
       admin: {
+        position: 'sidebar',
+        readOnly: true,
         condition: (data) => Boolean(data?.isPaid),
-        description: 'Set automatically once Stripe is connected (Phase 4). Changing the price creates a new Stripe Price.',
+        description: 'Filled in automatically once Stripe is connected.',
       },
-    },
-    {
-      name: 'permissions',
-      type: 'group',
-      admin: { description: 'What members on this tier can do on the website.' },
-      fields: [
-        { name: 'canSubmitEvents', type: 'checkbox', defaultValue: true },
-        {
-          name: 'eventSubmissionLimit',
-          type: 'number',
-          min: 0,
-          admin: { description: 'Maximum submissions per calendar month. Leave blank for no limit.', condition: (_, sibling) => Boolean(sibling?.canSubmitEvents) },
-        },
-        { name: 'canManageOrganisation', type: 'checkbox', defaultValue: true, label: 'Can manage an organisation profile' },
-        { name: 'hasPublicListing', type: 'checkbox', defaultValue: false, label: 'Gets a public member listing (Phase 2)' },
-      ],
     },
   ],
 }

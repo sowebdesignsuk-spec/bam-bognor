@@ -278,6 +278,10 @@ export interface Event {
    */
   rejectionReason?: string | null;
   /**
+   * Paid members can ask for a homepage spot. Tick "Featured" below if you agree.
+   */
+  featureRequested?: boolean | null;
+  /**
    * Show on the homepage.
    */
   featured?: boolean | null;
@@ -399,6 +403,7 @@ export interface Member {
   practiceDescription?: string | null;
   areasOfInterest?: string | null;
   skills?: string | null;
+  showInDirectory?: boolean | null;
   tier: number | MembershipTier;
   membershipStatus: 'awaiting_payment' | 'active' | 'past_due' | 'lapsed' | 'cancelled' | 'suspended';
   memberSince?: string | null;
@@ -515,45 +520,74 @@ export interface OrganisationType {
   createdAt: string;
 }
 /**
- * The kinds of membership people can apply for (for example free and paid), their price and what each one allows.
+ * The kinds of membership people can join. You can add a new type at any time, change prices, reword the benefits shown on the Membership page, and choose what each type can do on the website.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "membership-tiers".
  */
 export interface MembershipTier {
   id: number;
+  /**
+   * For example "Plus" or "Plus Organisation".
+   */
   name: string;
+  /**
+   * One or two sentences shown on the Membership page and the application form.
+   */
+  description?: string | null;
+  isPaid?: boolean | null;
+  annualPrice?: number | null;
+  /**
+   * Applicants for this type must tick a box confirming they qualify (student, over 65 or unwaged). No proof is asked for.
+   */
+  requiresConcessionDeclaration?: boolean | null;
+  /**
+   * Asks applicants for their organisation name.
+   */
+  forOrganisations?: boolean | null;
+  /**
+   * The ticked list shown on the Membership page. Add, reword, reorder or remove benefits freely. Changing this text does not change what members can do; use the Website features tab for that.
+   */
+  benefits?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  permissions?: {
+    canSubmitEvents?: boolean | null;
+    /**
+     * How many events a member can submit in each membership year. Leave blank for unlimited.
+     */
+    eventSubmissionLimit?: number | null;
+    canRequestFeatured?: boolean | null;
+    canManageOrganisation?: boolean | null;
+    /**
+     * How many member logins can share one organisation. Leave blank for one.
+     */
+    organisationLogins?: number | null;
+    hasPublicListing?: boolean | null;
+  };
   /**
    * Web address for this page. Leave blank to create it automatically from the name.
    */
   slug?: string | null;
   /**
-   * Shown on the membership page.
-   */
-  description?: string | null;
-  /**
-   * Untick to stop offering this tier to new applicants.
+   * Untick to stop offering this type. Existing members keep it.
    */
   active?: boolean | null;
-  sortOrder?: number | null;
-  isPaid?: boolean | null;
-  annualPrice?: number | null;
   /**
-   * Set automatically once Stripe is connected (Phase 4). Changing the price creates a new Stripe Price.
+   * Lower numbers show first.
+   */
+  sortOrder?: number | null;
+  /**
+   * Optional badge such as "Most popular". Leave blank for none.
+   */
+  highlightLabel?: string | null;
+  /**
+   * Filled in automatically once Stripe is connected.
    */
   stripePriceId?: string | null;
-  /**
-   * What members on this tier can do on the website.
-   */
-  permissions?: {
-    canSubmitEvents?: boolean | null;
-    /**
-     * Maximum submissions per calendar month. Leave blank for no limit.
-     */
-    eventSubmissionLimit?: number | null;
-    canManageOrganisation?: boolean | null;
-    hasPublicListing?: boolean | null;
-  };
   updatedAt: string;
   createdAt: string;
 }
@@ -589,6 +623,10 @@ export interface MembershipApplication {
       }[]
     | null;
   requestedTier: number | MembershipTier;
+  /**
+   * Honour system: student, over 65 or unwaged. No proof is asked for.
+   */
+  concessionDeclared?: boolean | null;
   practiceType: string;
   practiceDescription: string;
   areasOfInterest?: string | null;
@@ -884,15 +922,44 @@ export interface User {
   collection: 'users';
 }
 /**
- * Information pages such as About, Contact and Privacy. Changes appear on the website once you press Publish.
+ * The Homepage and information pages such as About, Contact and Privacy. Open a page, make your changes, then press Publish changes. They appear on the website within a few seconds. Use "Save draft" to keep changes without publishing them.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
   id: number;
+  /**
+   * The large heading in the banner, e.g. "About BAM".
+   */
   title: string;
+  /**
+   * The short white handwritten line above the heading, e.g. "hello from the seaside". Keep it to a few words.
+   */
+  tagline?: string | null;
+  /**
+   * One or two sentences under the heading. Keep it short.
+   */
   intro?: string | null;
+  /**
+   * Shown as a tilted postcard. Leave empty to use the standard BAM illustration.
+   */
+  heroImage?: (number | null) | Media;
+  heroButtons?:
+    | {
+        label: string;
+        /**
+         * A page on this site like /membership, or a full web address.
+         */
+        url: string;
+        style?: ('primary' | 'ghost') | null;
+        id?: string | null;
+      }[]
+    | null;
+  showSearch?: boolean | null;
+  /**
+   * The main text of the page. Use the toolbar like a word processor: the "T" menu turns a line into a heading, B / I / U format text, the chain button adds a link, and the + menu adds bullet lists, images, quotes and dividers.
+   */
   content?: {
     root: {
       type: string;
@@ -908,10 +975,133 @@ export interface Page {
     };
     [k: string]: unknown;
   } | null;
-  /**
-   * Web address for this page. Leave blank to create it automatically from the name.
-   */
-  slug?: string | null;
+  layout?:
+    | (
+        | {
+            /**
+             * Optional section heading.
+             */
+            heading?: string | null;
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'text';
+          }
+        | {
+            heading?: string | null;
+            body: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            image: number | Media;
+            imageSide?: ('right' | 'left') | null;
+            buttons?:
+              | {
+                  label: string;
+                  /**
+                   * A page on this site like /membership, or a full web address.
+                   */
+                  url: string;
+                  style?: ('primary' | 'ghost') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textImage';
+          }
+        | {
+            heading?: string | null;
+            intro?: string | null;
+            cards?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  /**
+                   * Optional.
+                   */
+                  image?: (number | null) | Media;
+                  linkLabel?: string | null;
+                  linkUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cards';
+          }
+        | {
+            heading: string;
+            text?: string | null;
+            buttons?:
+              | {
+                  label: string;
+                  /**
+                   * A page on this site like /membership, or a full web address.
+                   */
+                  url: string;
+                  style?: ('primary' | 'ghost') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            quote: string;
+            person?: string | null;
+            role?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'quote';
+          }
+        | {
+            image: number | Media;
+            caption?: string | null;
+            size?: ('wide' | 'narrow') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'image';
+          }
+      )[]
+    | null;
+  home?: {
+    showComingUp?: boolean | null;
+    comingUpHeading?: string | null;
+    customSectionsPosition?: ('afterEvents' | 'afterNews') | null;
+    showExplore?: boolean | null;
+    exploreHeading?: string | null;
+    exploreTagline?: string | null;
+    showNews?: boolean | null;
+    newsHeading?: string | null;
+    showNewsletter?: boolean | null;
+  };
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -920,6 +1110,14 @@ export interface Page {
      */
     image?: (number | null) | Media;
   };
+  /**
+   * How this page is listed in the admin, e.g. "Homepage". Filled in from the heading if left blank.
+   */
+  pageName?: string | null;
+  /**
+   * The page’s web address. "home" is the homepage. Don’t change this for existing pages, or links to them will break.
+   */
+  slug?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1446,6 +1644,7 @@ export interface EventsSelect<T extends boolean = true> {
   slug?: T;
   status?: T;
   rejectionReason?: T;
+  featureRequested?: T;
   featured?: T;
   organisation?: T;
   submittedBy?: T;
@@ -1580,9 +1779,114 @@ export interface PostsSelect<T extends boolean = true> {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
+  tagline?: T;
   intro?: T;
+  heroImage?: T;
+  heroButtons?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        style?: T;
+        id?: T;
+      };
+  showSearch?: T;
   content?: T;
-  slug?: T;
+  layout?:
+    | T
+    | {
+        text?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              id?: T;
+              blockName?: T;
+            };
+        textImage?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              image?: T;
+              imageSide?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cards?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    image?: T;
+                    linkLabel?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        cta?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        quote?:
+          | T
+          | {
+              quote?: T;
+              person?: T;
+              role?: T;
+              id?: T;
+              blockName?: T;
+            };
+        image?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              size?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  home?:
+    | T
+    | {
+        showComingUp?: T;
+        comingUpHeading?: T;
+        customSectionsPosition?: T;
+        showExplore?: T;
+        exploreHeading?: T;
+        exploreTagline?: T;
+        showNews?: T;
+        newsHeading?: T;
+        showNewsletter?: T;
+      };
   meta?:
     | T
     | {
@@ -1590,6 +1894,8 @@ export interface PagesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  pageName?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1689,6 +1995,7 @@ export interface MembershipApplicationsSelect<T extends boolean = true> {
         id?: T;
       };
   requestedTier?: T;
+  concessionDeclared?: T;
   practiceType?: T;
   practiceDescription?: T;
   areasOfInterest?: T;
@@ -1725,6 +2032,7 @@ export interface MembersSelect<T extends boolean = true> {
   practiceDescription?: T;
   areasOfInterest?: T;
   skills?: T;
+  showInDirectory?: T;
   tier?: T;
   membershipStatus?: T;
   memberSince?: T;
@@ -1761,21 +2069,32 @@ export interface MembersSelect<T extends boolean = true> {
  */
 export interface MembershipTiersSelect<T extends boolean = true> {
   name?: T;
-  slug?: T;
   description?: T;
-  active?: T;
-  sortOrder?: T;
   isPaid?: T;
   annualPrice?: T;
-  stripePriceId?: T;
+  requiresConcessionDeclaration?: T;
+  forOrganisations?: T;
+  benefits?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   permissions?:
     | T
     | {
         canSubmitEvents?: T;
         eventSubmissionLimit?: T;
+        canRequestFeatured?: T;
         canManageOrganisation?: T;
+        organisationLogins?: T;
         hasPublicListing?: T;
       };
+  slug?: T;
+  active?: T;
+  sortOrder?: T;
+  highlightLabel?: T;
+  stripePriceId?: T;
   updatedAt?: T;
   createdAt?: T;
 }

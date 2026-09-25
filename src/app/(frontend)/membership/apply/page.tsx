@@ -1,31 +1,39 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import React from 'react'
 import { DetailHero } from '@/components/DetailHero'
+import { getPayloadClient } from '@/lib/site'
+import { turnstileSiteKey } from '@/lib/spam'
+import { ApplyForm, type TierOption } from './ApplyForm'
 
-export const metadata: Metadata = { title: 'Apply to join BAM', robots: { index: false } }
+export const metadata: Metadata = { title: 'Join BAM', description: 'Apply to become a member of Bognor Arts & Music.' }
+export const dynamic = 'force-dynamic'
 
-/** Placeholder until the online application form is built (workflows phase). */
-export default function ApplyPage() {
+export default async function ApplyPage({ searchParams }: { searchParams: Promise<{ tier?: string }> }) {
+  const { tier } = await searchParams
+  const payload = await getPayloadClient()
+  const tiers = await payload.find({ collection: 'membership-tiers', where: { active: { equals: true } }, sort: 'sortOrder', limit: 20, depth: 0 })
+  const options: TierOption[] = tiers.docs.map((t) => ({
+    slug: t.slug ?? String(t.id),
+    name: t.name,
+    price: t.isPaid ? `£${t.annualPrice ?? '?'} a year` : 'Free',
+    description: t.description,
+    concession: Boolean(t.requiresConcessionDeclaration),
+    organisation: Boolean(t.forOrganisations),
+    highlight: t.highlightLabel,
+  }))
+
   return (
     <>
       <DetailHero
         back={{ href: '/membership', label: 'Membership' }}
-        tagline="nearly there"
+        tagline="join the BAM family"
         title="Apply to join BAM"
-        intro="Our online application form is being finished and will be open very soon."
+        intro="It takes about five minutes. A volunteer will review your application and email you, usually within a week."
         image="/brand/explore/membership.jpg"
       />
-      <aside className="cta-band">
-        <div>
-          <h2>Can’t wait?</h2>
-          <p>Get in touch and we’ll let you know as soon as applications open.</p>
-        </div>
-        <div className="cta-row">
-          <Link className="button" href="/contact">Contact us</Link>
-          <Link className="button button--ghost" href="/membership">Back to membership</Link>
-        </div>
-      </aside>
+      <div className="form-page">
+        <ApplyForm tiers={options} initialTier={tier} siteKey={turnstileSiteKey()} />
+      </div>
     </>
   )
 }

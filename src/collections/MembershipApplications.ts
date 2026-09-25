@@ -89,6 +89,21 @@ const onStatusChange: CollectionAfterChangeHook = async ({ doc, previousDoc, ope
       },
     })
 
+    // Organisation members get a draft organisation profile for editors to finish and publish.
+    if (tier?.permissions?.canManageOrganisation && doc.organisationName) {
+      const existingOrg = await payload.find({ collection: 'organisations', where: { name: { equals: doc.organisationName } }, limit: 1, depth: 0, overrideAccess: true, draft: true, req })
+      const org =
+        existingOrg.docs[0] ??
+        (await payload.create({
+          collection: 'organisations',
+          draft: true,
+          overrideAccess: true,
+          req,
+          data: { name: doc.organisationName, website: doc.website, shortDescription: (doc.practiceDescription || '').slice(0, 300), _status: 'draft' } as any,
+        }))
+      await payload.update({ collection: 'members', id: member.id, data: { organisations: [org.id] }, overrideAccess: true, req })
+    }
+
     await payload.update({
       collection: 'membership-applications',
       id: doc.id,
@@ -176,7 +191,13 @@ export const MembershipApplications: CollectionConfig = {
             },
             { name: 'website', type: 'text' },
             socialLinksField,
-            { name: 'requestedTier', type: 'relationship', relationTo: 'membership-tiers', required: true },
+            { name: 'requestedTier', type: 'relationship', relationTo: 'membership-tiers', required: true, label: 'Membership type' },
+            {
+              name: 'concessionDeclared',
+              type: 'checkbox',
+              label: 'Confirmed they qualify for the concession rate',
+              admin: { description: 'Honour system: student, over 65 or unwaged. No proof is asked for.' },
+            },
           ],
         },
         {

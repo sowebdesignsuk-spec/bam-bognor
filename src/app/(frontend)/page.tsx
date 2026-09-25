@@ -1,13 +1,36 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import React from 'react'
+import { Blocks, Buttons } from '@/components/Blocks'
 import { EventCard } from '@/components/EventCard'
 import { WaveDivider, WaveUnderline } from '@/components/Wave'
+import { getPageBySlug, pageMetadata } from '@/lib/pages'
 import { formatDate, getPayloadClient, getUpcomingEvents, mediaUrl } from '@/lib/site'
 
 export const revalidate = 300
 
+const DEFAULT_TITLE = 'Arts, music, heritage & community in Bognor Regis'
+const DEFAULT_INTRO = "Bognor Arts & Music brings together the town's artists, musicians, venues and community groups, so there's always something on."
+
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata(await getPageBySlug('home'), { title: 'Bognor Arts & Music (BAM)', description: DEFAULT_INTRO })
+}
+
 export default async function HomePage() {
   const payload = await getPayloadClient()
+  // Everything in the banner and the section headings is edited in Admin → Pages → Home.
+  const page = await getPageBySlug('home')
+  const h = page?.home ?? {}
+  const show = (v: boolean | null | undefined) => v !== false
+  const buttons = page?.heroButtons?.length
+    ? page.heroButtons
+    : [
+        { label: 'Join BAM', url: '/membership', style: 'primary' },
+        { label: 'Submit an event', url: '/members', style: 'ghost' },
+      ]
+  const heroImg = mediaUrl(page?.heroImage, 'card') ?? mediaUrl(page?.heroImage)
+  const custom = <Blocks blocks={page?.layout} />
+  const customAfterNews = h.customSectionsPosition === 'afterNews'
   const [featured, upcoming, news, categories] = await Promise.all([
     getUpcomingEvents({ featured: true, limit: 4 }),
     getUpcomingEvents({ limit: 8 }),
@@ -23,40 +46,44 @@ export default async function HomePage() {
       <section className="hero bleed" aria-labelledby="hero-title">
         <div className="hero__grid">
           <div>
-            {/* Placeholder copy: BAM to supply the final introduction (spec s4). */}
-            <p className="script hero__eyebrow" aria-hidden="true">what&apos;s on in bognor</p>
-            <h1 id="hero-title">Arts, music, heritage &amp; community in Bognor Regis</h1>
-            <p className="lede">
-              Bognor Arts &amp; Music brings together the town&apos;s artists, musicians, venues and community groups, so there&apos;s always something on.
-            </p>
-            <form action="/whats-on" className="filters" role="search" aria-label="Find events">
-              <label>
-                What are you looking for?
-                <input name="q" type="search" placeholder="e.g. jazz, open mic, exhibition" />
-              </label>
-              <label>
-                Category
-                <select name="category" defaultValue="">
-                  <option value="">All categories</option>
-                  {categories.docs.map((c) => <option key={c.id} value={c.slug ?? ''}>{c.name}</option>)}
-                </select>
-              </label>
-              <button type="submit">Find events</button>
-            </form>
-            <div className="cta-row">
-              <Link className="button" href="/membership">Join BAM</Link>
-              <Link className="button button--ghost" href="/members">Submit an event</Link>
-            </div>
+            <p className="script hero__eyebrow" aria-hidden="true">{page?.tagline ?? "what's on in bognor"}</p>
+            <h1 id="hero-title">{page?.title || DEFAULT_TITLE}</h1>
+            <p className="lede">{page?.intro || DEFAULT_INTRO}</p>
+            {show(page?.showSearch) && (
+              <form action="/whats-on" className="filters" role="search" aria-label="Find events">
+                <label>
+                  What are you looking for?
+                  <input name="q" type="search" placeholder="e.g. jazz, open mic, exhibition" />
+                </label>
+                <label>
+                  Category
+                  <select name="category" defaultValue="">
+                    <option value="">All categories</option>
+                    {categories.docs.map((c) => <option key={c.id} value={c.slug ?? ''}>{c.name}</option>)}
+                  </select>
+                </label>
+                <button type="submit">Find events</button>
+              </form>
+            )}
+            <Buttons items={buttons as any} />
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero__logo" src="/brand/bam-art-white.webp" alt="" width={360} height={360} />
+          {heroImg ? (
+            <figure className="dhero__postcard hero__postcard">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={heroImg} alt={(page?.heroImage as any)?.alt ?? ''} />
+            </figure>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="hero__logo" src="/brand/bam-art-white.webp" alt="" width={360} height={360} />
+          )}
         </div>
         <WaveDivider className="hero-wave" />
       </section>
 
+      {show(h.showComingUp) && (
       <section className="section" aria-labelledby="coming-up">
         <div className="section__head">
-          <h2 id="coming-up">Coming up<WaveUnderline className="underline" /></h2>
+          <h2 id="coming-up">{h.comingUpHeading || 'Coming up'}<WaveUnderline className="underline" /></h2>
           <Link href="/whats-on">See all events</Link>
         </div>
         {highlight.length ? (
@@ -65,13 +92,17 @@ export default async function HomePage() {
           <p className="empty">No upcoming events yet.</p>
         )}
       </section>
+      )}
 
+      {!customAfterNews && custom}
+
+      {show(h.showExplore) && (
       <section className="section section--sand bleed postcards-section" aria-labelledby="explore">
         <div className="section__head">
           <h2 id="explore">
-            Explore BAM<WaveUnderline className="underline" />
+            {h.exploreHeading || 'Explore BAM'}<WaveUnderline className="underline" />
           </h2>
-          <p className="script postcards-section__tag" aria-hidden="true">wish you were here!</p>
+          {h.exploreTagline !== '' && <p className="script postcards-section__tag" aria-hidden="true">{h.exploreTagline ?? 'wish you were here!'}</p>}
         </div>
         <ul className="postcards">
           {[
@@ -100,10 +131,12 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+      )}
 
+      {show(h.showNews) && (
       <section className="section" aria-labelledby="latest-news">
         <div className="section__head">
-          <h2 id="latest-news">Latest news<WaveUnderline className="underline" /></h2>
+          <h2 id="latest-news">{h.newsHeading || 'Latest news'}<WaveUnderline className="underline" /></h2>
           <Link href="/news">All news</Link>
         </div>
         {news.docs.length ? (
@@ -128,12 +161,17 @@ export default async function HomePage() {
           <p className="empty">No news yet.</p>
         )}
       </section>
+      )}
 
+      {customAfterNews && custom}
+
+      {show(h.showNewsletter) && (
       <section className="section" aria-labelledby="newsletter">
         <div className="section__head"><h2 id="newsletter">Get the newsletter<WaveUnderline className="underline" /></h2></div>
         {/* Wired to Brevo (double opt-in) in the build phase. */}
         <p className="empty">Newsletter sign-up coming soon.</p>
       </section>
+      )}
     </>
   )
 }

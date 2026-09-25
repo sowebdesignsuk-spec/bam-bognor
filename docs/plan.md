@@ -3,7 +3,7 @@
 **Source:** BAM Website v8 — Phase 1 Technical Specification
 **Prepared by:** SO Web Designs
 **Platform:** Custom build on Vercel (Next.js + Payload CMS). Replaces the earlier WordPress approach
-**Status:** Draft v2 for discussion with Simon Higgs / BAM steering group
+**Status:** v3. Platform change and public name signed off; membership tiers agreed (25 September 2026)
 **Date:** 24 September 2026
 
 ---
@@ -100,10 +100,10 @@ Our custom work concentrates on the public front end and the BAM-specific workfl
 | # | Item | Blocking? |
 |---|------|-----------|
 | 1 | Final logo files (SVG + PNG), brand colours/fonts | Design |
-| 2 | Public name: BAM / Bognor Arts & Music / BAM Connect | **Yes** |
+| 2 | ~~Public name~~ **Signed off** | Done |
 | 3 | Domain name (registered in BAM's name) | Launch |
 | 4 | Mailbox provider for info@ / events@ / membership@ | Launch |
-| 5 | ~~Membership: free or paid?~~ **Decided:** free + paid (annual auto-renew, pay after approval). **Still needed:** tier names, annual price, what paid unlocks vs free, whether existing members get a grace period | Paid-tier build |
+| 5 | ~~Membership tiers~~ **Decided:** Basic (free, 2 events a year), Plus £20, Plus Concession £10 (honour system), Plus Organisation £50 (up to 3 logins). Paid tiers: unlimited events, can request homepage featuring, organisation profile, member directory. Tiers and benefits editable in the admin | Done |
 | 5a | Stripe account in BAM's name (bank account + legal entity details needed for payouts) | Payments build |
 | 6 | Legal status (group / CIC / charity). Affects nonprofit discounts | No |
 | 7 | Venue survey questions, reviewed with us | Venue build |
@@ -114,7 +114,7 @@ Our custom work concentrates on the public front end and the BAM-specific workfl
 | 12 | Maintenance arrangement (care plan) | Launch |
 | 13 | Photography of Bognor, venues and past events | Design |
 | 14 | Named admins/editors for accounts and training | Training |
-| 15 | **Sign-off on the platform change from WordPress to custom/Vercel** | **Yes** |
+| 15 | ~~Sign-off on the platform change~~ **Signed off** | Done |
 
 ---
 
@@ -257,6 +257,21 @@ Editors manage everything in /admin with live preview. Saving a change triggers 
 - Dependabot/Renovate for dependency updates; monthly patch cycle under the care plan.
 
 ### 5.8 Membership tiers and payments
+
+**Agreed tiers (September 2026)**
+
+| Tier | Price | Events | Featuring | Organisation | Directory |
+|---|---|---|---|---|---|
+| Basic | Free | 2 per membership year | – | – | – |
+| Plus | £20/yr | Unlimited | Can request | ✓ | ✓ |
+| Plus Concession | £10/yr | Unlimited | Can request | ✓ | ✓ |
+| Plus Organisation | £50/yr | Unlimited | Can request | ✓ (up to 3 logins) | ✓ |
+
+- Concession is an honour system: applicants tick a box; no proof is stored.
+- Featuring: paid members tick "Feature this event"; an editor decides what goes on the homepage.
+- Upgrades mid-year are charged pro rata by Stripe; downgrades take effect at renewal.
+- Basic members who reach their limit see an "Upgrade to Plus" prompt instead of a plain block.
+- BAM can add custom tiers and add, reword or remove benefits in the admin. A benefit that changes site behaviour still needs a developer.
 
 - **Tiers are data, not code.** Editors can rename tiers, change prices and toggle what each tier unlocks (submit events, manage an organisation profile, public listing, submission limits) in `/admin → Membership tiers`. That lets BAM decide the paid benefits later without a developer.
 - **Stripe is the source of truth for billing.** Our database mirrors status via webhooks (`checkout.session.completed`, `customer.subscription.updated/deleted`, `invoice.payment_failed`). Webhooks are signature-verified and idempotent.

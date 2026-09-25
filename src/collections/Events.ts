@@ -9,6 +9,7 @@ import { APIError } from 'payload'
 import { isMemberUser, isStaffUser, staff, staffField } from '../access'
 import { slugField } from '../fields/slug'
 import { escapeHtml, getRoutingAddress, layout, sendSafe, siteUrl } from '../lib/email'
+import { getAllowance } from '../lib/membership'
 import { computeListUntil } from '../lib/recurrence'
 import { revalidatePaths } from '../lib/revalidate'
 
@@ -51,6 +52,24 @@ const enforceWorkflow: CollectionBeforeChangeHook = async ({ req, operation, dat
     data.featured = false
     if (operation === 'create') data.submittedBy = user!.id
     else data.submittedBy = originalDoc?.submittedBy
+
+    const allowance = await getAllowance(payload, user!.id, req)
+    if (operation === 'create' && allowance.blockedReason === 'limit_reached') {
+      throw new APIError(
+        `You've used all ${allowance.limit} event listings for this membership year. Upgrade to Plus for unlimited events.`,
+        403,
+        undefined,
+        true,
+      )
+    }
+    if (!allowance.tier?.permissions?.canRequestFeatured) data.featureRequested = false
+
+    // Members can only link events to organisations they manage.
+    const orgId = typeof data.organisation === 'object' ? data.organisation?.id : data.organisation
+    if (orgId) {
+      const mine = (allowance.member.organisations ?? []).map((o: any) => (typeof o === 'object' ? o.id : o))
+      if (!mine.includes(orgId)) data.organisation = null
+    }
 
     // "My venue isn't listed": create a draft venue for editors to complete.
     if (operation === 'create' && !data.venue && data.newVenue?.name) {
@@ -298,6 +317,12 @@ export const Events: CollectionConfig = {
       type: 'textarea',
       access: { update: staffField },
       admin: { position: 'sidebar', condition: (d) => d?.status === 'rejected', description: 'Sent to the member.' },
+    },
+    {
+      name: 'featureRequested',
+      type: 'checkbox',
+      label: 'Member asked for this to be featured',
+      admin: { position: 'sidebar', description: 'Paid members can ask for a homepage spot. Tick "Featured" below if you agree.' },
     },
     { name: 'featured', type: 'checkbox', access: { update: staffField }, admin: { position: 'sidebar', description: 'Show on the homepage.' } },
     { name: 'organisation', type: 'relationship', relationTo: 'organisations', admin: { position: 'sidebar' } },

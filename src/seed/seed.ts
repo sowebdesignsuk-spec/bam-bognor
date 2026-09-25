@@ -6,6 +6,8 @@
  * Categories, venue types, facilities etc. and the membership tiers are *starter data*:
  * they are created if missing but never removed.
  */
+import { ensureHomePage } from './pages'
+import { ensureStarterTiers } from './tiers'
 import type { Payload } from 'payload'
 
 const lexical = (...paras: string[]) => ({
@@ -176,17 +178,9 @@ export async function seedDatabase(
   }
   const id = (c: keyof typeof STARTER, n: string) => ids[c][n]
 
-  // Membership tiers (placeholders until BAM decides names/prices/benefits)
-  await ensure('membership-tiers', { slug: { equals: 'friend' } }, {
-    name: 'Friend', slug: 'friend', isPaid: false, sortOrder: 1,
-    description: 'Free membership. Join the BAM community and submit your events.',
-    permissions: { canSubmitEvents: true, canManageOrganisation: true, hasPublicListing: false },
-  })
-  await ensure('membership-tiers', { slug: { equals: 'member' } }, {
-    name: 'Member', slug: 'member', isPaid: true, annualPrice: 20, sortOrder: 2,
-    description: 'Paid annual membership (benefits to be confirmed by BAM).',
-    permissions: { canSubmitEvents: true, canManageOrganisation: true, hasPublicListing: true },
-  })
+  // Membership types agreed with BAM
+  await ensureStarterTiers(payload)
+  await ensureHomePage(payload)
 
   // Venues
   const venueIds: Record<string, number> = {}
