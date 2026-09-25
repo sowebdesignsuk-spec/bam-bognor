@@ -95,6 +95,7 @@ export default async function OrganisationPage({ params }: { params: Promise<{ s
           <p className="empty">No upcoming events are listed yet.</p>
         )}
       </section>
+      <ListingStatus type="organisation" listing={o} position="bottom" />
     </article>
   )
 }

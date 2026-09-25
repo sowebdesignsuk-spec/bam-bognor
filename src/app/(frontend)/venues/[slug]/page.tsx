@@ -186,6 +186,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
           <p className="empty">No upcoming events are listed here yet.</p>
         )}
       </section>
+      <ListingStatus type="venue" listing={v} position="bottom" />
     </article>
   )
 }

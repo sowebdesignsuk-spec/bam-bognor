@@ -900,3 +900,6 @@ button:hover, .button:hover { background: var(--sun-hover); border-color: var(--
 .listing-verified { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; color: var(--muted); font-weight: 700; font-size: 0.92rem; }
 .card__verified { color: #0f5132 !important; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 0.9rem; }
 @media (prefers-color-scheme: dark) { .card__verified { color: #7fdca5 !important; } }
+.claim-note { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.95rem; }
+.claim-note p { margin: 0; }
+.claim-note a { font-weight: 800; white-space: nowrap; }
