@@ -126,6 +126,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
           )}
         </div>
 
+        <div className="listing-side">
         <aside className="infocard" aria-label="Venue details">
           <h2 className="infocard__title">Venue details</h2>
           <dl className="infolist">
@@ -173,6 +174,8 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
             </a>
           </div>
         </aside>
+        <ListingStatus type="venue" listing={v} position="side" />
+        </div>
       </div>
 
       <section className="section" aria-labelledby="venue-events-title" id="venue-events">
@@ -186,7 +189,6 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
           <p className="empty">No upcoming events are listed here yet.</p>
         )}
       </section>
-      <ListingStatus type="venue" listing={v} position="bottom" />
     </article>
   )
 }

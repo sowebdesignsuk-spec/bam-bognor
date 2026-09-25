@@ -70,6 +70,7 @@ export default async function OrganisationPage({ params }: { params: Promise<{ s
             </div>
           )}
         </div>
+        <div className="listing-side">
         <aside className="infocard" aria-label="Contact details">
           <h2 className="infocard__title">Get in touch</h2>
           <dl className="infolist">
@@ -83,6 +84,8 @@ export default async function OrganisationPage({ params }: { params: Promise<{ s
             <ul className="social-pills">{o.socials.map((s) => <li key={s.url}><a href={s.url}>{s.platform}</a></li>)}</ul>
           ) : null}
         </aside>
+        <ListingStatus type="organisation" listing={o} position="side" />
+        </div>
       </div>
       <section className="section" aria-labelledby="org-events-title" id="org-events">
         <div className="section__head">
@@ -95,7 +98,6 @@ export default async function OrganisationPage({ params }: { params: Promise<{ s
           <p className="empty">No upcoming events are listed yet.</p>
         )}
       </section>
-      <ListingStatus type="organisation" listing={o} position="bottom" />
     </article>
   )
 }

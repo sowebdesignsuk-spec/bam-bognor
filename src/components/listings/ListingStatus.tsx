@@ -4,18 +4,17 @@ import { ViewBeacon } from './ViewBeacon'
 
 /**
  * Top of the page: view counter and, for managed listings, a "Verified" badge.
- * Bottom of the page (position="bottom"): a low-key "Claim this listing" prompt for unmanaged listings.
+ * Sidebar (position="side"): a small "Claim this listing" card under the details box, for unmanaged listings.
  */
-export function ListingStatus({ type, listing, position = 'top' }: { type: 'venue' | 'organisation'; listing: any; position?: 'top' | 'bottom' }) {
+export function ListingStatus({ type, listing, position = 'top' }: { type: 'venue' | 'organisation'; listing: any; position?: 'top' | 'side' }) {
   const managed = (listing.managers ?? []).length > 0
-  if (position === 'bottom') {
+  if (position === 'side') {
     if (managed) return null
     return (
-      <aside className="claim-note" aria-label="Claim this listing">
-        <p>
-          {type === 'venue' ? 'Run this venue?' : 'Part of this organisation?'} You can manage this listing for free.{' '}
-          <Link href={`/claim/${type}/${listing.id}`}>Claim this listing</Link>
-        </p>
+      <aside className="claim-card" aria-label="Claim this listing">
+        <h2 className="claim-card__title">{type === 'venue' ? 'Run this venue?' : 'Part of this organisation?'}</h2>
+        <p>Manage this listing for free: update the details, add photos and list your events.</p>
+        <Link className="button" href={`/claim/${type}/${listing.id}`}>Claim this listing</Link>
       </aside>
     )
   }
