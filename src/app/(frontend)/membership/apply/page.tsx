@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import React from 'react'
 import { DetailHero } from '@/components/DetailHero'
 import { getPayloadClient } from '@/lib/site'
@@ -31,8 +32,23 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
         intro="It takes about five minutes. A volunteer will review your application and email you, usually within a week."
         image="/brand/explore/membership.jpg"
       />
-      <div className="form-page">
+      <div className="form-page form-layout">
         <ApplyForm tiers={options} initialTier={tier} siteKey={turnstileSiteKey()} />
+        <aside className="form-aside" aria-label="What happens next">
+          <div className="form-aside__card">
+            <h2>What happens next</h2>
+            <ol className="form-aside__steps">
+              <li><strong>We take a look.</strong> A BAM volunteer reviews your application, usually within a week.</li>
+              <li><strong>You get an email.</strong> Once approved, we send you a link to set your password.</li>
+              <li><strong>Paid memberships</strong> get a secure payment link at the same time. Nothing is charged before then.</li>
+            </ol>
+          </div>
+          <div className="form-aside__card form-aside__card--sand">
+            <h2>Questions?</h2>
+            <p>Not sure which membership suits you? <Link href="/membership">Compare what each one includes</Link> or <Link href="/contact">send us a message</Link>.</p>
+            <p>Already a member? <Link href="/members">Sign in</Link>.</p>
+          </div>
+        </aside>
       </div>
     </>
   )
