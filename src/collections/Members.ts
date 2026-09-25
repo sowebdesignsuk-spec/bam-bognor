@@ -53,7 +53,26 @@ export const Members: CollectionConfig = {
       relationTo: 'organisations',
       hasMany: true,
       access: { update: staffField },
-      admin: { description: 'Organisation profiles this member can manage and submit events for.' },
+      admin: { description: 'Organisation profiles this member can manage and submit events for. Their membership type sets how many people can share one organisation (Plus Organisation: 3).' },
+      validate: async (value: any, { req, id, siblingData }: any) => {
+        const ids: (number | string)[] = (value ?? []).map((o: any) => (typeof o === 'object' ? o?.id : o)).filter(Boolean)
+        if (!ids.length) return true
+        const tierId = typeof siblingData?.tier === 'object' ? siblingData.tier?.id : siblingData?.tier
+        const tier = tierId ? await req.payload.findByID({ collection: 'membership-tiers', id: tierId, depth: 0, overrideAccess: true, req }).catch(() => null) : null
+        const limit = tier?.permissions?.organisationLogins || 1
+        for (const orgId of ids) {
+          const { totalDocs } = await req.payload.count({
+            collection: 'members',
+            overrideAccess: true,
+            req,
+            where: { and: [{ organisations: { in: [orgId] } }, ...(id ? [{ id: { not_equals: id } }] : [])] },
+          })
+          if (totalDocs + 1 > limit) {
+            return `This organisation already has ${totalDocs} ${totalDocs === 1 ? 'person' : 'people'} managing it. ${tier?.name ?? 'This membership'} allows ${limit}.`
+          }
+        }
+        return true
+      },
     },
     { name: 'practiceType', type: 'text', label: 'Type of practice / activity' },
     { name: 'practiceDescription', type: 'textarea', label: 'Artistic / creative / community practice' },

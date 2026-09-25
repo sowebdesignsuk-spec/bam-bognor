@@ -6,7 +6,7 @@
  * Categories, venue types, facilities etc. and the membership tiers are *starter data*:
  * they are created if missing but never removed.
  */
-import { ensureHomePage } from './pages'
+import { ensureContactForm, ensureHomePage } from './pages'
 import { ensureStarterTiers } from './tiers'
 import type { Payload } from 'payload'
 
@@ -247,6 +247,7 @@ export async function seedDatabase(
     await ensure('pages', { slug: { equals: slug } }, { title, slug, _status: 'published', intro: 'Placeholder page: BAM to supply the final copy.' })
   }
 
+  await ensureContactForm(payload)
   return { created, images, imageError }
 }
 

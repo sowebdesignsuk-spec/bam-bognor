@@ -52,9 +52,19 @@ export async function Dashboard({ payload, user }: Props) {
     count('membership-tiers'),
   ])
 
+  const [orgChanges, newMessages] = await Promise.all([
+    payload
+      .findVersions({ collection: 'organisations', where: { and: [{ latest: { equals: true } }, { 'version._status': { equals: 'draft' } }] }, limit: 0, overrideAccess: true, depth: 0 })
+      .then((r) => r.totalDocs)
+      .catch(() => 0),
+    count('form-submissions', { handled: { not_equals: true } }),
+  ])
+
   const todo = [
     { n: pendingEvents, one: 'event is waiting for you to check', many: 'events are waiting for you to check', href: '/admin/collections/events?where[status][equals]=pending', cta: 'Review events' },
     { n: newApps, one: 'new membership application', many: 'new membership applications', href: '/admin/collections/membership-applications?where[status][equals]=new', cta: 'Review applications' },
+    { n: orgChanges, one: 'organisation profile has changes to check', many: 'organisation profiles have changes to check', href: '/admin/collections/organisations', cta: 'Review changes' },
+    { n: newMessages, one: 'new message from the contact form', many: 'new messages from the contact form', href: '/admin/collections/form-submissions?where[handled][not_equals]=true', cta: 'Read messages' },
     { n: infoApps, one: 'application is waiting for the applicant to reply', many: 'applications are waiting for applicants to reply', href: '/admin/collections/membership-applications?where[status][equals]=more_info_requested', cta: 'View' },
   ].filter((t) => t.n > 0)
 

@@ -28,3 +28,14 @@ export function textToRichText(text: string) {
     },
   }
 }
+
+/** Rich text back to plain text (paragraphs separated by blank lines), for simple member-facing forms. */
+export function richTextToText(value: any): string {
+  const walk = (node: any): string => {
+    if (!node) return ''
+    if (node.type === 'text') return node.text ?? ''
+    if (node.type === 'linebreak') return '\n'
+    return (node.children ?? []).map(walk).join('')
+  }
+  return (value?.root?.children ?? []).map(walk).filter((t: string) => t.trim()).join('\n\n')
+}

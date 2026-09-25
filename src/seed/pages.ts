@@ -42,3 +42,61 @@ export async function ensureHomePage(payload: Payload, req?: any): Promise<void>
     } as any,
   })
 }
+
+const para = (text: string) => ({
+  root: {
+    type: 'root', version: 1, direction: 'ltr', format: '', indent: 0,
+    children: [{ type: 'paragraph', version: 1, direction: 'ltr', format: '', indent: 0, textFormat: 0, children: [{ type: 'text', version: 1, text, format: 0, detail: 0, mode: 'normal', style: '' }] }],
+  },
+})
+
+/** The contact form (editable in Admin → Forms) and a Form section on the Contact page that shows it. */
+export async function ensureContactForm(payload: Payload, req?: any): Promise<void> {
+  const found = await payload.find({ collection: 'forms', where: { title: { equals: 'Contact form' } }, limit: 1, depth: 0, overrideAccess: true, req })
+  const form =
+    found.docs[0] ??
+    (await payload.create({
+      collection: 'forms',
+      overrideAccess: true,
+      req,
+      data: {
+        title: 'Contact form',
+        submitButtonLabel: 'Send message',
+        confirmationType: 'message',
+        confirmationMessage: para('Thanks for getting in touch! A BAM volunteer will reply as soon as they can, usually within a few days.'),
+        fields: [
+          { blockType: 'text', name: 'name', label: 'Your name', required: true, width: 50 },
+          { blockType: 'email', name: 'email', label: 'Email address', required: true, width: 50 },
+          {
+            blockType: 'select',
+            name: 'subject',
+            label: 'What is it about?',
+            required: false,
+            width: 100,
+            options: [
+              { label: 'General enquiry', value: 'general' },
+              { label: 'Events and What’s On', value: 'events' },
+              { label: 'Membership', value: 'membership' },
+              { label: 'Venues', value: 'venues' },
+              { label: 'Press and media', value: 'press' },
+              { label: 'Something else', value: 'other' },
+            ],
+          },
+          { blockType: 'textarea', name: 'message', label: 'Your message', required: true, width: 100 },
+        ],
+        emails: [],
+      } as any,
+    }))
+
+  const contact = await payload.find({ collection: 'pages', where: { slug: { equals: 'contact' } }, limit: 1, depth: 0, overrideAccess: true, req })
+  const page: any = contact.docs[0]
+  if (page && !(page.layout ?? []).some((b: any) => b.blockType === 'form')) {
+    await payload.update({
+      collection: 'pages',
+      id: page.id,
+      overrideAccess: true,
+      req,
+      data: { layout: [...(page.layout ?? []), { blockType: 'form', heading: 'Send us a message', form: form.id }], _status: 'published' } as any,
+    })
+  }
+}

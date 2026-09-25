@@ -13,6 +13,7 @@ export const Users: CollectionConfig = {
     hidden: ({ user }) => !(user as any)?.roles?.includes('admin'),
   },
   auth: {
+    depth: 1,
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
   },
@@ -36,7 +37,20 @@ export const Users: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'name', type: 'text', required: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'name', type: 'text', required: true, label: 'Your name', admin: { width: '60%' } },
+        { name: 'jobTitle', type: 'text', label: 'Role at BAM', admin: { width: '40%', description: 'e.g. Events volunteer' } },
+      ],
+    },
+    {
+      name: 'photo',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Profile photo',
+      admin: { description: 'Optional. Shown in the top-right corner of the admin. Without a photo, your initials are shown.' },
+    },
     {
       name: 'roles',
       type: 'select',

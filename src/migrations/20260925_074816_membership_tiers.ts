@@ -1,5 +1,4 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
-import { ensureStarterTiers } from '../seed/tiers'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
@@ -22,9 +21,6 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "membership_tiers_benefits" ADD CONSTRAINT "membership_tiers_benefits_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."membership_tiers"("id") ON DELETE cascade ON UPDATE no action;
   CREATE INDEX "membership_tiers_benefits_order_idx" ON "membership_tiers_benefits" USING btree ("_order");
   CREATE INDEX "membership_tiers_benefits_parent_id_idx" ON "membership_tiers_benefits" USING btree ("_parent_id");`)
-
-  // Data: the membership types agreed with BAM. Converts the old Friend/Member placeholders in place.
-  await ensureStarterTiers(payload, req)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {

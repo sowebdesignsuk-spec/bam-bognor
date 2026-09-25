@@ -396,7 +396,7 @@ export interface Member {
       }[]
     | null;
   /**
-   * Organisation profiles this member can manage and submit events for.
+   * Organisation profiles this member can manage and submit events for. Their membership type sets how many people can share one organisation (Plus Organisation: 3).
    */
   organisations?: (number | Organisation)[] | null;
   practiceType?: string | null;
@@ -438,7 +438,7 @@ export interface Member {
   collection: 'members';
 }
 /**
- * Local groups, societies and companies. Their upcoming events show on their page automatically.
+ * Local groups, societies and companies. Their upcoming events show on their page automatically. When a member edits their organisation, the changes wait here as a draft: open it, check the changes, then press Publish changes.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "organisations".
@@ -898,6 +898,14 @@ export interface User {
   id: number;
   name: string;
   /**
+   * e.g. Events volunteer
+   */
+  jobTitle?: string | null;
+  /**
+   * Optional. Shown in the top-right corner of the admin. Without a photo, your initials are shown.
+   */
+  photo?: (number | null) | Media;
+  /**
    * Editors manage content but not staff accounts or site settings.
    */
   roles: ('admin' | 'editor')[];
@@ -1089,6 +1097,23 @@ export interface Page {
             blockName?: string | null;
             blockType: 'image';
           }
+        | {
+            /**
+             * For example "Send us a message".
+             */
+            heading?: string | null;
+            /**
+             * Optional short text above the form.
+             */
+            intro?: string | null;
+            /**
+             * Choose a form. Edit its questions under Website content → Forms.
+             */
+            form: number | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'form';
+          }
       )[]
     | null;
   home?: {
@@ -1123,40 +1148,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * This is a collection of automatically created search results. These results are used by the global site search and will be updated automatically as documents in the CMS are created or updated.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "search".
- */
-export interface Search {
-  id: number;
-  title?: string | null;
-  priority?: number | null;
-  doc:
-    | {
-        relationTo: 'events';
-        value: number | Event;
-      }
-    | {
-        relationTo: 'venues';
-        value: number | Venue;
-      }
-    | {
-        relationTo: 'organisations';
-        value: number | Organisation;
-      }
-    | {
-        relationTo: 'posts';
-        value: number | Post;
-      };
-  excerpt?: string | null;
-  slug?: string | null;
-  isPublic?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Website forms such as the contact form. You can add or change the questions without a developer.
+ * Website forms such as the contact form. Change the questions, the thank-you message and who gets emailed, without a developer. To show a form on a page, add a "Form" section to that page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forms".
@@ -1328,7 +1320,40 @@ export interface Form {
   createdAt: string;
 }
 /**
- * Messages people have sent using the website forms.
+ * This is a collection of automatically created search results. These results are used by the global site search and will be updated automatically as documents in the CMS are created or updated.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search".
+ */
+export interface Search {
+  id: number;
+  title?: string | null;
+  priority?: number | null;
+  doc:
+    | {
+        relationTo: 'events';
+        value: number | Event;
+      }
+    | {
+        relationTo: 'venues';
+        value: number | Venue;
+      }
+    | {
+        relationTo: 'organisations';
+        value: number | Organisation;
+      }
+    | {
+        relationTo: 'posts';
+        value: number | Post;
+      };
+  excerpt?: string | null;
+  slug?: string | null;
+  isPublic?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Messages people have sent using the website forms. Tick "Dealt with" when you have replied.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "form-submissions".
@@ -1343,6 +1368,8 @@ export interface FormSubmission {
         id?: string | null;
       }[]
     | null;
+  handled?: boolean | null;
+  notes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1873,6 +1900,15 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        form?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              form?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   home?:
     | T
@@ -2170,6 +2206,8 @@ export interface NewsCategoriesSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  jobTitle?: T;
+  photo?: T;
   roles?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2351,6 +2389,8 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
+  handled?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

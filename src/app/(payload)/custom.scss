@@ -177,3 +177,16 @@ html[data-theme='dark'] {
 .rich-text-lexical .LexicalEditorTheme__h3 { font-family: 'Fraunces Variable', Georgia, serif; font-size: 1.3rem; margin: 1em 0 0.35em; }
 .rich-text-lexical .LexicalEditorTheme__h4 { font-size: 1.1rem; margin: 1em 0 0.3em; }
 .rich-text-lexical .LexicalEditorTheme__paragraph { margin: 0 0 0.8em; }
+
+/* ---------- Account button (top right) ---------- */
+.bam-avatar { display: inline-flex; align-items: center; gap: 10px; padding: 4px 4px 4px 12px; border-radius: 999px; border: 1px solid var(--theme-elevation-150); background: var(--theme-elevation-0); transition: border-color .15s, box-shadow .15s; }
+a:hover > .bam-avatar, a:focus-visible > .bam-avatar { border-color: var(--bam-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bam-brand) 25%, transparent); }
+.bam-avatar__text { display: flex; flex-direction: column; line-height: 1.1; text-align: right; }
+.bam-avatar__name { font-weight: 800; font-size: 0.92rem; color: var(--theme-text); }
+.bam-avatar__role { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #00708c; }
+html[data-theme='dark'] .bam-avatar__role { color: #5fd3ee; }
+.bam-avatar__circle { width: 34px; height: 34px; border-radius: 50%; background: var(--bam-brand); color: var(--bam-navy); display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; overflow: hidden; flex: none; }
+.bam-avatar__circle img { width: 100%; height: 100%; object-fit: cover; }
+.app-header__account { width: auto !important; height: auto !important; }
+@media (max-width: 768px) { .bam-avatar__text { display: none; } .bam-avatar { padding: 2px; } }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

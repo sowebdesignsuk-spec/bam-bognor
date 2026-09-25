@@ -130,4 +130,20 @@ const ImageBlock: Block = {
   ],
 }
 
-export const pageBlocks: Block[] = [TextBlock, TextImageBlock, CardsBlock, CtaBlock, QuoteBlock, ImageBlock]
+const FormBlock: Block = {
+  slug: 'form',
+  labels: { singular: 'Form', plural: 'Forms' },
+  fields: [
+    { name: 'heading', type: 'text', admin: { description: 'For example "Send us a message".' } },
+    { name: 'intro', type: 'textarea', admin: { description: 'Optional short text above the form.' } },
+    {
+      name: 'form',
+      type: 'relationship',
+      relationTo: 'forms',
+      required: true,
+      admin: { description: 'Choose a form. Edit its questions under Website content → Forms.' },
+    },
+  ],
+}
+
+export const pageBlocks: Block[] = [TextBlock, TextImageBlock, CardsBlock, CtaBlock, QuoteBlock, ImageBlock, FormBlock]

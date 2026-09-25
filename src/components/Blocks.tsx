@@ -3,6 +3,8 @@ import Link from 'next/link'
 import React from 'react'
 import type { Page } from '@/payload-types'
 import { mediaUrl } from '@/lib/site'
+import { turnstileSiteKey } from '@/lib/spam'
+import { SiteForm } from './forms/SiteForm'
 import { WaveUnderline } from './Wave'
 
 type Block = NonNullable<Page['layout']>[number]
@@ -125,6 +127,17 @@ export function Blocks({ blocks }: { blocks?: Page['layout'] }) {
                 <img src={src} alt={imageAlt(b.image)} loading="lazy" />
                 {b.caption && <figcaption>{b.caption}</figcaption>}
               </figure>
+            )
+          }
+          case 'form': {
+            const form = b.form && typeof b.form === 'object' ? (b.form as any) : null
+            if (!form) return null
+            return (
+              <section key={key} className="section block-form" id="form">
+                <Heading text={b.heading} />
+                {b.intro && <p className="lede">{b.intro}</p>}
+                <SiteForm form={form} siteKey={turnstileSiteKey()} />
+              </section>
             )
           }
           default:

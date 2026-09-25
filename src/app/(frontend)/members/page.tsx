@@ -56,6 +56,10 @@ export default async function MembersPage({ searchParams }: { searchParams: SP }
       ? payload.find({ collection: 'organisations', where: { id: { in: orgIds } }, limit: 10, depth: 0, overrideAccess: true, draft: true })
       : Promise.resolve({ docs: [] as any[] }),
   ])
+  const live = orgIds.length
+    ? await payload.find({ collection: 'organisations', where: { and: [{ id: { in: orgIds } }, { _status: { equals: 'published' } }] }, limit: 10, depth: 0, overrideAccess: true, select: { name: true } })
+    : { docs: [] as any[] }
+  const liveIds = new Set(live.docs.map((d: any) => d.id))
   const firstName = member.name.split(/\s+/)[0]
   const statusLabel: Record<string, string> = {
     awaiting_payment: 'Awaiting payment',
@@ -148,20 +152,28 @@ export default async function MembersPage({ searchParams }: { searchParams: SP }
             <h2 id="orgs-h">My organisation</h2>
             {orgs.docs.length ? (
               <ul className="my-events">
-                {orgs.docs.map((o) => (
-                  <li key={o.id}>
-                    <div>
-                      <strong>{o._status === 'published' ? <Link href={`/organisations/${o.slug}`}>{o.name}</Link> : o.name}</strong>
-                      <span className="my-events__meta">{o._status === 'published' ? 'Listed in the directory' : 'BAM is setting up your listing'}</span>
-                    </div>
-                    <span className={`pill pill--${o._status === 'published' ? 'published' : 'pending'}`}>{o._status === 'published' ? 'Live' : 'Being prepared'}</span>
-                  </li>
-                ))}
+                {orgs.docs.map((o) => {
+                  const live = liveIds.has(o.id)
+                  const pending = o._status === 'draft'
+                  return (
+                    <li key={o.id}>
+                      <div>
+                        <strong>{live ? <Link href={`/organisations/${o.slug}`}>{o.name}</Link> : o.name}</strong>
+                        <span className="my-events__meta">
+                          {live ? (pending ? 'Your latest changes are waiting for BAM to review' : 'Listed in the directory') : 'BAM will list it once an editor has checked it'}
+                        </span>
+                      </div>
+                      <span className="my-org__actions">
+                        <span className={`pill pill--${live && !pending ? 'published' : 'pending'}`}>{live ? (pending ? 'Changes pending' : 'Live') : 'Being prepared'}</span>
+                        <Link className="button button--ghost button--small" href={`/members/organisation/${o.id}`}>Edit</Link>
+                      </span>
+                    </li>
+                  )
+                })}
               </ul>
             ) : (
               <p className="empty">No organisation linked yet. <Link href="/contact">Contact BAM</Link> to add your group to the directory.</p>
             )}
-            <p className="bam-form__hint">To change your organisation’s listing, email BAM with the details. Editing it yourself is coming soon.</p>
           </section>
         )}
       </div>

@@ -25,6 +25,7 @@ import { StatusCell as StatusCell_4da1f90de99340c8531cff72a46c36b2 } from '../..
 import { BenefitRowLabel as BenefitRowLabel_cd9c1f3d9175b8a4ddf931255fb563ad } from '../../../components/admin/BenefitRowLabel'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
+import { Avatar as Avatar_ff2b3aef4ce7bf470d100ee3d53f4ed9 } from '../../../components/admin/Avatar'
 import { AdminIcon as AdminIcon_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { AdminLogo as AdminLogo_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { NavDashboardLink as NavDashboardLink_f21c41cb6664ab07812fb4cacb5cd539 } from '../../../components/admin/NavDashboardLink'
@@ -60,6 +61,7 @@ export const importMap = {
   "/components/admin/BenefitRowLabel#BenefitRowLabel": BenefitRowLabel_cd9c1f3d9175b8a4ddf931255fb563ad,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
+  "/components/admin/Avatar#Avatar": Avatar_ff2b3aef4ce7bf470d100ee3d53f4ed9,
   "/components/admin/Brand#AdminIcon": AdminIcon_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Brand#AdminLogo": AdminLogo_81fda60f3e3709e861f40982a767707d,
   "/components/admin/NavDashboardLink#NavDashboardLink": NavDashboardLink_f21c41cb6664ab07812fb4cacb5cd539,

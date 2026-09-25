@@ -25,6 +25,8 @@ import { Navigation, SiteSettings } from './globals/SiteSettings'
 import { blobStorage } from './lib/blobStorage'
 import { migrations } from './migrations'
 import { deleteSampleContent, loadSampleContent } from './seed/endpoints'
+import { notifyFormSubmission } from './lib/forms'
+import { ensureStarterData } from './seed/starter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -33,7 +35,7 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
   admin: {
     user: Users.slug,
-    avatar: 'default', // built-in icon (no external Gravatar request)
+    avatar: { Component: '/components/admin/Avatar#Avatar' }, // photo or initials, name and role
     meta: {
       titleSuffix: ' | BAM admin',
       icons: [{ rel: 'icon', type: 'image/png', url: '/brand/bam-logo-128.png' }],
@@ -65,6 +67,8 @@ export default buildConfig({
   ],
   globals: [SiteSettings, Navigation],
   endpoints: [loadSampleContent, deleteSampleContent],
+  // Creates the agreed membership types, the Homepage and the contact form if they are missing.
+  onInit: ensureStarterData,
   editor: bamEditor,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -117,8 +121,31 @@ export default buildConfig({
     formBuilderPlugin({
       fields: { payment: false },
       redirectRelationships: ['pages'],
-      formOverrides: { labels: { singular: 'Form', plural: 'Forms' }, admin: { group: 'Settings', description: 'Website forms such as the contact form. You can add or change the questions without a developer.', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') }, access: { read: () => true, create: staff, update: staff, delete: staff } },
-      formSubmissionOverrides: { labels: { singular: 'Form response', plural: 'Form responses' }, admin: { group: 'Settings', description: 'Messages people have sent using the website forms.', hidden: ({ user }) => !(user as any)?.roles?.includes('admin') } },
+      formOverrides: {
+        labels: { singular: 'Form', plural: 'Forms' },
+        admin: {
+          group: 'Website content',
+          description:
+            'Website forms such as the contact form. Change the questions, the thank-you message and who gets emailed, without a developer. To show a form on a page, add a "Form" section to that page.',
+        },
+        access: { read: () => true, create: staff, update: staff, delete: staff },
+      },
+      formSubmissionOverrides: {
+        labels: { singular: 'Message', plural: 'Form messages' },
+        defaultSort: '-createdAt',
+        admin: {
+          group: 'Website content',
+          defaultColumns: ['form', 'createdAt', 'handled'],
+          description: 'Messages people have sent using the website forms. Tick "Dealt with" when you have replied.',
+        },
+        access: { read: staff, update: staff, delete: staff },
+        fields: ({ defaultFields }) => [
+          ...defaultFields,
+          { name: 'handled', type: 'checkbox', label: 'Dealt with', defaultValue: false, admin: { position: 'sidebar' } },
+          { name: 'notes', type: 'textarea', label: 'Internal notes', admin: { position: 'sidebar' } },
+        ],
+        hooks: { afterChange: [notifyFormSubmission] },
+      },
     }),
     blobStorage({ collections: ['media'] }),
   ],
