@@ -33,7 +33,7 @@
   --font-head: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-script: 'Caveat Brush', 'Segoe Print', 'Bradley Hand', cursive;
   --radius: 14px;
-  --wrap: 1180px;
+  --wrap: 1400px; /* page width including side padding: content area is 1344px on large screens */
   --shadow: 0 1px 2px rgb(11 42 63 / 6%), 0 6px 20px rgb(11 42 63 / 7%);
 
   color-scheme: light;
