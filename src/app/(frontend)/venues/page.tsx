@@ -113,10 +113,10 @@ export default async function VenuesPage({ searchParams }: { searchParams: SP })
       <aside className="cta-band">
         <div>
           <h2>Run a venue in Bognor?</h2>
-          <p>Get listed in the directory so local artists, musicians and groups can find you.</p>
+          <p>Get listed for free so local artists, musicians and groups can find you. Already listed? Open your venue and choose “Claim this listing”.</p>
         </div>
         <div className="cta-row">
-          <Link className="button" href="/contact">Tell us about your venue</Link>
+          <Link className="button" href="/members/listings/new?type=venue">Add your venue</Link>
         </div>
       </aside>
     </>

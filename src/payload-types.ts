@@ -70,6 +70,9 @@ export interface Config {
   collections: {
     events: Event;
     donations: Donation;
+    'listing-claims': ListingClaim;
+    'listing-invites': ListingInvite;
+    'listing-views': ListingView;
     venues: Venue;
     organisations: Organisation;
     posts: Post;
@@ -98,6 +101,9 @@ export interface Config {
   collectionsSelect: {
     events: EventsSelect<false> | EventsSelect<true>;
     donations: DonationsSelect<false> | DonationsSelect<true>;
+    'listing-claims': ListingClaimsSelect<false> | ListingClaimsSelect<true>;
+    'listing-invites': ListingInvitesSelect<false> | ListingInvitesSelect<true>;
+    'listing-views': ListingViewsSelect<false> | ListingViewsSelect<true>;
     venues: VenuesSelect<false> | VenuesSelect<true>;
     organisations: OrganisationsSelect<false> | OrganisationsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
@@ -442,7 +448,7 @@ export interface Member {
   collection: 'members';
 }
 /**
- * Local groups, societies and companies. Their upcoming events show on their page automatically. When a member edits their organisation, the changes wait here as a draft: open it, check the changes, then press Publish changes.
+ * Local groups, societies and companies. Their upcoming events show on their page automatically. Organisations can be claimed by the people who run them: approve claims under Listing claims. Managers’ changes go live straight away and you’re emailed; use the Versions tab to undo anything.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "organisations".
@@ -467,6 +473,10 @@ export interface Organisation {
     [k: string]: unknown;
   } | null;
   logo?: (number | null) | Media;
+  /**
+   * Photos shown on the organisation’s page.
+   */
+  gallery?: (number | Media)[] | null;
   organisationType?: (number | OrganisationType)[] | null;
   activities?: string | null;
   contact?: {
@@ -496,6 +506,10 @@ export interface Organisation {
    * Web address for this page. Leave blank to create it automatically from the name.
    */
   slug?: string | null;
+  /**
+   * People who can update this listing from the member area (up to 3). Added automatically when you approve a claim; you can also add or remove people here.
+   */
+  managers?: (number | Member)[] | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -576,6 +590,10 @@ export interface MembershipTier {
    * Web address for this page. Leave blank to create it automatically from the name.
    */
   slug?: string | null;
+  /**
+   * Untick for behind-the-scenes types such as Listing account.
+   */
+  public?: boolean | null;
   /**
    * Untick to stop offering this type. Existing members keep it.
    */
@@ -687,7 +705,7 @@ export interface EventCategory {
   createdAt: string;
 }
 /**
- * Places where events happen. These appear in the venue directory, and events can be linked to them.
+ * Places where events happen. Venues can be claimed by the people who run them: approve claims under Listing claims. Managers’ changes go live straight away and you’re emailed; use the Versions tab to undo anything.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "venues".
@@ -711,6 +729,9 @@ export interface Venue {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * The first photo is the main one. Drag to reorder.
+   */
   images?: (number | Media)[] | null;
   /**
    * Maximum audience capacity
@@ -779,6 +800,10 @@ export interface Venue {
    * Web address for this page. Leave blank to create it automatically from the name.
    */
   slug?: string | null;
+  /**
+   * People who can update this listing from the member area (up to 3). Added automatically when you approve a claim; you can also add or remove people here.
+   */
+  managers?: (number | Member)[] | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -872,6 +897,67 @@ export interface Donation {
     livemode?: boolean | null;
   };
   notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * People asking to manage a venue or organisation, and new listings they have added. Check the person is genuine (their role, email address, note), then set Status to Approved: they become a manager, and new listings go live. Or Reject with a short message.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listing-claims".
+ */
+export interface ListingClaim {
+  id: number;
+  summary?: string | null;
+  kind: 'claim' | 'new';
+  listingType: 'venue' | 'organisation';
+  venue?: (number | null) | Venue;
+  organisation?: (number | null) | Organisation;
+  member: number | Member;
+  role?: string | null;
+  note?: string | null;
+  /**
+   * Changing this emails the person.
+   */
+  status: 'pending' | 'approved' | 'rejected';
+  /**
+   * Included in the email.
+   */
+  messageToClaimant?: string | null;
+  adminNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listing-invites".
+ */
+export interface ListingInvite {
+  id: number;
+  token: string;
+  listingType: 'venue' | 'organisation';
+  venue?: (number | null) | Venue;
+  organisation?: (number | null) | Organisation;
+  email: string;
+  invitedBy?: (number | null) | Member;
+  expiresAt: string;
+  acceptedBy?: (number | null) | Member;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listing-views".
+ */
+export interface ListingView {
+  id: number;
+  listingType: 'venue' | 'organisation';
+  listingId: number;
+  /**
+   * YYYY-MM
+   */
+  month: string;
+  count: number;
   updatedAt: string;
   createdAt: string;
 }
@@ -1557,6 +1643,18 @@ export interface PayloadLockedDocument {
         value: number | Donation;
       } | null)
     | ({
+        relationTo: 'listing-claims';
+        value: number | ListingClaim;
+      } | null)
+    | ({
+        relationTo: 'listing-invites';
+        value: number | ListingInvite;
+      } | null)
+    | ({
+        relationTo: 'listing-views';
+        value: number | ListingView;
+      } | null)
+    | ({
         relationTo: 'venues';
         value: number | Venue;
       } | null)
@@ -1784,6 +1882,53 @@ export interface DonationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listing-claims_select".
+ */
+export interface ListingClaimsSelect<T extends boolean = true> {
+  summary?: T;
+  kind?: T;
+  listingType?: T;
+  venue?: T;
+  organisation?: T;
+  member?: T;
+  role?: T;
+  note?: T;
+  status?: T;
+  messageToClaimant?: T;
+  adminNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listing-invites_select".
+ */
+export interface ListingInvitesSelect<T extends boolean = true> {
+  token?: T;
+  listingType?: T;
+  venue?: T;
+  organisation?: T;
+  email?: T;
+  invitedBy?: T;
+  expiresAt?: T;
+  acceptedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listing-views_select".
+ */
+export interface ListingViewsSelect<T extends boolean = true> {
+  listingType?: T;
+  listingId?: T;
+  month?: T;
+  count?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "venues_select".
  */
 export interface VenuesSelect<T extends boolean = true> {
@@ -1838,6 +1983,7 @@ export interface VenuesSelect<T extends boolean = true> {
         image?: T;
       };
   slug?: T;
+  managers?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1851,6 +1997,7 @@ export interface OrganisationsSelect<T extends boolean = true> {
   shortDescription?: T;
   about?: T;
   logo?: T;
+  gallery?: T;
   organisationType?: T;
   activities?: T;
   contact?:
@@ -1869,6 +2016,7 @@ export interface OrganisationsSelect<T extends boolean = true> {
         id?: T;
       };
   slug?: T;
+  managers?: T;
   meta?:
     | T
     | {
@@ -2241,6 +2389,7 @@ export interface MembershipTiersSelect<T extends boolean = true> {
         hasPublicListing?: T;
       };
   slug?: T;
+  public?: T;
   active?: T;
   sortOrder?: T;
   highlightLabel?: T;

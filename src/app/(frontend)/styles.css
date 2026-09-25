@@ -866,3 +866,37 @@ button:hover, .button:hover { background: var(--sun-hover); border-color: var(--
 
 .donate-soon { margin: 0; background: var(--sand); border: 1.5px solid var(--sun); border-radius: 12px; padding: 10px 14px; }
 .donate-card--preview .donate-submit[disabled] { background: var(--border); border-color: var(--border); color: var(--muted); cursor: not-allowed; opacity: 1; }
+
+/* ---------- Listing management ---------- */
+.photo-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.photo-list li { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.photo-list img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-list__main { position: absolute; top: 8px; left: 8px; background: var(--navy); color: #fff; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+.photo-list__tools { display: flex; gap: 4px; padding: 6px; justify-content: space-between; }
+.photo-list__tools button { font-size: 0.82rem; padding: 4px 10px; min-height: 32px; background: var(--paper); border: 1px solid var(--border); color: var(--text); }
+.photo-list__tools button:hover:not(:disabled) { border-color: var(--sea); background: var(--card); }
+.photo-list__tools button:disabled { opacity: 0.35; cursor: default; }
+.photo-list--new li { border-style: dashed; }
+.field--short input { max-width: 160px; }
+.listing-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.listing-stats div { background: var(--paper); border-radius: 12px; padding: 10px 12px; display: grid; }
+.listing-stats strong { font-family: var(--font-head); font-size: 1.8rem; color: var(--sea); line-height: 1.1; }
+.listing-stats span { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+.managers { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 6px; }
+.managers li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.managers em { color: var(--muted); font-style: normal; }
+.link-button { background: none; border: 0; padding: 0; min-height: 0; color: var(--sea); text-decoration: underline; font-weight: 700; font-size: 0.9rem; }
+.link-button:hover { background: none; color: var(--coral); }
+.invite-form { display: grid; gap: 6px; }
+.invite-form label { font-weight: 700; }
+.invite-form__row { display: flex; gap: 8px; }
+.invite-form__row input { flex: 1; min-width: 0; }
+.invite-form__ok p { margin: 6px 0; font-weight: 700; }
+.invite-form__link { display: flex; gap: 6px; }
+.invite-form__link input { flex: 1; min-width: 0; font-size: 0.85rem; }
+.verified-badge { display: inline-flex; align-items: center; gap: 5px; background: #d8f3e3; color: #0f5132; font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 99px; }
+.claim-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; background: var(--sand); border: 1.5px dashed var(--sun); border-radius: 16px; padding: 14px 18px; margin-top: 18px; }
+.claim-cta p { margin: 0; font-weight: 700; }
+.listing-verified { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; color: var(--muted); font-weight: 700; font-size: 0.92rem; }
+.card__verified { color: #0f5132 !important; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 0.9rem; }
+@media (prefers-color-scheme: dark) { .card__verified { color: #7fdca5 !important; } }

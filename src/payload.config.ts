@@ -12,6 +12,7 @@ import { staff } from './access'
 import { bamEditor } from './lib/editor'
 import { Donations } from './collections/Donations'
 import { Events } from './collections/Events'
+import { ListingClaims, ListingInvites, ListingViews } from './collections/ListingClaims'
 import { Media } from './collections/Media'
 import { Members } from './collections/Members'
 import { MembershipApplications } from './collections/MembershipApplications'
@@ -29,6 +30,7 @@ import { migrations } from './migrations'
 import { deleteSampleContent, loadSampleContent } from './seed/endpoints'
 import { notifyFormSubmission } from './lib/forms'
 import { exportDonations, stripeWebhook } from './lib/donations/endpoints'
+import { listingViewEndpoint } from './lib/listingViews'
 import { ensureStarterData } from './seed/starter'
 
 const filename = fileURLToPath(import.meta.url)
@@ -58,6 +60,9 @@ export default buildConfig({
   collections: [
     Events,
     Donations,
+    ListingClaims,
+    ListingInvites,
+    ListingViews,
     Venues,
     Organisations,
     Posts,
@@ -70,7 +75,7 @@ export default buildConfig({
     Users,
   ],
   globals: [SiteSettings, Navigation, DonationSettings],
-  endpoints: [loadSampleContent, deleteSampleContent, stripeWebhook, exportDonations],
+  endpoints: [loadSampleContent, deleteSampleContent, stripeWebhook, exportDonations, listingViewEndpoint],
   // Creates the agreed membership types, the Homepage and the contact form if they are missing.
   onInit: ensureStarterData,
   editor: bamEditor,

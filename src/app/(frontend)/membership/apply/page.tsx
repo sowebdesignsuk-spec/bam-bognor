@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 export default async function ApplyPage({ searchParams }: { searchParams: Promise<{ tier?: string }> }) {
   const { tier } = await searchParams
   const payload = await getPayloadClient()
-  const tiers = await payload.find({ collection: 'membership-tiers', where: { active: { equals: true } }, sort: 'sortOrder', limit: 20, depth: 0 })
+  const tiers = await payload.find({ collection: 'membership-tiers', where: { and: [{ active: { equals: true } }, { public: { not_equals: false } }] }, sort: 'sortOrder', limit: 20, depth: 0 })
   const options: TierOption[] = tiers.docs.map((t) => ({
     slug: t.slug ?? String(t.id),
     name: t.name,

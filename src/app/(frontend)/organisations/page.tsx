@@ -68,10 +68,11 @@ export default async function OrganisationsPage({ searchParams }: { searchParams
       <aside className="cta-band">
         <div>
           <h2>Part of a local group?</h2>
-          <p>Join BAM to get your organisation listed and share your events with the town.</p>
+          <p>Add your organisation for free and share your events with the town. Already listed? Open it and choose “Claim this listing”.</p>
         </div>
         <div className="cta-row">
-          <Link className="button" href="/membership">Join BAM</Link>
+          <Link className="button" href="/members/listings/new?type=organisation">Add your organisation</Link>
+          <Link className="button button--ghost" href="/membership">Join BAM</Link>
         </div>
       </aside>
     </>

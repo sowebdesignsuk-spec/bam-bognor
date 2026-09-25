@@ -115,6 +115,7 @@ export const MembershipTiers: CollectionConfig = {
     },
     // ---- Sidebar ----
     slugField('name'),
+    { name: 'public', type: 'checkbox', defaultValue: true, label: 'Show on the Membership page', admin: { position: 'sidebar', description: 'Untick for behind-the-scenes types such as Listing account.' } },
     { name: 'active', type: 'checkbox', defaultValue: true, label: 'Open to new members', admin: { position: 'sidebar', description: 'Untick to stop offering this type. Existing members keep it.' } },
     { name: 'sortOrder', type: 'number', defaultValue: 0, label: 'Order on the page', admin: { position: 'sidebar', description: 'Lower numbers show first.' } },
     { name: 'highlightLabel', type: 'text', label: 'Highlight label', admin: { position: 'sidebar', description: 'Optional badge such as "Most popular". Leave blank for none.' } },

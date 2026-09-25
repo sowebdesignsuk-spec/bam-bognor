@@ -106,7 +106,7 @@ async function AboutExtras() {
 /* ---------------- Membership ---------------- */
 async function MembershipExtras() {
   const payload = await getPayloadClient()
-  const tiers = await payload.find({ collection: 'membership-tiers', where: { active: { equals: true } }, sort: 'sortOrder', limit: 10, depth: 0 })
+  const tiers = await payload.find({ collection: 'membership-tiers', where: { and: [{ active: { equals: true } }, { public: { not_equals: false } }] }, sort: 'sortOrder', limit: 10, depth: 0 })
   const steps = [
     { n: 1, title: 'Apply online', text: 'Tell us a little about you and what you do. It takes about five minutes.' },
     { n: 2, title: 'We take a look', text: 'A BAM volunteer reviews your application, usually within a week.' },

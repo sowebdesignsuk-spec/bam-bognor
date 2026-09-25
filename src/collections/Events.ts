@@ -9,6 +9,7 @@ import { APIError } from 'payload'
 import { isMemberUser, isStaffUser, staff, staffField } from '../access'
 import { slugField } from '../fields/slug'
 import { escapeHtml, getRoutingAddress, layout, sendSafe, siteUrl } from '../lib/email'
+import { getManagedListings } from '../lib/listings'
 import { getAllowance } from '../lib/membership'
 import { computeListUntil } from '../lib/recurrence'
 import { revalidatePaths } from '../lib/revalidate'
@@ -67,8 +68,8 @@ const enforceWorkflow: CollectionBeforeChangeHook = async ({ req, operation, dat
     // Members can only link events to organisations they manage.
     const orgId = typeof data.organisation === 'object' ? data.organisation?.id : data.organisation
     if (orgId) {
-      const mine = (allowance.member.organisations ?? []).map((o: any) => (typeof o === 'object' ? o.id : o))
-      if (!mine.includes(orgId)) data.organisation = null
+      const { organisations } = await getManagedListings(payload, user!.id)
+      if (!organisations.some((o) => String(o.id) === String(orgId))) data.organisation = null
     }
 
     // "My venue isn't listed": create a draft venue for editors to complete.

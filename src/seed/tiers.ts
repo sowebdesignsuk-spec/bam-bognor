@@ -60,6 +60,16 @@ export const STARTER_TIERS = [
     ],
     permissions: { canSubmitEvents: true, eventSubmissionLimit: null, canRequestFeatured: true, canManageOrganisation: true, organisationLogins: 3, hasPublicListing: true },
   },
+  {
+    slug: 'listing-account',
+    name: 'Listing account',
+    isPaid: false,
+    sortOrder: 90,
+    public: false,
+    description: 'Free account for people who run a venue or organisation and want to manage its listing.',
+    benefits: ['Manage your venue or organisation listing', 'List up to 2 events a year on What\u2019s On'],
+    permissions: { canSubmitEvents: true, eventSubmissionLimit: 2, canRequestFeatured: false, canManageOrganisation: true, organisationLogins: 3, hasPublicListing: false },
+  },
 ] as const
 
 /**

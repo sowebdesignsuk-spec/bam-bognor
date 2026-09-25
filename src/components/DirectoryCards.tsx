@@ -24,6 +24,7 @@ export function VenueCard({ v }: { v: Venue }) {
           {v.area && <li><Icon name="pin" size={16} /> {v.area}</li>}
           {v.capacity ? <li><Icon name="people" size={16} /> Up to {v.capacity}</li> : null}
           {access.includes('Step-free access') && <li><Icon name="access" size={16} /> Step-free</li>}
+          {(v as any).managers?.length ? <li className="card__verified"><Icon name="check" size={16} /> Verified</li> : null}
         </ul>
       </div>
     </article>
@@ -47,6 +48,7 @@ export function OrganisationCard({ o }: { o: Organisation }) {
         {names(o.organisationType).length > 0 && <p className="card__eyebrow">{names(o.organisationType).join(' · ')}</p>}
         <h2 className="card__title"><Link href={`/organisations/${o.slug}`}>{o.name}</Link></h2>
         {o.shortDescription && <p className="card__meta">{o.shortDescription}</p>}
+        {(o as any).managers?.length ? <p className="card__verified"><Icon name="check" size={16} /> Verified</p> : null}
       </div>
     </article>
   )

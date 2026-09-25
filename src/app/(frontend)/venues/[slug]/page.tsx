@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import { DetailHero, type Chip } from '@/components/DetailHero'
+import { ListingStatus } from '@/components/listings/ListingStatus'
 import { EventCard } from '@/components/EventCard'
 import { Icon } from '@/components/Icons'
 import { WaveUnderline } from '@/components/Wave'
@@ -63,6 +64,7 @@ export default async function VenuePage({ params }: { params: Promise<{ slug: st
         }
       />
 
+      <ListingStatus type="venue" listing={v} />
       <div className="dbody">
         <div className="dbody__main prose">
           <h2 className="dbody__heading">About the venue<WaveUnderline className="underline" /></h2>

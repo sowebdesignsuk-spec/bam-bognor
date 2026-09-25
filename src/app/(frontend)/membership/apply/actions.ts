@@ -27,7 +27,7 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
   if (spam) return { message: spam, values }
 
   const payload = await getPayloadClient()
-  const tiers = await payload.find({ collection: 'membership-tiers', where: { active: { equals: true } }, limit: 50, depth: 0 })
+  const tiers = await payload.find({ collection: 'membership-tiers', where: { and: [{ active: { equals: true } }, { public: { not_equals: false } }] }, limit: 50, depth: 0 })
   const tier = tiers.docs.find((t) => t.slug === values.tier)
 
   const e: Record<string, string> = {}

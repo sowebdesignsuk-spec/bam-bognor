@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import React from 'react'
 import { DetailHero } from '@/components/DetailHero'
+import { getManagedListings } from '@/lib/listings'
 import { getAllowance } from '@/lib/membership'
 import { requireMember } from '@/lib/memberAuth'
 import { getPayloadClient } from '@/lib/site'
@@ -14,13 +15,11 @@ export default async function NewEventPage() {
   const me = await requireMember('/members/events/new')
   const payload = await getPayloadClient()
   const allowance = await getAllowance(payload, me.id)
-  const orgIds = (allowance.member.organisations ?? []).map((o: any) => (typeof o === 'object' ? o.id : o))
+  const managed = await getManagedListings(payload, me.id)
   const [venues, categories, orgs] = await Promise.all([
     payload.find({ collection: 'venues', sort: 'name', limit: 500, depth: 0, select: { name: true } }),
     payload.find({ collection: 'event-categories', sort: 'name', limit: 100, depth: 0 }),
-    orgIds.length
-      ? payload.find({ collection: 'organisations', where: { id: { in: orgIds } }, limit: 10, depth: 0, overrideAccess: true, draft: true, select: { name: true } })
-      : Promise.resolve({ docs: [] as any[] }),
+    Promise.resolve({ docs: managed.organisations }),
   ])
 
   const hero = (

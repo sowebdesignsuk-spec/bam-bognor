@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { publishedOrStaff, staff } from '../access'
 import { contactField, socialLinksField } from '../fields/socials'
 import { slugField } from '../fields/slug'
+import { listingUpdateAccess, managersField, memberEditStatus, notifyListingEdit } from '../lib/listings'
 import { revalidatePaths } from '../lib/revalidate'
 
 export const capacityBands = [
@@ -31,18 +32,20 @@ export const Venues: CollectionConfig = {
     useAsTitle: 'name',
     group: "What's On",
     defaultColumns: ['name', 'venueType', 'area', 'capacity', '_status'],
-    description: 'Places where events happen. These appear in the venue directory, and events can be linked to them.',
+    description: 'Places where events happen. Venues can be claimed by the people who run them: approve claims under Listing claims. Managers’ changes go live straight away and you’re emailed; use the Versions tab to undo anything.',
   },
   versions: { drafts: true },
-  access: { read: publishedOrStaff, create: staff, update: staff, delete: staff },
+  access: { read: publishedOrStaff, create: staff, update: listingUpdateAccess('venue'), delete: staff },
   hooks: {
     beforeChange: [
-      ({ data }) => {
-        data.capacityBand = bandForCapacity(data.capacity)
+      memberEditStatus,
+      ({ data, originalDoc }) => {
+        data.capacityBand = bandForCapacity(data.capacity ?? originalDoc?.capacity)
         return data
       },
     ],
     afterChange: [
+      notifyListingEdit('venue'),
       async ({ doc, req }) => {
         await revalidatePaths(req.payload, ['/venues', `/venues/${doc.slug}`])
         return doc
@@ -59,7 +62,7 @@ export const Venues: CollectionConfig = {
             { name: 'name', type: 'text', required: true },
             { name: 'venueType', type: 'relationship', relationTo: 'venue-types', hasMany: true },
             { name: 'description', type: 'richText' },
-            { name: 'images', type: 'upload', relationTo: 'media', hasMany: true },
+            { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, label: 'Photos', admin: { description: 'The first photo is the main one. Drag to reorder.' } },
             {
               type: 'row',
               fields: [
@@ -126,5 +129,6 @@ export const Venues: CollectionConfig = {
       ],
     },
     slugField('name'),
+    managersField,
   ],
 }

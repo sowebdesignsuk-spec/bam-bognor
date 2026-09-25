@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import React from 'react'
 import { DetailHero, type Chip } from '@/components/DetailHero'
+import { ListingStatus } from '@/components/listings/ListingStatus'
 import { EventCard } from '@/components/EventCard'
 import { Icon } from '@/components/Icons'
 import { WaveUnderline } from '@/components/Wave'
@@ -47,6 +48,7 @@ export default async function OrganisationPage({ params }: { params: Promise<{ s
           ) : undefined
         }
       />
+      <ListingStatus type="organisation" listing={o} />
       <div className="dbody">
         <div className="dbody__main prose">
           <h2 className="dbody__heading">About {o.name}<WaveUnderline className="underline" /></h2>
@@ -55,6 +57,16 @@ export default async function OrganisationPage({ params }: { params: Promise<{ s
             <div className="callout">
               <h3><Icon name="music" /> What they do</h3>
               <p>{o.activities}</p>
+            </div>
+          )}
+          {(o.gallery ?? []).length > 0 && (
+            <div className="gallery">
+              {(o.gallery ?? []).map((g: any) =>
+                mediaUrl(g, 'card') ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={g.id ?? g} src={mediaUrl(g, 'card')!} alt={g.alt ?? ''} loading="lazy" />
+                ) : null,
+              )}
             </div>
           )}
         </div>
