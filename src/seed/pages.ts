@@ -100,3 +100,56 @@ export async function ensureContactForm(payload: Payload, req?: any): Promise<vo
     })
   }
 }
+
+/** The Donate page (with a Donation form section) and sensible default donation amounts. */
+export async function ensureDonations(payload: Payload, req?: any): Promise<void> {
+  const settings: any = await payload.findGlobal({ slug: 'donation-settings', depth: 0, overrideAccess: true, req })
+  if (!settings?.amounts?.length) {
+    await payload.updateGlobal({
+      slug: 'donation-settings',
+      overrideAccess: true,
+      req,
+      data: {
+        amounts: [
+          { amount: 5, description: 'Helps print posters for a community gig' },
+          { amount: 10, description: 'Pays for materials at a family art workshop', isDefault: true },
+          { amount: 25, description: 'Covers a musician’s travel to a free event' },
+          { amount: 50, description: 'Hires a hall for a community rehearsal' },
+        ],
+        minimum: 3,
+        allowMonthly: true,
+        target: { show: true, heading: 'Help us raise £2,000 this year', amount: 2000 },
+        showWall: true,
+        wallHeading: 'Thank you to our supporters',
+        wallCount: 12,
+        giftAidEnabled: false,
+      } as any,
+    })
+  }
+  const found = await payload.find({ collection: 'pages', where: { slug: { equals: 'donate' } }, limit: 1, depth: 0, overrideAccess: true, draft: true, req })
+  if (!found.docs.length) {
+    await payload.create({
+      collection: 'pages',
+      overrideAccess: true,
+      req,
+      data: {
+        title: 'Support BAM',
+        pageName: 'Donate',
+        slug: 'donate',
+        tagline: 'every pound helps',
+        intro: 'BAM is run by volunteers. Your donation helps us put on events, support local artists and keep Bognor’s creative community thriving.',
+        layout: [
+          {
+            blockType: 'donation',
+            heading: 'Make a donation',
+            intro: 'Give once or every month. You’ll be taken to Stripe’s secure checkout to pay.',
+            showProgress: true,
+            showWall: true,
+          },
+        ],
+        meta: { title: 'Donate to Bognor Arts & Music', description: 'Support arts, music and community events in Bognor Regis with a one-off or monthly donation.' },
+        _status: 'published',
+      } as any,
+    })
+  }
+}

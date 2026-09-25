@@ -69,6 +69,7 @@ export interface Config {
   blocks: {};
   collections: {
     events: Event;
+    donations: Donation;
     venues: Venue;
     organisations: Organisation;
     posts: Post;
@@ -96,6 +97,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     events: EventsSelect<false> | EventsSelect<true>;
+    donations: DonationsSelect<false> | DonationsSelect<true>;
     venues: VenuesSelect<false> | VenuesSelect<true>;
     organisations: OrganisationsSelect<false> | OrganisationsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
@@ -127,10 +129,12 @@ export interface Config {
   globals: {
     'site-settings': SiteSetting;
     navigation: Navigation;
+    'donation-settings': DonationSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
+    'donation-settings': DonationSettingsSelect<false> | DonationSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -829,6 +833,49 @@ export interface AccessibilityFeature {
   createdAt: string;
 }
 /**
+ * Donations made through the website. They are added automatically by Stripe: you don’t need to create them. Refunds and payouts are handled in the Stripe dashboard. Download a spreadsheet: /api/donations/export
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donations".
+ */
+export interface Donation {
+  id: number;
+  reference?: string | null;
+  amount: number;
+  frequency: 'one_off' | 'monthly';
+  status: 'started' | 'paid' | 'failed' | 'refunded';
+  donorName?: string | null;
+  donorEmail?: string | null;
+  message?: string | null;
+  inMemoryOf?: string | null;
+  anonymous?: boolean | null;
+  showOnWall?: boolean | null;
+  /**
+   * Tick to hide this message from the website.
+   */
+  hideFromWall?: boolean | null;
+  giftAid?: {
+    declared?: boolean | null;
+    fullName?: string | null;
+    houseNameOrNumber?: string | null;
+    postcode?: string | null;
+  };
+  isRenewal?: boolean | null;
+  subscriptionActive?: boolean | null;
+  paidAt?: string | null;
+  stripe?: {
+    checkoutSessionId?: string | null;
+    paymentIntentId?: string | null;
+    subscriptionId?: string | null;
+    invoiceId?: string | null;
+    customerId?: string | null;
+    livemode?: boolean | null;
+  };
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * News stories, interviews and announcements. Save as a draft while you write, then press Publish when it is ready to go on the website.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1113,6 +1160,18 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'form';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * Optional short text above the form.
+             */
+            intro?: string | null;
+            showProgress?: boolean | null;
+            showWall?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'donation';
           }
       )[]
     | null;
@@ -1494,6 +1553,10 @@ export interface PayloadLockedDocument {
         value: number | Event;
       } | null)
     | ({
+        relationTo: 'donations';
+        value: number | Donation;
+      } | null)
+    | ({
         relationTo: 'venues';
         value: number | Venue;
       } | null)
@@ -1675,6 +1738,47 @@ export interface EventsSelect<T extends boolean = true> {
   featured?: T;
   organisation?: T;
   submittedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donations_select".
+ */
+export interface DonationsSelect<T extends boolean = true> {
+  reference?: T;
+  amount?: T;
+  frequency?: T;
+  status?: T;
+  donorName?: T;
+  donorEmail?: T;
+  message?: T;
+  inMemoryOf?: T;
+  anonymous?: T;
+  showOnWall?: T;
+  hideFromWall?: T;
+  giftAid?:
+    | T
+    | {
+        declared?: T;
+        fullName?: T;
+        houseNameOrNumber?: T;
+        postcode?: T;
+      };
+  isRenewal?: T;
+  subscriptionActive?: T;
+  paidAt?: T;
+  stripe?:
+    | T
+    | {
+        checkoutSessionId?: T;
+        paymentIntentId?: T;
+        subscriptionId?: T;
+        invoiceId?: T;
+        customerId?: T;
+        livemode?: T;
+      };
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1906,6 +2010,16 @@ export interface PagesSelect<T extends boolean = true> {
               heading?: T;
               intro?: T;
               form?: T;
+              id?: T;
+              blockName?: T;
+            };
+        donation?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              showProgress?: T;
+              showWall?: T;
               id?: T;
               blockName?: T;
             };
@@ -2534,6 +2648,61 @@ export interface Navigation {
   createdAt?: string | null;
 }
 /**
+ * Suggested amounts, the fundraising target, the supporters wall and Gift Aid. The Donate page itself is edited under Website content → Pages → Donate.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donation-settings".
+ */
+export interface DonationSetting {
+  id: number;
+  /**
+   * The buttons people can pick. There is always an "Other amount" box as well.
+   */
+  amounts?:
+    | {
+        amount: number;
+        /**
+         * e.g. "Prints the posters for a community gig"
+         */
+        description?: string | null;
+        isDefault?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  minimum?: number | null;
+  allowMonthly?: boolean | null;
+  target?: {
+    show?: boolean | null;
+    /**
+     * e.g. "Help us raise £2,000 for the summer festival"
+     */
+    heading?: string | null;
+    amount?: number | null;
+    /**
+     * Leave blank to count from 1 January this year.
+     */
+    countFrom?: string | null;
+    /**
+     * Optional: cash or bank transfers to add to the total.
+     */
+    startingAmount?: number | null;
+  };
+  showWall?: boolean | null;
+  wallHeading?: string | null;
+  wallCount?: number | null;
+  /**
+   * Only registered charities can claim Gift Aid. Turning this on adds a Gift Aid declaration and asks for the donor’s name, house and postcode.
+   */
+  giftAidEnabled?: boolean | null;
+  giftAidCharityName?: string | null;
+  /**
+   * Paste the Stripe "Customer portal" login link (Stripe dashboard → Settings → Billing → Customer portal). Shown on the thank-you page.
+   */
+  manageUrl?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
@@ -2584,6 +2753,40 @@ export interface NavigationSelect<T extends boolean = true> {
         href?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donation-settings_select".
+ */
+export interface DonationSettingsSelect<T extends boolean = true> {
+  amounts?:
+    | T
+    | {
+        amount?: T;
+        description?: T;
+        isDefault?: T;
+        id?: T;
+      };
+  minimum?: T;
+  allowMonthly?: T;
+  target?:
+    | T
+    | {
+        show?: T;
+        heading?: T;
+        amount?: T;
+        countFrom?: T;
+        startingAmount?: T;
+      };
+  showWall?: T;
+  wallHeading?: T;
+  wallCount?: T;
+  giftAidEnabled?: T;
+  giftAidCharityName?: T;
+  manageUrl?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -2,6 +2,7 @@ import { Gutter } from '@payloadcms/ui'
 import type { Payload } from 'payload'
 import React from 'react'
 import { SampleContent } from './SampleContent'
+import { getDonationTotals } from '../../lib/donations/service'
 
 /**
  * BAM admin dashboard: written for volunteers of any ability.
@@ -52,6 +53,7 @@ export async function Dashboard({ payload, user }: Props) {
     count('membership-tiers'),
   ])
 
+  const donationTotals = await getDonationTotals(payload).catch(() => ({ raised: 0, donors: 0, monthlySupporters: 0 }))
   const [orgChanges, newMessages] = await Promise.all([
     payload
       .findVersions({ collection: 'organisations', where: { and: [{ latest: { equals: true } }, { 'version._status': { equals: 'draft' } }] }, limit: 0, overrideAccess: true, depth: 0 })
@@ -86,6 +88,16 @@ export async function Dashboard({ payload, user }: Props) {
         { label: 'Events', desc: `${upcoming} upcoming on the website`, href: '/admin/collections/events', n: pendingEvents || undefined },
         { label: 'Venues', desc: `${venues} in the venue directory`, href: '/admin/collections/venues' },
         { label: 'Organisations', desc: `${orgs} in the organisations directory`, href: '/admin/collections/organisations' },
+      ],
+    },
+    {
+      title: 'Donations',
+      intro: 'Money given through the Donate page. Payouts and refunds are in the Stripe dashboard.',
+      items: [
+        { label: 'Raised this year', desc: `£${donationTotals.raised.toLocaleString('en-GB')} from ${donationTotals.donors} ${donationTotals.donors === 1 ? 'donation' : 'donations'}`, href: '/admin/collections/donations' },
+        { label: 'Monthly supporters', desc: `${donationTotals.monthlySupporters} giving every month`, href: '/admin/collections/donations?where[frequency][equals]=monthly' },
+        { label: 'Donation settings', desc: 'Amounts, target, supporters wall', href: '/admin/globals/donation-settings' },
+        { label: 'Download spreadsheet', desc: 'All donations as a CSV file', href: '/api/donations/export' },
       ],
     },
     {

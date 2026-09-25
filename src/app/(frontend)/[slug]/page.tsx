@@ -17,6 +17,7 @@ const HERO: Record<string, { image?: string; tagline?: string }> = {
   about: { image: '/brand/explore/about.jpg', tagline: 'hello from the seaside' },
   contact: { image: '/brand/explore/contact.jpg', tagline: 'drop us a line' },
   membership: { image: '/brand/explore/membership.jpg', tagline: 'join the BAM family' },
+  donate: { image: '/brand/explore/membership.jpg', tagline: 'every pound helps' },
 }
 
 async function getPage(slug: string) {

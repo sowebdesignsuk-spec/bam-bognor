@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 
 import { staff } from './access'
 import { bamEditor } from './lib/editor'
+import { Donations } from './collections/Donations'
 import { Events } from './collections/Events'
 import { Media } from './collections/Media'
 import { Members } from './collections/Members'
@@ -21,11 +22,13 @@ import { Posts } from './collections/Posts'
 import { taxonomies } from './collections/taxonomies'
 import { Users } from './collections/Users'
 import { Venues } from './collections/Venues'
+import { DonationSettings } from './globals/DonationSettings'
 import { Navigation, SiteSettings } from './globals/SiteSettings'
 import { blobStorage } from './lib/blobStorage'
 import { migrations } from './migrations'
 import { deleteSampleContent, loadSampleContent } from './seed/endpoints'
 import { notifyFormSubmission } from './lib/forms'
+import { exportDonations, stripeWebhook } from './lib/donations/endpoints'
 import { ensureStarterData } from './seed/starter'
 
 const filename = fileURLToPath(import.meta.url)
@@ -54,6 +57,7 @@ export default buildConfig({
   },
   collections: [
     Events,
+    Donations,
     Venues,
     Organisations,
     Posts,
@@ -65,8 +69,8 @@ export default buildConfig({
     ...taxonomies,
     Users,
   ],
-  globals: [SiteSettings, Navigation],
-  endpoints: [loadSampleContent, deleteSampleContent],
+  globals: [SiteSettings, Navigation, DonationSettings],
+  endpoints: [loadSampleContent, deleteSampleContent, stripeWebhook, exportDonations],
   // Creates the agreed membership types, the Homepage and the contact form if they are missing.
   onInit: ensureStarterData,
   editor: bamEditor,

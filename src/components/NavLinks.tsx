@@ -73,6 +73,10 @@ export function HeaderNav({ links }: { links: NavLink[] }) {
             <span className="visually-hidden">Search</span>
           </button>
         </form>
+        <Link href="/donate" className="header-donate" aria-current={isActive('/donate') ? 'page' : undefined}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.7h2C14 6.1 15.6 5 17.6 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21z" /></svg>
+          Donate
+        </Link>
         <Link href="/members" className="menu-members">Member login</Link>
       </div>
     </>

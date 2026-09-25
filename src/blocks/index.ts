@@ -146,4 +146,16 @@ const FormBlock: Block = {
   ],
 }
 
-export const pageBlocks: Block[] = [TextBlock, TextImageBlock, CardsBlock, CtaBlock, QuoteBlock, ImageBlock, FormBlock]
+const DonationBlock: Block = {
+  slug: 'donation',
+  labels: { singular: 'Donation form', plural: 'Donation forms' },
+  fields: [
+    { name: 'heading', type: 'text', defaultValue: 'Make a donation' },
+    { name: 'intro', type: 'textarea', admin: { description: 'Optional short text above the form.' } },
+    { name: 'showProgress', type: 'checkbox', label: 'Show the fundraising progress bar', defaultValue: true },
+    { name: 'showWall', type: 'checkbox', label: 'Show the supporters wall below the form', defaultValue: true },
+  ],
+  admin: { disableBlockName: true },
+}
+
+export const pageBlocks: Block[] = [TextBlock, TextImageBlock, CardsBlock, CtaBlock, QuoteBlock, ImageBlock, FormBlock, DonationBlock]

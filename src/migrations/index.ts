@@ -4,6 +4,7 @@ import * as migration_20260925_074816_membership_tiers from './20260925_074816_m
 import * as migration_20260925_080201_pages_homepage from './20260925_080201_pages_homepage';
 import * as migration_20260925_080423_page_name from './20260925_080423_page_name';
 import * as migration_20260925_090318_forms_orgs_profiles from './20260925_090318_forms_orgs_profiles';
+import * as migration_20260925_105544_donations from './20260925_105544_donations';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20260925_090318_forms_orgs_profiles.up,
     down: migration_20260925_090318_forms_orgs_profiles.down,
-    name: '20260925_090318_forms_orgs_profiles'
+    name: '20260925_090318_forms_orgs_profiles',
+  },
+  {
+    up: migration_20260925_105544_donations.up,
+    down: migration_20260925_105544_donations.down,
+    name: '20260925_105544_donations'
   },
 ];

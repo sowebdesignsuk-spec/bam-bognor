@@ -5,6 +5,7 @@ import type { Page } from '@/payload-types'
 import { mediaUrl } from '@/lib/site'
 import { turnstileSiteKey } from '@/lib/spam'
 import { SiteForm } from './forms/SiteForm'
+import { DonationSection } from './donations/DonationSection'
 import { WaveUnderline } from './Wave'
 
 type Block = NonNullable<Page['layout']>[number]
@@ -140,6 +141,8 @@ export function Blocks({ blocks }: { blocks?: Page['layout'] }) {
               </section>
             )
           }
+          case 'donation':
+            return <DonationSection key={key} heading={b.heading} intro={b.intro} showProgress={b.showProgress} showWall={b.showWall} />
           default:
             return null
         }

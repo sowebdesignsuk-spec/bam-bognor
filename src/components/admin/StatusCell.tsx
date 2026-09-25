@@ -16,6 +16,10 @@ const STYLES: Record<string, { label: string; tone: string }> = {
   lapsed: { label: 'Lapsed', tone: 'bad' },
   cancelled: { label: 'Cancelled', tone: 'bad' },
   suspended: { label: 'Suspended', tone: 'bad' },
+  started: { label: 'Started, not paid', tone: 'info' },
+  paid: { label: 'Paid', tone: 'ok' },
+  failed: { label: 'Payment failed', tone: 'bad' },
+  refunded: { label: 'Refunded', tone: 'info' },
 }
 
 export function StatusCell({ cellData }: { cellData?: string }) {

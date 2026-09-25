@@ -105,6 +105,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <li><Link href="/membership/apply">Apply to join</Link></li>
                   <li><Link href="/members/events/new">Submit an event</Link></li>
                   <li><Link href="/members">Member area</Link></li>
+                  <li><Link href="/donate">Donate</Link></li>
                 </ul>
               </nav>
               <div>

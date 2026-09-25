@@ -1,5 +1,5 @@
 import type { Payload } from 'payload'
-import { ensureContactForm, ensureHomePage } from './pages'
+import { ensureContactForm, ensureDonations, ensureHomePage } from './pages'
 import { STARTER_PAGES } from './seed'
 import { ensureStarterTiers } from './tiers'
 
@@ -21,6 +21,7 @@ export async function ensureStarterData(payload: Payload): Promise<void> {
       }
     }
     await ensureContactForm(payload)
+    await ensureDonations(payload)
   } catch (err) {
     payload.logger.warn({ err, msg: 'Starter data check skipped' })
   }
