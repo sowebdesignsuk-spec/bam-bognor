@@ -6,6 +6,7 @@
  * Categories, venue types, facilities etc. and the membership tiers are *starter data*:
  * they are created if missing but never removed.
  */
+import { londonToUtc } from '../lib/datetime'
 import { ensureContactForm, ensureHomePage } from './pages'
 import { ensureStarterTiers } from './tiers'
 import type { Payload } from 'payload'
@@ -20,11 +21,13 @@ const lexical = (...paras: string[]) => ({
   },
 })
 
+/** A UK clock time d days from today (sample events show 20:00 in Bognor whatever the server's time zone). */
 const inDays = (d: number, hour = 19, minute = 30) => {
   const x = new Date()
   x.setDate(x.getDate() + d)
-  x.setHours(hour, minute, 0, 0)
-  return x.toISOString()
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const day = `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`
+  return (londonToUtc(day, `${pad(hour)}:${pad(minute)}`) ?? x).toISOString()
 }
 
 const SAMPLE_NOTE = 'This is a sample listing used to demonstrate the website.'
