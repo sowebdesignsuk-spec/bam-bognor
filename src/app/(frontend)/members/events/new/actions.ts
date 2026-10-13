@@ -43,7 +43,9 @@ export async function submitEvent(_prev: EventFormState, form: FormData): Promis
   const start = londonToUtc(v.startDate, v.startTime || '00:00')
   if (!start) e.startDate = 'Enter the date and start time'
   else if (start.getTime() < Date.now() - 60 * 60 * 1000) e.startDate = 'The start date is in the past'
-  const end = v.endTime ? londonToUtc(v.endDate || v.startDate, v.endTime) : null
+  let end = v.endTime ? londonToUtc(v.endDate || v.startDate, v.endTime) : null
+  // Finishes after midnight (e.g. 21:00 – 02:00)
+  if (start && end && end <= start && !v.endDate && Number(v.endTime.slice(0, 2)) < 6) end = new Date(end.getTime() + 24 * 60 * 60 * 1000)
   if (start && end && end <= start) e.endTime = 'The end time must be after the start time'
   if (!v.venue && !v.newVenueName) e.venue = 'Choose a venue, or enter the venue’s name if it isn’t listed'
   if (v.frequency && v.frequency !== 'none' && !v.until) e.until = 'Tell us when the repeats end'

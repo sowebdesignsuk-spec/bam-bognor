@@ -951,3 +951,7 @@ button:hover, .button:hover { background: var(--sun-hover); border-color: var(--
 .map-popup__addr { color: #333; }
 .leaflet-container { font: inherit; }
 .leaflet-container a { color: #00708c; }
+
+.fb-paste { border: 1.5px dashed var(--border); border-radius: 12px; padding: 12px 16px; }
+.fb-paste summary { cursor: pointer; font-weight: 800; color: var(--sea); }
+.fb-paste[open] summary { margin-bottom: 12px; }

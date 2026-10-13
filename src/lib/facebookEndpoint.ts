@@ -24,11 +24,17 @@ export const facebookImportEndpoint: Endpoint = {
 
     // Editor's choices win over what we read
     const v: Record<string, any> = { ...result.values }
-    for (const k of ['title', 'startDate', 'startTime', 'endTime', 'venue', 'organisation']) if (body[k] !== undefined) v[k] = String(body[k] ?? '')
+    for (const k of ['title', 'startDate', 'startTime', 'endTime', 'venue', 'organisation', 'newVenueName', 'newVenueAddress', 'priceText', 'bookingUrl', 'description']) if (body[k] !== undefined) v[k] = String(body[k] ?? '')
+    if (body.endTime !== undefined && !body.endTime) delete v.endDate
+    if (body.priceText) delete v.isFree
+    const imageUrl = body.imageUrl !== undefined ? String(body.imageUrl) : result.imageUrl
+    const existing = body.existing ? Number(body.existing) : null
     if (!v.title) return Response.json({ error: 'Add the event name.' }, { status: 400 })
     const start = v.startDate ? londonToUtc(v.startDate, v.startTime || '19:30') : null
     if (!start) return Response.json({ error: 'Add the date of the event.' }, { status: 400 })
-    const end = v.endTime ? londonToUtc(v.endDate || v.startDate, v.endTime) : null
+    let end = v.endTime ? londonToUtc(v.endDate || v.startDate, v.endTime) : null
+    // Finishes after midnight
+    if (end && end <= start && !v.endDate) end = new Date(end.getTime() + 24 * 60 * 60 * 1000)
 
     let categories = ((v.categories as string[]) ?? []).map(Number).filter(Boolean)
     if (!categories.length) {
@@ -38,8 +44,11 @@ export const facebookImportEndpoint: Endpoint = {
     }
 
     let poster: number | undefined
-    if (result.imageUrl) {
-      const img = await downloadFacebookImage(result.imageUrl)
+    let imageNote: string | undefined
+    const current: any = existing ? await payload.findByID({ collection: 'events', id: existing, depth: 0, overrideAccess: true }).catch(() => null) : null
+    if (imageUrl && (!current?.poster || body.replaceImage)) {
+      const img = await downloadFacebookImage(imageUrl)
+      if (!img) imageNote = 'The picture couldn’t be downloaded from Facebook. Save it from the event and add it as the Poster.'
       if (img) {
         const media = await payload.create({
           collection: 'media',
@@ -51,13 +60,8 @@ export const facebookImportEndpoint: Endpoint = {
       }
     }
 
-    const event = await payload.create({
-      collection: 'events',
-      req,
-      overrideAccess: true,
-      context: { skipNotifications: true },
-      data: {
-        title: String(v.title).slice(0, 120),
+    const data = {
+      title: String(v.title).slice(0, 120),
         summary: v.summary || undefined,
         description: textToRichText(v.description || v.title) as any,
         poster,
@@ -71,9 +75,14 @@ export const facebookImportEndpoint: Endpoint = {
         bookingUrl: v.bookingUrl || undefined,
         facebookUrl: v.facebookUrl || undefined,
         ageGroup: (v.ageGroup || undefined) as any,
-        status: 'pending',
-      } as any,
-    })
-    return Response.json({ ok: true, id: event.id })
+        status: body.publish ? 'published' : 'pending',
+      } as any
+    if (current) {
+      if (!poster) delete data.poster
+      const event = await payload.update({ collection: 'events', id: current.id, req, overrideAccess: true, context: { skipNotifications: true }, data })
+      return Response.json({ ok: true, id: event.id, updated: true, imageNote })
+    }
+    const event = await payload.create({ collection: 'events', req, overrideAccess: true, context: { skipNotifications: true }, data })
+    return Response.json({ ok: true, id: event.id, imageNote })
   },
 }

@@ -16,6 +16,8 @@ export type FacebookImport = {
   missing: string[]
   /** True when a Facebook event link was given in a recognisable form. */
   linkOk: boolean
+  /** How many details came straight from the Facebook event page (0 when Facebook didn't share it). */
+  fromFacebook?: number
 }
 
 const MONTHS: Record<string, number> = {
@@ -199,142 +201,326 @@ function guessCategories(text: string, categories: Named[]): string[] {
 
 const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"')]+/gi
 
-/** Reads the pasted Facebook text (and optional link preview) into event form values. */
+/** Facebook wraps outgoing links as l.facebook.com/l.php?u=…: return the real address. */
+export function unwrapLink(u: string): string {
+  const m = u.match(/facebook\.com\/l\.php\?u=([^&]+)/i)
+  let out = m ? decodeURIComponent(m[1]) : u
+  out = out.replace(/[?&]fbclid=[^&]+/, '').replace(/[.,;:]+$/, '')
+  return /^https?:\/\//i.test(out) ? out : `https://${out}`
+}
+
+/** What can be read from the Facebook event page itself (when Facebook shares it). */
+export type FacebookPage = {
+  title?: string
+  startDate?: string
+  startTime?: string
+  endDate?: string
+  endTime?: string
+  venueName?: string
+  address?: string
+  description?: string
+  image?: string
+  ticketUrl?: string
+  organiser?: string
+}
+
+/** Date and time in Bognor (UK time) for a moment in time. */
+export function londonParts(d: Date): { date: string; time: string } {
+  const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
+  const p = Object.fromEntries(f.formatToParts(d).map((x) => [x.type, x.value]))
+  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour === '24' ? '00' : p.hour}:${p.minute}` }
+}
+
+const jsonString = (raw: string) => {
+  try {
+    const v = JSON.parse(`"${raw.replace(/\r?\n/g, '\\n')}"`)
+    return typeof v === 'string' ? v.trim() : ''
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Pulls event details out of a Facebook event page, best source first:
+ * 1) schema.org Event data, 2) the data Facebook embeds for its own app, 3) link-preview (Open Graph) tags.
+ */
+export function parseFacebookHtml(html: string): FacebookPage {
+  const d: FacebookPage = {}
+  if (!html) return d
+
+  // 1) schema.org JSON-LD
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let obj: any
+    try {
+      obj = JSON.parse(decode(m[1].trim()))
+    } catch {
+      continue
+    }
+    const items: any[] = obj?.['@graph'] ?? (Array.isArray(obj) ? obj : [obj])
+    for (const it of items) {
+      const types = ([] as string[]).concat(it?.['@type'] ?? [])
+      if (!types.some((t) => /event/i.test(t))) continue
+      d.title ||= it.name
+      d.description ||= it.description
+      const img = it.image
+      d.image ||= typeof img === 'string' ? img : img?.url ?? (Array.isArray(img) ? img[0] : undefined)
+      for (const [k, which] of [['startDate', 'start'], ['endDate', 'end']] as const) {
+        const raw = it[k]
+        if (!raw) continue
+        const dt = new Date(raw)
+        if (isNaN(dt.getTime())) continue
+        const p = londonParts(dt)
+        if (which === 'start') {
+          d.startDate ||= p.date
+          if (String(raw).length > 10) d.startTime ||= p.time
+        } else {
+          d.endDate ||= p.date
+          if (String(raw).length > 10) d.endTime ||= p.time
+        }
+      }
+      const loc = Array.isArray(it.location) ? it.location[0] : it.location
+      if (loc && typeof loc === 'object') {
+        d.venueName ||= loc.name
+        const a = loc.address
+        d.address ||= typeof a === 'string' ? a : a ? [a.streetAddress, a.addressLocality, a.postalCode].filter(Boolean).join(', ') : undefined
+      }
+      const offers = Array.isArray(it.offers) ? it.offers[0] : it.offers
+      d.ticketUrl ||= offers?.url
+      const org = Array.isArray(it.organizer) ? it.organizer[0] : it.organizer
+      d.organiser ||= org?.name
+    }
+  }
+
+  // 2) Data Facebook embeds in the page for its own app
+  const STR = '"((?:[^"\\\\]|\\\\.)*)"'
+  const grab = (re: RegExp) => {
+    const m = html.match(re)
+    return m ? jsonString(m[1]) : ''
+  }
+  const start = html.match(/"start_timestamp":(\d{9,11})/)
+  if (!d.startDate && start) {
+    const p = londonParts(new Date(Number(start[1]) * 1000))
+    d.startDate = p.date
+    d.startTime = p.time
+  }
+  const end = html.match(/"end_timestamp":(\d{9,11})/)
+  if (!d.endTime && end && Number(end[1]) > 0) {
+    const p = londonParts(new Date(Number(end[1]) * 1000))
+    d.endDate = p.date
+    d.endTime = p.time
+  }
+  d.venueName ||= grab(new RegExp(`"event_place":\\{"__typename":"[A-Za-z]+",(?:[^{}]*?)"name":${STR}`)) || grab(new RegExp(`"event_place":\\{[^{}]*?"contextual_name":${STR}`)) || undefined
+  d.address ||= grab(new RegExp(`"one_line_address":${STR}`)) || undefined
+  if (!d.address) {
+    const street = grab(new RegExp(`"address":\\{"street":${STR}`))
+    const city = grab(new RegExp(`"city":\\{"contextual_name":${STR}`))
+    d.address = [street, city].filter(Boolean).join(', ') || undefined
+  }
+  d.description ||= grab(new RegExp(`"event_description":\\{"text":${STR}`)) || undefined
+  d.ticketUrl ||= grab(new RegExp(`"(?:event_buy_ticket_url|ticket_url)":${STR}`)) || undefined
+  d.title ||= grab(new RegExp(`"event_title":${STR}`)) || undefined
+
+  // 3) Open Graph tags (what link previews use)
+  const og = (prop: string) => {
+    const m =
+      html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]*content=["']([^"']*)["']`, 'i')) ||
+      html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${prop}["']`, 'i'))
+    return m ? decode(m[1]).trim() : ''
+  }
+  const ogTitle = og('og:title')
+  const ogDesc = og('og:description')
+  const loginPage = (t: string) => /^(facebook|log in|log into facebook)/i.test(t)
+  if (!d.title && ogTitle && !loginPage(ogTitle)) d.title = ogTitle
+  d.image ||= og('og:image') || undefined
+  // e.g. "Event in Bognor Regis, United Kingdom by Bognor Jazz Club on Saturday, November 7 2026 with 120 people interested"
+  if (ogDesc) {
+    if (!d.startDate) {
+      const m = ogDesc.match(/\bon (?:[A-Z][a-z]+, )?([A-Z][a-z]+ \d{1,2},? \d{4})(?: at (\d{1,2}(?::\d{2})?\s?[AP]M))?/)
+      if (m) {
+        const w = findWhen(`${m[1]}${m[2] ? ` at ${m[2]}` : ''}`)
+        d.startDate = w.startDate
+        if (m[2]) d.startTime = w.startTime
+      }
+    }
+    const by = ogDesc.match(/\bby (.+?) on [A-Z]/)
+    if (by) d.organiser ||= by[1].trim()
+    const where = ogDesc.match(/^Event in (.+?) by /)
+    if (where && !d.address) d.address = where[1].trim()
+    if (!d.description && !/^Event (in|by) /.test(ogDesc)) d.description = ogDesc
+  }
+  if (!d.title) {
+    const t = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)
+    const tt = t ? decode(t[1].replace(/<[^>]+>/g, '')).trim() : ''
+    if (tt && !loginPage(tt)) d.title = tt
+  }
+  if (d.title) d.title = d.title.replace(/\s*\|\s*Facebook\s*$/i, '').trim()
+  if (d.ticketUrl) d.ticketUrl = unwrapLink(d.ticketUrl)
+  for (const k of Object.keys(d) as (keyof FacebookPage)[]) if (!d[k]) delete d[k]
+  return d
+}
+
+/** Reads the pasted Facebook text and/or what Facebook shared about the event into event form values. */
 export function parseFacebookEvent(
-  input: { url?: string; text?: string; preview?: { title?: string; description?: string; image?: string } },
+  input: { url?: string; text?: string; page?: FacebookPage },
   lists: { venues: Named[]; organisations: Named[]; categories: Named[] },
   now = new Date(),
 ): FacebookImport {
   const fbUrl = input.url ? normaliseFacebookUrl(input.url) : null
   const text = (input.text || '').replace(/ /g, ' ').replace(/[ \t]+/g, ' ')
-  const preview = input.preview || {}
+  const page = input.page || {}
   const lines = text.split(/\r?\n/).map((l) => l.trim())
   const values: Record<string, string | string[]> = {}
-  const missing: string[] = []
   if (fbUrl) values.facebookUrl = fbUrl
 
-  // When
-  const when = findWhen(text || preview.description || '', now)
-  if (when.startDate) values.startDate = when.startDate
-  if (when.startTime) values.startTime = when.startTime
-  if (when.endTime) values.endTime = when.endTime
-  if (when.endDate && when.endDate !== when.startDate) values.endDate = when.endDate
-  if (!when.startDate) missing.push('the date')
-  else if (!when.startTime) missing.push('the start time')
+  // When: the event page's own data first, else the pasted text
+  const when = findWhen(text, now)
+  if (page.startDate) {
+    values.startDate = page.startDate
+    if (page.startTime) values.startTime = page.startTime
+    if (page.endTime) values.endTime = page.endTime
+    if (page.endDate && page.endDate !== page.startDate) values.endDate = page.endDate
+  } else {
+    if (when.startDate) values.startDate = when.startDate
+    if (when.startTime) values.startTime = when.startTime
+    if (when.endTime) values.endTime = when.endTime
+    if (when.endDate && when.endDate !== when.startDate) values.endDate = when.endDate
+  }
 
-  // Title: the link preview's title, else the first real line after the date (or the first line)
+  // Title
   const content = lines.filter((l) => !isNoise(l))
   const dateIdx = when.line ? content.indexOf(when.line.trim()) : -1
-  let title = (preview.title || '').replace(/\s*\|\s*Facebook$/i, '').trim()
-  if (!title) {
+  let title = page.title || ''
+  if (!title && text.trim()) {
     const after = content.slice(dateIdx + 1).find((l) => l !== when.line?.trim() && !/^\d+$/.test(l) && !/^[A-Z]{3}$/.test(l) && l.length >= 3 && l.length <= 140)
     title = after || content.find((l) => l.length >= 3 && l.length <= 140 && l !== when.line?.trim()) || ''
   }
   if (title) values.title = title.slice(0, 120)
-  else missing.push('the event name')
 
-  // Who: "Event by X" / "Hosted by X"
+  // Who
   const byLine = lines.find((l) => /^(event by|hosted by|organised by|organized by)\s+/i.test(l))
-  const by = byLine?.replace(/^(event by|hosted by|organised by|organized by)\s+/i, '') || ''
-  const org = matchName(by, lists.organisations) || matchName(text, lists.organisations)
+  const by = page.organiser || byLine?.replace(/^(event by|hosted by|organised by|organized by)\s+/i, '') || ''
+  const org = (by && matchName(by, lists.organisations)) || matchName(text, lists.organisations)
   if (org) values.organisation = String(org.id)
 
-  // Where: a listed venue named anywhere, else the line after the title
-  const venue = matchName(text, lists.venues) || (preview.description ? matchName(preview.description, lists.venues) : undefined)
+  // Where: a listed venue, else the place named on Facebook
+  const venue =
+    (page.venueName && matchName(page.venueName, lists.venues)) ||
+    (page.address && matchName(page.address, lists.venues)) ||
+    matchName(text, lists.venues)
   if (venue) values.venue = String(venue.id)
-  else {
+  else if (page.venueName) {
+    values.newVenueName = page.venueName
+    if (page.address && page.address !== page.venueName) values.newVenueAddress = page.address
+  } else if (text.trim()) {
     const titleIdx = title ? content.indexOf(title) : -1
-    const place = content
-      .slice(titleIdx + 1, titleIdx + 4)
-      .find((l) => l !== when.line?.trim() && l.length <= 120 && !URL_RE.test(l) && !/^\d+$/.test(l))
-    URL_RE.lastIndex = 0
+    const place = content.slice(titleIdx + 1, titleIdx + 4).find((l) => l !== when.line?.trim() && l.length <= 120 && !/https?:\/\/|www\./i.test(l) && !/^\d+$/.test(l))
     if (place) {
       const [name, ...addr] = place.split(/,\s*/)
       values.newVenueName = name
       if (addr.length) values.newVenueAddress = addr.join(', ')
     }
-    missing.push(place ? 'a venue that’s already listed (we’ve put the place name from Facebook instead)' : 'the venue')
   }
 
-  // Description: everything after "Details" (or the longest block of text)
-  const detailsIdx = lines.findIndex((l) => /^(details|about)$/i.test(l))
-  let body: string[] = []
-  if (detailsIdx >= 0) {
-    for (const l of lines.slice(detailsIdx + 1)) {
-      if (/^(see less|meet your hosts?|tickets|find tickets|discussion|suggested events|guests?)$/i.test(l)) break
-      body.push(l)
+  // Description: the event page's text, else everything after "Details" (or the longest block)
+  let description = page.description || ''
+  if (!description && text.trim()) {
+    const detailsIdx = lines.findIndex((l) => /^(details|about)$/i.test(l))
+    let body: string[] = []
+    if (detailsIdx >= 0) {
+      for (const l of lines.slice(detailsIdx + 1)) {
+        if (/^(see less|meet your hosts?|tickets|find tickets|discussion|suggested events|guests?)$/i.test(l)) break
+        body.push(l)
+      }
+    } else {
+      const longest = text.split(/\n\s*\n/).map((b) => b.trim()).sort((a, b) => b.length - a.length)[0] || ''
+      body = longest.length > 60 ? longest.split(/\r?\n/) : []
     }
-  } else {
-    const blocks = text.split(/\n\s*\n/).map((b) => b.trim())
-    const longest = blocks.sort((a, b) => b.length - a.length)[0] || ''
-    body = longest.length > 60 ? longest.split(/\r?\n/) : []
+    description = body.filter((l) => !isNoise(l) && l !== title && l !== when.line?.trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim()
   }
-  body = body.filter((l) => !isNoise(l) && l !== title && l !== when.line?.trim())
-  let description = body.join('\n').replace(/\n{3,}/g, '\n\n').trim()
-  if (!description && preview.description) description = preview.description
   if (description) values.description = description
-  else missing.push('the description')
 
-  // Tickets / links (anything that isn't Facebook)
-  const urls = (text.match(URL_RE) || []).map((u) => u.replace(/[.,;:]+$/, '')).filter((u) => !/facebook\.com|fb\.me|fb\.com/i.test(u))
-  if (urls[0]) values.bookingUrl = /^https?:\/\//i.test(urls[0]) ? urls[0] : `https://${urls[0]}`
+  // Tickets / links (anything that isn't Facebook itself)
+  const ticket =
+    page.ticketUrl ||
+    (text.match(URL_RE) || [])
+      .map(unwrapLink)
+      .find((u) => !/(^|\/\/|\.)(facebook\.com|fb\.me|fb\.com)\//i.test(u))
+  if (ticket) values.bookingUrl = ticket
 
-  // Price
-  const all = `${title}\n${text}`
+  // Price, age, categories, summary
+  const all = `${title}\n${description}\n${text}`
   if (/\b(free (entry|admission|event|to attend|gig)|entry (is )?free|admission (is )?free|no charge)\b/i.test(all)) values.isFree = 'on'
   else {
     const price = all.match(/£\s?\d+(?:\.\d{2})?(?:\s*(?:\/|or|-|–)\s*£\s?\d+(?:\.\d{2})?)*(?:\s*(?:concessions?|concs?|adv(?:ance)?|otd|on the door|members?))?/i)
     if (price) values.priceText = price[0].replace(/\s+/g, ' ').trim()
   }
-
-  // Age
   const age = all.match(/\b(18|16|12)\s*\+/)
   if (age) values.ageGroup = age[1]
   else if (/\b(family|families|all ages|kids welcome|child-friendly)\b/i.test(all)) values.ageGroup = 'family'
-
-  // Categories
   const cats = guessCategories(all, lists.categories)
   if (cats.length) values.categories = cats
-  else missing.push('a category')
-
-  // Summary: first sentence of the description
   if (description) {
     const first = description.split(/(?<=[.!?])\s+|\n/)[0]
     if (first && first.length >= 20 && first.length <= 200) values.summary = first
   }
 
-  return { values, imageUrl: preview.image, missing, linkOk: Boolean(fbUrl) }
+  // What's still missing
+  const missing: string[] = []
+  if (!values.title) missing.push('the event name')
+  if (!values.startDate) missing.push('the date')
+  else if (!values.startTime) missing.push('the start time')
+  if (!values.venue) missing.push(values.newVenueName ? 'a venue that’s already listed (we’ve put the place name from Facebook instead)' : 'the venue')
+  if (!values.description) missing.push('the description')
+  if (!values.categories) missing.push('a category')
+
+  return { values, imageUrl: page.image, missing, linkOk: Boolean(fbUrl), fromFacebook: Object.keys(page).length }
+}
+
+const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36'
+
+async function get(url: string, ua: string, method: 'GET' | 'HEAD' = 'GET') {
+  const ctrl = new AbortController()
+  const t = setTimeout(() => ctrl.abort(), 8000)
+  try {
+    return await fetch(url, { method, signal: ctrl.signal, redirect: 'follow', headers: { 'User-Agent': ua, 'Accept-Language': 'en-GB,en;q=0.9', Accept: 'text/html' } })
+  } finally {
+    clearTimeout(t)
+  }
+}
+
+/** Short links (fb.me/e/…, facebook.com/share/e/…): follow them to find the real event link. */
+export async function resolveFacebookUrl(url: string): Promise<string | null> {
+  const n = normaliseFacebookUrl(url)
+  if (!n || /\/events\/\d+/.test(n)) return n
+  try {
+    const res = await get(n, BROWSER_UA)
+    const m = res.url.match(/\/events\/(\d{6,})/) || (await res.text()).slice(0, 300_000).match(/facebook\.com\/events\/(\d{6,})/)
+    return m ? `https://www.facebook.com/events/${m[1]}/` : n
+  } catch {
+    return n
+  }
 }
 
 /**
- * Best effort: reads the link preview (title, description, picture) Facebook gives for an event link.
- * Facebook often asks for a log-in instead, in which case this returns nothing and the pasted text is used.
+ * Best effort: reads the public event page. Facebook often shares the full event (date, place,
+ * description, picture); sometimes only the title and picture; sometimes nothing (private events,
+ * or it asks for a log-in). Whatever is missing comes from the pasted text or is typed in.
  */
-export async function fetchFacebookPreview(url: string): Promise<{ title?: string; description?: string; image?: string }> {
-  try {
-    const ctrl = new AbortController()
-    const t = setTimeout(() => ctrl.abort(), 6000)
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      redirect: 'follow',
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; BAM-website/1.0; +https://bam-bognor.vercel.app)', 'Accept-Language': 'en-GB,en;q=0.9' },
-    })
-    clearTimeout(t)
-    if (!res.ok) return {}
-    const html = (await res.text()).slice(0, 400_000)
-    const meta = (prop: string) => {
-      const m =
-        html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']*)["']`, 'i')) ||
-        html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${prop}["']`, 'i'))
-      return m ? decode(m[1]) : undefined
+export async function fetchFacebookPage(url: string): Promise<FacebookPage> {
+  const uas = [`Mozilla/5.0 (compatible; BAM-website/1.0; +https://bam-bognor.vercel.app)`, BROWSER_UA]
+  let best: FacebookPage = {}
+  for (const ua of uas) {
+    try {
+      const res = await get(url, ua)
+      if (!res.ok) continue
+      const page = parseFacebookHtml((await res.text()).slice(0, 2_000_000))
+      if (Object.keys(page).length > Object.keys(best).length) best = page
+      if (best.title && best.startDate) break
+    } catch {
+      /* try the next way */
     }
-    const title = meta('og:title')
-    // A log-in page isn't an event preview
-    if (!title || /^(facebook|log in|log into facebook)/i.test(title)) return {}
-    return { title, description: meta('og:description'), image: meta('og:image') }
-  } catch {
-    return {}
   }
+  return best
 }
 
 function decode(s: string): string {

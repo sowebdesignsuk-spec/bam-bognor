@@ -58,7 +58,7 @@ export function NewEvent(props: Props) {
     const note = (
       <div className="bam-form__callout import-note" role="status">
         <p>
-          <strong>We’ve filled in what we could from Facebook.</strong> Please check everything below, especially the date, time and venue, before sending it.
+          <strong>{result.fromFacebook ? 'We’ve filled in the form from the Facebook event.' : 'We’ve filled in what we could from Facebook.'}</strong> Please check everything below, especially the date, time and venue, before sending it.
         </p>
         {missing.length > 0 && <p>We couldn’t find {missing.length > 1 ? `${missing.slice(0, -1).join(', ')} or ${missing[missing.length - 1]}` : missing[0]}. Please add {missing.length === 1 ? 'it' : 'them'} below.</p>}
         {result.duplicate && (
@@ -92,17 +92,20 @@ export function NewEvent(props: Props) {
             <span className="bam-form__hint">Open the event on Facebook and copy the address from your browser, or use Share → Copy link.</span>
             <input name="fbUrl" type="url" inputMode="url" placeholder="https://www.facebook.com/events/…" defaultValue={fb.url} />
           </label>
-          <label>
-            Event details from Facebook
-            <span className="bam-form__hint">
-              Facebook doesn’t always let other websites read its events, so this makes it work every time. On the event page, select everything from the date down to the end of the
-              description (click <em>See more</em> first), copy it and paste it here.
-            </span>
-            <textarea name="fbText" rows={10} defaultValue={fb.text} placeholder={'SATURDAY, 18 OCTOBER 2026 AT 19:30 – 23:00\nJazz Night at The Waverley\nThe Waverley, Marine Drive West, Bognor Regis\n\nDetails\nAn evening of jazz…'} />
-          </label>
+          <details className="fb-paste" open={Boolean(fb.error || fb.text)}>
+            <summary>Facebook didn’t share the details? Paste them instead</summary>
+            <label>
+              Event details from Facebook <span className="opt">optional</span>
+              <span className="bam-form__hint">
+                Public events usually come through from the link alone. If not, open the event on Facebook, click <em>See more</em>, select everything from the date down to the
+                end of the description, copy it and paste it here.
+              </span>
+              <textarea name="fbText" rows={10} defaultValue={fb.text} placeholder={'SATURDAY, 18 OCTOBER 2026 AT 19:30 – 23:00\nJazz Night at The Waverley\nThe Waverley, Marine Drive West, Bognor Regis\n\nDetails\nAn evening of jazz…'} />
+            </label>
+          </details>
         </fieldset>
         <div className="bam-form__submit">
-          <button type="submit" disabled={reading}>{reading ? 'Reading the event…' : 'Fill in the form'}</button>
+          <button type="submit" disabled={reading}>{reading ? 'Getting the event from Facebook…' : 'Get event details'}</button>
           <Link href="/members">Cancel</Link>
           <p className="bam-form__hint">Nothing is sent yet: you’ll check the details on the next step.</p>
         </div>
