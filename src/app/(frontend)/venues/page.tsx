@@ -6,12 +6,13 @@ import { capacityBands } from '@/collections/Venues'
 import { DetailHero } from '@/components/DetailHero'
 import { VenueCard } from '@/components/DirectoryCards'
 import { Icon } from '@/components/Icons'
-import { getPayloadClient } from '@/lib/site'
+import { formatAddress, getPayloadClient, getUpcomingEvents } from '@/lib/site'
+import { VenueMap, type MapVenue } from '@/components/VenueMap'
 
 export const metadata: Metadata = { title: 'Venue directory', description: 'Venues for arts, music and community events in Bognor Regis.' }
 export const dynamic = 'force-dynamic'
 
-type SP = Promise<{ q?: string; type?: string; capacity?: string; access?: string | string[]; facility?: string | string[]; area?: string }>
+type SP = Promise<{ view?: string; q?: string; type?: string; capacity?: string; access?: string | string[]; facility?: string | string[]; area?: string }>
 const arr = (v?: string | string[]) => (Array.isArray(v) ? v : v ? [v] : [])
 
 export default async function VenuesPage({ searchParams }: { searchParams: SP }) {
@@ -35,6 +36,34 @@ export default async function VenuesPage({ searchParams }: { searchParams: SP })
   ])
   const areas = [...new Set(all.docs.map((v) => v.area).filter(Boolean))].sort() as string[]
   const filtered = and.length > 0
+  const isMap = sp.view === 'map'
+  const viewHref = (view?: string) => {
+    const q = new URLSearchParams()
+    for (const [k, val] of Object.entries(sp)) if (k !== 'view') for (const x of arr(val as any)) q.append(k, x)
+    if (view) q.set('view', view)
+    const s = q.toString()
+    return `/venues${s ? `?${s}` : ''}`
+  }
+  let mapVenues: MapVenue[] = []
+  if (isMap) {
+    const counts = new Map<number, number>()
+    for (const { ev } of await getUpcomingEvents({ limit: 500 })) {
+      const id = typeof ev.venue === 'object' ? ev.venue?.id : ev.venue
+      if (id) counts.set(id as number, (counts.get(id as number) ?? 0) + 1)
+    }
+    mapVenues = venues.docs
+      .filter((v) => v.geo?.lat != null && v.geo?.lng != null && v.slug)
+      .map((v) => ({
+        id: v.id,
+        name: v.name,
+        slug: v.slug!,
+        lat: v.geo!.lat!,
+        lng: v.geo!.lng!,
+        types: (v.venueType ?? []).map((t) => (typeof t === 'object' ? t.name : '')).filter(Boolean) as string[],
+        address: formatAddress(v),
+        events: counts.get(v.id) ?? 0,
+      }))
+  }
 
   return (
     <>
@@ -45,6 +74,7 @@ export default async function VenuesPage({ searchParams }: { searchParams: SP })
         image="/brand/explore/venues.jpg"
       >
         <form className="filters filters--hero" role="search" aria-label="Filter venues">
+          {isMap && <input type="hidden" name="view" value="map" />}
           <label>Name or area<input name="q" type="search" defaultValue={sp.q} /></label>
           <label>
             Type of venue
@@ -100,9 +130,24 @@ export default async function VenuesPage({ searchParams }: { searchParams: SP })
 
       <div className="results-bar">
         <p aria-live="polite"><strong>{venues.totalDocs}</strong> {venues.totalDocs === 1 ? 'venue' : 'venues'}{filtered ? ' match your search' : ' in the directory'}</p>
-        {filtered && <Link href="/venues" className="results-bar__clear">Clear filters</Link>}
+        <div className="results-bar__tools">
+          {filtered && <Link href={isMap ? '/venues?view=map' : '/venues'} className="results-bar__clear">Clear filters</Link>}
+          <nav className="view-toggle" aria-label="Show venues as">
+            <Link href={viewHref()} aria-current={!isMap ? 'page' : undefined}><Icon name="building" size={18} /> List</Link>
+            <Link href={viewHref('map')} aria-current={isMap ? 'page' : undefined}><Icon name="pin" size={18} /> Map</Link>
+          </nav>
+        </div>
       </div>
-      {venues.docs.length ? (
+      {isMap && venues.docs.length > 0 ? (
+        <>
+          <VenueMap venues={mapVenues} />
+          {mapVenues.length < venues.docs.length && (
+            <p className="venue-map__note">
+              {venues.docs.length - mapVenues.length} {venues.docs.length - mapVenues.length === 1 ? 'venue isn’t' : 'venues aren’t'} on the map yet because we don’t have a postcode. <Link href={viewHref()}>See the list</Link>.
+            </p>
+          )}
+        </>
+      ) : venues.docs.length ? (
         <div className="grid grid--4">{venues.docs.map((v) => <VenueCard key={v.id} v={v} />)}</div>
       ) : (
         <div className="empty empty--big">

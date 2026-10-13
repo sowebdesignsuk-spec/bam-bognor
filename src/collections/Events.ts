@@ -1,3 +1,4 @@
+import { facebookImportEndpoint } from '../lib/facebookEndpoint'
 import type {
   Access,
   CollectionAfterChangeHook,
@@ -162,9 +163,11 @@ export const Events: CollectionConfig = {
     group: "What's On",
     defaultColumns: ['title', 'startDateTime', 'venue', 'status'],
     listSearchableFields: ['title', 'summary'],
+    components: { beforeListTable: ['/components/admin/FacebookImport#FacebookImport'] },
     description: 'Everything listed on What\'s On. Events sent in by members show as "Waiting for review": open one, check it, then change its Status to Published or Rejected. Past events disappear from the website automatically but stay here.',
   },
   access: { read: readEvents, create: createEvents, update: updateEvents, delete: staff },
+  endpoints: [facebookImportEndpoint],
   hooks: { beforeChange: [enforceWorkflow], afterChange: [notify] },
   fields: [
     {
@@ -273,6 +276,7 @@ export const Events: CollectionConfig = {
               ],
             },
             { name: 'bookingUrl', type: 'text', label: 'Booking / website URL' },
+            { name: 'facebookUrl', type: 'text', label: 'Facebook event link', admin: { description: 'Filled in automatically when an event is imported from Facebook. Shown as a “Facebook event” link.' } },
             { name: 'bookingContact', type: 'text', label: 'Booking or contact details' },
             { name: 'accessibilityInfo', type: 'textarea', label: 'Accessibility information' },
             {

@@ -30,15 +30,24 @@ export function EventForm({
   organisations,
   canFeature,
   remainingText,
+  initial,
+  imageUrl,
+  importNote,
 }: {
   venues: Opt[]
   categories: Opt[]
   organisations: Opt[]
   canFeature: boolean
   remainingText?: string
+  /** Values to start with, e.g. from a Facebook import. */
+  initial?: Record<string, any>
+  /** A picture found on Facebook that can be used as the poster. */
+  imageUrl?: string
+  importNote?: React.ReactNode
 }) {
   const [state, action, pending] = useActionState<EventFormState, FormData>(submitEvent, {})
-  const v = (state.values ?? {}) as Record<string, any>
+  const v = (state.values ?? initial ?? {}) as Record<string, any>
+  const [useFbImage, setUseFbImage] = useState(Boolean(imageUrl) && v.usePosterUrl !== 'off')
   const err = state.fieldErrors
   const [free, setFree] = useState(v.isFree === 'on')
   const [freq, setFreq] = useState<string>(v.frequency || 'none')
@@ -66,7 +75,9 @@ export function EventForm({
   return (
     <form action={action} className="bam-form" noValidate>
       {remainingText && <p className="bam-form__callout">{remainingText}</p>}
+      {importNote}
       <FormErrors message={state.message} fieldErrors={err} />
+      {v.facebookUrl && <input type="hidden" name="facebookUrl" value={v.facebookUrl} />}
 
       <fieldset className="bam-form__section">
         <legend><span className="bam-form__step">1</span> What’s the event?</legend>
@@ -212,8 +223,19 @@ export function EventForm({
 
       <fieldset className="bam-form__section">
         <legend><span className="bam-form__step">5</span> Poster or photo</legend>
+        {imageUrl && (
+          <div className="fb-image">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imageUrl} alt="" referrerPolicy="no-referrer" />
+            <label className="check">
+              <input type="checkbox" name="usePosterUrl" checked={useFbImage} onChange={(e) => setUseFbImage(e.target.checked)} />
+              <span>Use this picture from the Facebook event</span>
+            </label>
+            {useFbImage && <input type="hidden" name="posterUrl" value={imageUrl} />}
+          </div>
+        )}
         <label id="f-poster">
-          Image <span className="opt">optional</span>
+          {imageUrl ? 'Or upload a different image' : 'Image'} <span className="opt">optional</span>
           <span className="bam-form__hint">JPG, PNG or WebP. Large photos are made smaller automatically.</span>
           <input ref={fileRef} name="poster" type="file" accept="image/jpeg,image/png,image/webp" onChange={onFile} {...inv('poster')} />
           <FieldError name="poster" errors={err} />

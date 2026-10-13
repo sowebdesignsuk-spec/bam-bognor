@@ -8,6 +8,7 @@ import * as migration_20260925_105544_donations from './20260925_105544_donation
 import * as migration_20260925_133227_listings_claims from './20260925_133227_listings_claims';
 import * as migration_20260925_141334_venue_staff_notes from './20260925_141334_venue_staff_notes';
 import * as migration_20260925_145822_media_credit_links from './20260925_145822_media_credit_links';
+import * as migration_20261013_225902_event_facebook_url from './20261013_225902_event_facebook_url';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20260925_145822_media_credit_links.up,
     down: migration_20260925_145822_media_credit_links.down,
-    name: '20260925_145822_media_credit_links'
+    name: '20260925_145822_media_credit_links',
+  },
+  {
+    up: migration_20261013_225902_event_facebook_url.up,
+    down: migration_20261013_225902_event_facebook_url.down,
+    name: '20261013_225902_event_facebook_url'
   },
 ];

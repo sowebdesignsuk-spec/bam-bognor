@@ -262,6 +262,10 @@ export interface Event {
     priceText?: string | null;
   };
   bookingUrl?: string | null;
+  /**
+   * Filled in automatically when an event is imported from Facebook. Shown as a “Facebook event” link.
+   */
+  facebookUrl?: string | null;
   bookingContact?: string | null;
   accessibilityInfo?: string | null;
   ageGroup?: ('all' | 'family' | '12' | '16' | '18') | null;
@@ -760,7 +764,7 @@ export interface Venue {
    */
   area?: string | null;
   /**
-   * Optional. Used for the Phase 2 cultural map.
+   * Found automatically from the postcode. Only change these if the pin is in the wrong place (you can copy them from Google Maps: right-click the spot).
    */
   geo?: {
     lat?: number | null;
@@ -1829,6 +1833,7 @@ export interface EventsSelect<T extends boolean = true> {
         priceText?: T;
       };
   bookingUrl?: T;
+  facebookUrl?: T;
   bookingContact?: T;
   accessibilityInfo?: T;
   ageGroup?: T;

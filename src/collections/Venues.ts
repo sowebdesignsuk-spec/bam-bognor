@@ -4,6 +4,7 @@ import { contactField, socialLinksField } from '../fields/socials'
 import { slugField } from '../fields/slug'
 import { listingUpdateAccess, managersField, memberEditStatus, notifyListingEdit } from '../lib/listings'
 import { revalidatePaths } from '../lib/revalidate'
+import { geocodeVenue } from '../lib/geocode'
 
 export const capacityBands = [
   { label: 'Up to 50', value: 'xs' },
@@ -39,6 +40,7 @@ export const Venues: CollectionConfig = {
   hooks: {
     beforeChange: [
       memberEditStatus,
+      geocodeVenue,
       ({ data, originalDoc }) => {
         data.capacityBand = bandForCapacity(data.capacity ?? originalDoc?.capacity)
         return data
@@ -98,7 +100,8 @@ export const Venues: CollectionConfig = {
             {
               name: 'geo',
               type: 'group',
-              admin: { description: 'Optional. Used for the Phase 2 cultural map.' },
+              label: 'Map position',
+              admin: { description: 'Found automatically from the postcode. Only change these if the pin is in the wrong place (you can copy them from Google Maps: right-click the spot).' },
               fields: [
                 {
                   type: 'row',

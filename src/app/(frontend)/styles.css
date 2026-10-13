@@ -913,3 +913,41 @@ button:hover, .button:hover { background: var(--sun-hover); border-color: var(--
 .dhero__credit a, .photo-credit a { color: inherit; }
 .gallery__item { margin: 0; }
 .photo-credit { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+/* Submit an event: choose how */
+.event-start { display: grid; gap: 18px; }
+.event-start__title { font-size: 1.4rem; margin: 0; }
+.event-start__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.event-start__option { display: grid; align-content: start; gap: 6px; text-align: left; background: var(--card); color: var(--text); border: 2px solid var(--border); border-radius: 18px; padding: 22px; cursor: pointer; font: inherit; box-shadow: none; min-height: 0; }
+.event-start__option strong { font-size: 1.2rem; font-family: var(--font-display, inherit); }
+.event-start__option span { color: var(--muted); font-weight: 400; }
+.event-start__option:hover, .event-start__option:focus-visible { border-color: var(--sea); background: color-mix(in srgb, var(--brand) 8%, var(--card)); }
+.event-start__switch { margin: 0 0 14px; color: var(--muted); }
+.linkish { background: none; border: 0; padding: 0; min-height: 0; color: var(--link, var(--sea)); text-decoration: underline; font: inherit; font-weight: 700; cursor: pointer; box-shadow: none; }
+.linkish:hover { background: none; color: var(--text); }
+.import-note p { margin: 0; }
+.import-note__warn { color: var(--coral); font-weight: 700; }
+.fb-image { display: grid; gap: 8px; margin-bottom: 8px; }
+.fb-image img { max-width: 320px; width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+
+/* Venue map */
+.results-bar__tools { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.view-toggle { display: inline-flex; border: 1.5px solid var(--border); border-radius: 99px; overflow: hidden; background: var(--card); }
+.view-toggle a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-weight: 800; text-decoration: none; color: var(--text); }
+.view-toggle a[aria-current='page'] { background: var(--brand); color: #06222f; }
+.venue-map { margin-bottom: 8px; }
+.venue-map__canvas { height: min(70vh, 620px); min-height: 380px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); z-index: 0; }
+.venue-map__key { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
+.venue-map__key .map-pin__dot { width: 14px; height: 14px; margin-left: 10px; }
+.venue-map__note { color: var(--muted); }
+.map-pin { background: none; border: 0; }
+.map-pin__dot { display: inline-block; width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--sea, #00708c); border: 3px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 35%); }
+.map-pin .map-pin__dot { margin: 2px 0 0 2px; }
+.map-pin__dot--events { background: var(--sun, #ffc845); }
+.map-popup p { margin: 0 0 4px; }
+.map-popup__type { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: #4a5a66; font-weight: 700; }
+.map-popup__name { font-weight: 800; font-size: 1.05rem; }
+.map-popup__name a, .map-popup__events a { color: #00708c; }
+.map-popup__addr { color: #333; }
+.leaflet-container { font: inherit; }
+.leaflet-container a { color: #00708c; }

@@ -2,6 +2,8 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { londonToUtc, textToRichText } from '@/lib/datetime'
+import { downloadFacebookImage, isFacebookImage } from '@/lib/facebookRead'
+import { normaliseFacebookUrl } from '@/lib/facebookImport'
 import { getAllowance } from '@/lib/membership'
 import { requireMember } from '@/lib/memberAuth'
 import { getPayloadClient } from '@/lib/site'
@@ -17,7 +19,7 @@ export async function submitEvent(_prev: EventFormState, form: FormData): Promis
   const payload = await getPayloadClient()
   const allowance = await getAllowance(payload, me.id)
 
-  const keys = ['title', 'summary', 'description', 'startDate', 'startTime', 'endDate', 'endTime', 'frequency', 'until', 'venue', 'newVenueName', 'newVenueAddress', 'priceText', 'bookingUrl', 'bookingContact', 'accessibilityInfo', 'ageGroup', 'otherInfo', 'organisation', 'posterAlt']
+  const keys = ['title', 'summary', 'description', 'startDate', 'startTime', 'endDate', 'endTime', 'frequency', 'until', 'venue', 'newVenueName', 'newVenueAddress', 'priceText', 'bookingUrl', 'bookingContact', 'accessibilityInfo', 'ageGroup', 'otherInfo', 'organisation', 'posterAlt', 'facebookUrl', 'posterUrl']
   const values: Record<string, string | string[]> = {}
   for (const k of keys) values[k] = str(form, k)
   values.categories = form.getAll('categories').map(String)
@@ -49,6 +51,12 @@ export async function submitEvent(_prev: EventFormState, form: FormData): Promis
 
   const poster = form.get('poster')
   const hasPoster = poster instanceof File && poster.size > 0
+  const fbPoster = !hasPoster && form.get('usePosterUrl') === 'on' && v.posterUrl && isFacebookImage(v.posterUrl) ? v.posterUrl : ''
+  if (!fbPoster) values.usePosterUrl = 'off'
+  if (fbPoster) {
+    if (!v.posterAlt) e.posterAlt = 'Describe the image for people who can’t see it'
+    if (v.imageRights !== 'on') e.imageRights = 'Confirm you have permission to use this image'
+  }
   if (hasPoster) {
     if (!TYPES.includes(poster.type)) e.poster = 'The image must be a JPG, PNG or WebP file'
     else if (poster.size > MAX_BYTES) e.poster = 'The image is too large. Please use one under 5MB'
@@ -70,6 +78,18 @@ export async function submitEvent(_prev: EventFormState, form: FormData): Promis
         file: { data: Buffer.from(await file.arrayBuffer()), mimetype: file.type, name: file.name || 'poster.jpg', size: file.size },
       })
       posterId = media.id as number
+    } else if (fbPoster) {
+      const img = await downloadFacebookImage(fbPoster)
+      if (img) {
+        const media = await payload.create({
+          collection: 'media',
+          user,
+          overrideAccess: false,
+          data: { alt: v.posterAlt },
+          file: { data: img.data, mimetype: img.mimetype, name: 'facebook-event.jpg', size: img.data.length },
+        })
+        posterId = media.id as number
+      }
     }
 
     await payload.create({
@@ -93,6 +113,7 @@ export async function submitEvent(_prev: EventFormState, form: FormData): Promis
         organisation: v.organisation ? Number(v.organisation) : undefined,
         price: { isFree: v.isFree === 'on', priceText: v.isFree === 'on' ? undefined : v.priceText || undefined },
         bookingUrl: v.bookingUrl || undefined,
+        facebookUrl: normaliseFacebookUrl(v.facebookUrl) || undefined,
         bookingContact: v.bookingContact || undefined,
         accessibilityInfo: v.accessibilityInfo || undefined,
         ageGroup: (v.ageGroup || undefined) as any,

@@ -6,12 +6,13 @@ import { getManagedListings } from '@/lib/listings'
 import { getAllowance } from '@/lib/membership'
 import { requireMember } from '@/lib/memberAuth'
 import { getPayloadClient } from '@/lib/site'
-import { EventForm } from './EventForm'
+import { NewEvent } from './NewEvent'
 
 export const metadata: Metadata = { title: 'Submit an event', robots: { index: false } }
 export const dynamic = 'force-dynamic'
 
-export default async function NewEventPage() {
+export default async function NewEventPage({ searchParams }: { searchParams: Promise<{ via?: string }> }) {
+  const { via } = await searchParams
   const me = await requireMember('/members/events/new')
   const payload = await getPayloadClient()
   const allowance = await getAllowance(payload, me.id)
@@ -59,7 +60,8 @@ export default async function NewEventPage() {
     <>
       {hero}
       <div className="form-page">
-        <EventForm
+        <NewEvent
+          start={via === 'facebook' ? 'facebook' : via === 'form' ? 'manual' : undefined}
           venues={venues.docs.map((x) => ({ id: x.id, name: x.name }))}
           categories={categories.docs.map((x) => ({ id: x.id, name: x.name }))}
           organisations={orgs.docs.map((x: any) => ({ id: x.id, name: x.name }))}

@@ -184,6 +184,11 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                 <Icon name="pin" size={18} /> Get directions<span className="visually-hidden"> (opens Google Maps in a new tab)</span>
               </a>
             )}
+            {ev.facebookUrl && (
+              <a className="infocard__link" href={ev.facebookUrl} target="_blank" rel="noopener noreferrer">
+                See the Facebook event<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            )}
             <a className="infocard__link" href={gcal} target="_blank" rel="noopener noreferrer">
               Add to Google Calendar<span className="visually-hidden"> (opens in a new tab)</span>
             </a>

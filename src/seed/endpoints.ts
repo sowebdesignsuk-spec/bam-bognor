@@ -3,6 +3,7 @@ import { isAdminUser } from '../access'
 import { revalidatePaths } from '../lib/revalidate'
 import { removeSampleContent, seedDatabase } from './seed'
 import { importVenueList, importVenuePhotos } from './venueList'
+import { geocodeAllVenues } from '../lib/geocode'
 
 const REVALIDATE = ['/', '/whats-on', '/venues', '/organisations', '/news', '/sitemap.xml']
 
@@ -50,6 +51,18 @@ export const importPhotos: Endpoint = {
   handler: async (req) => {
     if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
     const result = await importVenuePhotos(req.payload)
+    return Response.json({ ok: true, ...result })
+  },
+}
+
+/** POST /api/venue-map: find map positions for venues from their postcodes (administrators only). */
+export const geocodeVenues: Endpoint = {
+  path: '/venue-map',
+  method: 'post',
+  handler: async (req) => {
+    if (!isAdminUser(req.user)) return Response.json({ error: 'Administrators only' }, { status: 403 })
+    const result = await geocodeAllVenues(req.payload)
+    await revalidatePaths(req.payload, ['/venues'])
     return Response.json({ ok: true, ...result })
   },
 }

@@ -10,15 +10,17 @@ export function VenueImport() {
   const [busy, setBusy] = useState(false)
   if (!user || user.collection !== 'users' || !user.roles?.includes('admin')) return null
 
-  const run = async (what: 'list' | 'photos') => {
+  const run = async (what: 'list' | 'photos' | 'map') => {
     setBusy(true)
-    setStatus(what === 'list' ? 'Importing venues… (this can take a minute)' : 'Adding photos… (this can take a minute)')
+    setStatus(what === 'list' ? 'Importing venues… (this can take a minute)' : what === 'map' ? 'Finding map positions…' : 'Adding photos… (this can take a minute)')
     try {
-      const res = await fetch(what === 'list' ? '/api/venue-list' : '/api/venue-photos', { method: 'POST', credentials: 'include' })
+      const res = await fetch(what === 'list' ? '/api/venue-list' : what === 'map' ? '/api/venue-map' : '/api/venue-photos', { method: 'POST', credentials: 'include' })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || res.statusText)
       setStatus(
-        what === 'list'
+        what === 'map'
+          ? `Done: ${json.updated} venues placed on the map.${json.notFound.length ? ` Postcode not found for: ${json.notFound.join(', ')}.` : ''}`
+          : what === 'list'
           ? `Done: ${json.created} venues added as drafts${json.skipped.length ? `, ${json.skipped.length} already there` : ''}. Review them under Venues, then publish.`
           : `Done: ${json.photos} photos added to ${json.venues} venues.${json.failed.length ? ` Couldn't fetch: ${json.failed.join('; ')}` : ''}`,
       )
@@ -42,6 +44,9 @@ export function VenueImport() {
         </button>
         <button type="button" className="btn btn--style-secondary btn--size-small" disabled={busy} onClick={() => run('photos')}>
           Add free-to-use photos
+        </button>
+        <button type="button" className="btn btn--style-secondary btn--size-small" disabled={busy} onClick={() => run('map')}>
+          Put venues on the map
         </button>
       </div>
       {status && <p role="status" style={{ marginBottom: 0 }}>{status}</p>}
