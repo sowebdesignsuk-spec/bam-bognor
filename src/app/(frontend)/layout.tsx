@@ -2,6 +2,7 @@ import '@fontsource-variable/fraunces/full.css'
 import '@fontsource-variable/nunito'
 import '@fontsource/caveat-brush'
 import type { Metadata, Viewport } from 'next'
+import { cookies } from 'next/headers'
 import Link from 'next/link'
 import React from 'react'
 import { HeaderNav } from '@/components/NavLinks'
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     payload.findGlobal({ slug: 'site-settings', depth: 0 }).catch(() => null),
   ])
   const links = nav?.headerLinks?.length ? nav.headerLinks : DEFAULT_NAV
+  const signedIn = (await cookies()).has('payload-token')
   const siteName = settings?.siteName || 'Bognor Arts & Music'
 
   return (
@@ -52,7 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/bam-logo-128.png" alt="" width={64} height={64} />
             </Link>
-            <HeaderNav links={links} />
+            <HeaderNav links={links} signedIn={signedIn} />
           </div>
         </header>
 

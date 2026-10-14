@@ -127,7 +127,18 @@ main.wrap { padding-top: 28px; padding-bottom: 80px; min-height: 60vh; }
 }
 .header-search__btn:hover { background: var(--sea); color: #fff; }
 @media (prefers-color-scheme: dark) { .header-search__btn { background: var(--brand); color: #0b2a3f; } }
-.menu-members { display: none; }
+/* Member login: outlined pill beside Donate */
+.header-login {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 800; text-decoration: none;
+  padding: 9px 16px; border-radius: 999px; border: 2px solid var(--navy, #0b2a3f); white-space: nowrap; min-height: 44px;
+}
+.header-login:hover, .header-login[aria-current='page'] { background: var(--navy, #0b2a3f); color: #fff; }
+.header-login:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .header-login { border-color: var(--brand); } .header-login:hover, .header-login[aria-current='page'] { background: var(--brand); color: #0b2a3f; } }
+@media (max-width: 1360px) and (min-width: 1181px) {
+  .header-login { padding: 9px 11px; }
+  .header-login__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 .header-donate {
   display: inline-flex; align-items: center; gap: 6px; background: var(--sun); color: #0b2a3f; font-weight: 800; text-decoration: none;
   padding: 9px 18px; border-radius: 999px; border: 2px solid var(--sun); white-space: nowrap; min-height: 44px;
@@ -165,7 +176,7 @@ main.wrap { padding-top: 28px; padding-bottom: 80px; min-height: 60vh; }
   .nav a[aria-current='page'] { box-shadow: inset 5px 0 0 var(--brand); padding-left: 16px; }
   .header-search { width: 100%; }
   .header-search input, .header-search input:focus { width: 100%; }
-  .menu-members { display: inline-flex; align-self: flex-start; font-weight: 800; }
+  .header-login { justify-content: center; font-size: 1.1rem; padding: 12px 18px; }
   .header-donate { justify-content: center; font-size: 1.1rem; padding: 12px 18px; }
 }
 
