@@ -13,7 +13,7 @@ const str = (f: FormData, k: string, max = 2000) => String(f.get(k) ?? '').trim(
 
 export async function submitApplication(_prev: ApplyState, form: FormData): Promise<ApplyState> {
   const values: Record<string, string> = {}
-  for (const k of ['tier', 'name', 'organisationName', 'email', 'phone', 'location', 'website', 'practiceType', 'practiceDescription', 'areasOfInterest', 'skills']) {
+  for (const k of ['tier', 'name', 'organisationName', 'venueName', 'venueAddress', 'venuePostcode', 'email', 'phone', 'location', 'website', 'practiceType', 'practiceDescription', 'areasOfInterest', 'skills']) {
     values[k] = str(form, k)
   }
   const concession = form.get('concessionDeclared') === 'on'
@@ -35,6 +35,8 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
   if (!values.name) e.name = 'Enter your name'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) e.email = 'Enter a valid email address, like name@example.com'
   if (tier?.forOrganisations && !values.organisationName) e.organisationName = 'Enter the name of your organisation'
+  if (tier?.forVenues && !values.venueName) e.venueName = 'Enter the name of your venue'
+  if (tier?.forVenues && !values.venueAddress) e.venueAddress = 'Enter the venue’s address'
   if (tier?.requiresConcessionDeclaration && !concession) e.concessionDeclared = 'Tick the box to confirm you qualify for the concession rate'
   if (!values.practiceType) e.practiceType = 'Tell us what kind of work or activity you do'
   if (!values.practiceDescription) e.practiceDescription = 'Tell us a little about your practice or group'
@@ -62,7 +64,10 @@ export async function submitApplication(_prev: ApplyState, form: FormData): Prom
       overrideAccess: false,
       data: {
         name: values.name,
-        organisationName: values.organisationName || undefined,
+        organisationName: tier!.forVenues ? undefined : values.organisationName || undefined,
+        venueName: tier!.forVenues ? values.venueName : undefined,
+        venueAddress: tier!.forVenues ? values.venueAddress : undefined,
+        venuePostcode: tier!.forVenues ? values.venuePostcode || undefined : undefined,
         email: values.email.toLowerCase(),
         phone: values.phone || undefined,
         location: values.location || undefined,

@@ -576,6 +576,10 @@ export interface MembershipTier {
    */
   forOrganisations?: boolean | null;
   /**
+   * Asks applicants for their venue’s name and address. Approving the application creates a draft venue that they manage.
+   */
+  forVenues?: boolean | null;
+  /**
    * The ticked list shown on the Membership page. Add, reword, reorder or remove benefits freely. Changing this text does not change what members can do; use the Website features tab for that.
    */
   benefits?:
@@ -593,7 +597,11 @@ export interface MembershipTier {
     canRequestFeatured?: boolean | null;
     canManageOrganisation?: boolean | null;
     /**
-     * How many member logins can share one organisation. Leave blank for one.
+     * Members on a “Venues only” type can claim and manage venues but not organisations (and the other way round).
+     */
+    listingTypes?: ('both' | 'venue' | 'organisation') | null;
+    /**
+     * How many people (including the member) can manage one venue or organisation. Leave blank for one; the most is 3.
      */
     organisationLogins?: number | null;
     hasPublicListing?: boolean | null;
@@ -635,6 +643,9 @@ export interface MembershipApplication {
   id: number;
   name: string;
   organisationName?: string | null;
+  venueName?: string | null;
+  venueAddress?: string | null;
+  venuePostcode?: string | null;
   email: string;
   phone?: string | null;
   location?: string | null;
@@ -2301,6 +2312,9 @@ export interface MediaSelect<T extends boolean = true> {
 export interface MembershipApplicationsSelect<T extends boolean = true> {
   name?: T;
   organisationName?: T;
+  venueName?: T;
+  venueAddress?: T;
+  venuePostcode?: T;
   email?: T;
   phone?: T;
   location?: T;
@@ -2392,6 +2406,7 @@ export interface MembershipTiersSelect<T extends boolean = true> {
   annualPrice?: T;
   requiresConcessionDeclaration?: T;
   forOrganisations?: T;
+  forVenues?: T;
   benefits?:
     | T
     | {
@@ -2405,6 +2420,7 @@ export interface MembershipTiersSelect<T extends boolean = true> {
         eventSubmissionLimit?: T;
         canRequestFeatured?: T;
         canManageOrganisation?: T;
+        listingTypes?: T;
         organisationLogins?: T;
         hasPublicListing?: T;
       };

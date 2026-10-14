@@ -20,6 +20,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
     description: t.description,
     concession: Boolean(t.requiresConcessionDeclaration),
     organisation: Boolean(t.forOrganisations),
+    venue: Boolean(t.forVenues),
     highlight: t.highlightLabel,
   }))
 

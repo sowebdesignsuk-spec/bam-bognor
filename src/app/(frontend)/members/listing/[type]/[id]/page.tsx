@@ -7,7 +7,7 @@ import { InviteForm } from '@/components/listings/InviteForm'
 import { ListingForm } from '@/components/listings/ListingForm'
 import { richTextToText } from '@/lib/datetime'
 import { removeManager } from '@/lib/listingActions'
-import { canManage, LISTING_COLLECTION, MAX_MANAGERS } from '@/lib/listings'
+import { canManage, LISTING_COLLECTION, memberTier, tierManagerLimit } from '@/lib/listings'
 import { getListingViews } from '@/lib/listingViews'
 import { requireMember } from '@/lib/memberAuth'
 import { getPayloadClient, mediaUrl } from '@/lib/site'
@@ -37,6 +37,7 @@ export default async function ManageListingPage({ params, searchParams }: { para
     payload.find({ collection: 'listing-invites', where: { and: [{ [type]: { equals: id } }, { acceptedBy: { exists: false } }, { expiresAt: { greater_than: new Date().toISOString() } }] }, limit: 5, depth: 0, overrideAccess: true }),
   ])
   const live = published.docs.length > 0
+  const managerLimit = tierManagerLimit(await memberTier(payload, me.id))
   const managers: any[] = (doc.managers ?? []).filter((m: any) => typeof m === 'object')
   const photos = ((type === 'venue' ? doc.images : doc.gallery) ?? [])
     .filter((m: any) => m && typeof m === 'object')
@@ -116,10 +117,12 @@ export default async function ManageListingPage({ params, searchParams }: { para
               ))}
             </ul>
             {invites.docs.length > 0 && <p className="bam-form__hint">Waiting to accept: {invites.docs.map((i: any) => i.email).join(', ')}</p>}
-            {managers.length + invites.docs.length < MAX_MANAGERS ? (
+            {managers.length + invites.docs.length < managerLimit ? (
               <InviteForm type={type} id={doc.id} />
             ) : (
-              <p className="bam-form__hint">A listing can have up to {MAX_MANAGERS} managers.</p>
+              <p className="bam-form__hint">
+                {managerLimit === 1 ? 'Your membership allows one person to manage this listing.' : `Your membership allows up to ${managerLimit} people to manage this listing.`}
+              </p>
             )}
           </div>
         </aside>

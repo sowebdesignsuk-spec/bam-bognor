@@ -5,7 +5,7 @@ import { EventForm } from './EventForm'
 import { readFacebookEvent, type FacebookStepState } from './facebookAction'
 
 type Opt = { id: number; name: string }
-type Props = { venues: Opt[]; categories: Opt[]; organisations: Opt[]; canFeature: boolean; remainingText?: string; start?: 'manual' | 'facebook' }
+type Props = { venues: Opt[]; categories: Opt[]; organisations: Opt[]; canFeature: boolean; remainingText?: string; start?: 'manual' | 'facebook'; defaultVenue?: number }
 
 /** "Submit an event": choose to add it yourself or import it from Facebook, then the usual form. */
 export function NewEvent(props: Props) {
@@ -47,7 +47,7 @@ export function NewEvent(props: Props) {
     return (
       <>
         {switcher}
-        <EventForm {...props} />
+        <EventForm {...props} initial={props.defaultVenue ? { venue: String(props.defaultVenue) } : undefined} />
       </>
     )
   }
@@ -72,7 +72,7 @@ export function NewEvent(props: Props) {
         </p>
       </div>
     )
-    return <EventForm key={JSON.stringify(result.values)} {...props} initial={result.values} imageUrl={result.imageUrl} importNote={note} />
+    return <EventForm key={JSON.stringify(result.values)} {...props} initial={!result.values.venue && !result.values.newVenueName && props.defaultVenue ? { ...result.values, venue: String(props.defaultVenue) } : result.values} imageUrl={result.imageUrl} importNote={note} />
   }
 
   return (

@@ -6,6 +6,24 @@ export type ListingType = 'venue' | 'organisation'
 export const LISTING_COLLECTION = { venue: 'venues', organisation: 'organisations' } as const
 export const MAX_MANAGERS = 3
 
+/** Whether a member's membership type lets them manage this kind of listing ("Venues only" types can't take on organisations). */
+export function tierAllowsListing(tier: any, type: ListingType): boolean {
+  const t = tier?.permissions?.listingTypes
+  return !t || t === 'both' || t === type
+}
+
+/** How many people a member's membership type allows to manage one listing (1–3). */
+export function tierManagerLimit(tier: any): number {
+  const n = Number(tier?.permissions?.organisationLogins) || 1
+  return Math.min(Math.max(n, 1), MAX_MANAGERS)
+}
+
+/** The membership type of a member (depth 1), for listing checks. */
+export async function memberTier(payload: Payload, memberId: number | string): Promise<any> {
+  const m: any = await payload.findByID({ collection: 'members', id: memberId, depth: 1, overrideAccess: true }).catch(() => null)
+  return m && typeof m.tier === 'object' ? m.tier : null
+}
+
 const idOf = (v: any) => (v && typeof v === 'object' ? v.id : v)
 
 /** People who manage this listing (set when BAM approves a claim, or by invitation). */
@@ -101,6 +119,7 @@ export async function addManager(payload: Payload, type: ListingType, listingId:
     id: listingId,
     overrideAccess: true,
     req,
+    draft: doc._status === 'draft',
     context: { skipNotifications: true },
     data: { managers: [...current, memberId] } as any,
   })

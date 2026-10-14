@@ -11,6 +11,7 @@ export type TierOption = {
   description?: string | null
   concession: boolean
   organisation: boolean
+  venue?: boolean
   highlight?: string | null
 }
 
@@ -69,11 +70,30 @@ export function ApplyForm({ tiers, initialTier, siteKey }: { tiers: TierOption[]
             <input name="email" type="email" autoComplete="email" defaultValue={v.email} required {...inv('email')} />
             <FieldError name="email" errors={err} />
           </label>
-          <label id="f-organisationName">
-            Organisation or group {current?.organisation ? <span className="req">required</span> : <span className="opt">if you have one</span>}
-            <input name="organisationName" autoComplete="organization" defaultValue={v.organisationName} {...inv('organisationName')} />
-            <FieldError name="organisationName" errors={err} />
-          </label>
+          {current?.venue ? (
+            <>
+              <label id="f-venueName">
+                Venue name <span className="req">required</span>
+                <input name="venueName" autoComplete="organization" defaultValue={v.venueName} {...inv('venueName')} />
+                <FieldError name="venueName" errors={err} />
+              </label>
+              <label id="f-venueAddress">
+                Venue address <span className="req">required</span>
+                <input name="venueAddress" autoComplete="street-address" defaultValue={v.venueAddress} {...inv('venueAddress')} />
+                <FieldError name="venueAddress" errors={err} />
+              </label>
+              <label>
+                Venue postcode <span className="opt">optional</span>
+                <input name="venuePostcode" autoComplete="postal-code" defaultValue={v.venuePostcode} />
+              </label>
+            </>
+          ) : (
+            <label id="f-organisationName">
+              Organisation or group {current?.organisation ? <span className="req">required</span> : <span className="opt">if you have one</span>}
+              <input name="organisationName" autoComplete="organization" defaultValue={v.organisationName} {...inv('organisationName')} />
+              <FieldError name="organisationName" errors={err} />
+            </label>
+          )}
           <label>
             Phone <span className="opt">optional</span>
             <input name="phone" type="tel" autoComplete="tel" defaultValue={v.phone} />

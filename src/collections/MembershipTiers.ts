@@ -62,6 +62,12 @@ export const MembershipTiers: CollectionConfig = {
               admin: { description: 'Asks applicants for their organisation name.' },
             },
             {
+              name: 'forVenues',
+              type: 'checkbox',
+              label: 'For venues',
+              admin: { description: 'Asks applicants for their venue’s name and address. Approving the application creates a draft venue that they manage.' },
+            },
+            {
               name: 'benefits',
               type: 'array',
               labels: { singular: 'Benefit', plural: 'Benefits' },
@@ -95,14 +101,31 @@ export const MembershipTiers: CollectionConfig = {
                   },
                 },
                 { name: 'canRequestFeatured', type: 'checkbox', defaultValue: false, label: 'Can ask for events to be featured on the homepage' },
-                { name: 'canManageOrganisation', type: 'checkbox', defaultValue: false, label: 'Can manage an organisation profile' },
+                { name: 'canManageOrganisation', type: 'checkbox', defaultValue: false, label: 'Can manage venue or organisation listings' },
+                {
+                  name: 'listingTypes',
+                  type: 'radio',
+                  label: 'Which listings',
+                  defaultValue: 'both',
+                  options: [
+                    { label: 'Venues and organisations', value: 'both' },
+                    { label: 'Venues only', value: 'venue' },
+                    { label: 'Organisations only', value: 'organisation' },
+                  ],
+                  admin: {
+                    layout: 'horizontal',
+                    description: 'Members on a “Venues only” type can claim and manage venues but not organisations (and the other way round).',
+                    condition: (_, sibling) => Boolean(sibling?.canManageOrganisation),
+                  },
+                },
                 {
                   name: 'organisationLogins',
                   type: 'number',
-                  label: 'People who can manage the organisation',
+                  label: 'People who can manage each listing',
                   min: 1,
+                  max: 3,
                   admin: {
-                    description: 'How many member logins can share one organisation. Leave blank for one.',
+                    description: 'How many people (including the member) can manage one venue or organisation. Leave blank for one; the most is 3.',
                     condition: (_, sibling) => Boolean(sibling?.canManageOrganisation),
                   },
                 },

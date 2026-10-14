@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 import { DetailHero } from '@/components/DetailHero'
 import { ClaimForm } from '@/components/listings/ClaimForm'
+import { memberTier, tierAllowsListing } from '@/lib/listings'
 import { getViewer } from '@/lib/memberAuth'
 import { getPayloadClient, mediaUrl } from '@/lib/site'
 import { turnstileSiteKey } from '@/lib/spam'
@@ -21,6 +22,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ type: st
   const back = { href: `/${type === 'venue' ? 'venues' : 'organisations'}/${listing.slug}`, label: listing.name }
   const img = mediaUrl(type === 'venue' ? listing.images?.[0] : listing.logo, 'card')
   const managed = (listing.managers ?? []).length > 0
+  const blocked = viewer.kind === 'member' && !tierAllowsListing(await memberTier(payload, viewer.member.id), type)
 
   return (
     <>
@@ -37,6 +39,10 @@ export default async function ClaimPage({ params }: { params: Promise<{ type: st
             <h2>This listing already has a manager</h2>
             <p>Ask them to invite you from their member area, or <Link href="/contact">contact BAM</Link> if you think something’s wrong.</p>
           </div>
+        ) : blocked ? (
+          <p className="notice">
+            Your membership is for {type === 'venue' ? 'organisations' : 'venues'} only, so it can’t be used to manage {type === 'venue' ? 'a venue' : 'an organisation'}. <Link href="/contact">Contact BAM</Link> if you need to change your membership.
+          </p>
         ) : viewer.kind === 'staff' ? (
           <p className="notice">You’re signed in as BAM staff. Manage this listing in the <Link href={`/admin/collections/${type === 'venue' ? 'venues' : 'organisations'}/${listing.id}`}>admin area</Link>.</p>
         ) : (

@@ -5,6 +5,7 @@ import { DetailHero } from '@/components/DetailHero'
 import { Icon } from '@/components/Icons'
 import { getManagedListings } from '@/lib/listings'
 import { getAllowance } from '@/lib/membership'
+import { tierAllowsListing } from '@/lib/listings'
 import { getViewer } from '@/lib/memberAuth'
 import { formatDate, getPayloadClient, relName } from '@/lib/site'
 import { signOut } from './actions'
@@ -191,8 +192,8 @@ export default async function MembersPage({ searchParams }: { searchParams: SP }
             </ul>
           )}
           <div className="cta-row">
-            <Link className="button button--ghost button--small" href="/members/listings/new?type=venue">Add a venue</Link>
-            <Link className="button button--ghost button--small" href="/members/listings/new?type=organisation">Add an organisation</Link>
+            {tierAllowsListing(tier, 'venue') && <Link className="button button--ghost button--small" href="/members/listings/new?type=venue">Add a venue</Link>}
+            {tierAllowsListing(tier, 'organisation') && <Link className="button button--ghost button--small" href="/members/listings/new?type=organisation">Add an organisation</Link>}
           </div>
         </section>
       </div>

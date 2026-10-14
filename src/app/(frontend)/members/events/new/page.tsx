@@ -61,6 +61,7 @@ export default async function NewEventPage({ searchParams }: { searchParams: Pro
       {hero}
       <div className="form-page">
         <NewEvent
+          defaultVenue={managed.venues.find((mv: any) => venues.docs.some((x) => x.id === mv.id))?.id}
           start={via === 'facebook' ? 'facebook' : via === 'form' ? 'manual' : undefined}
           venues={venues.docs.map((x) => ({ id: x.id, name: x.name }))}
           categories={categories.docs.map((x) => ({ id: x.id, name: x.name }))}

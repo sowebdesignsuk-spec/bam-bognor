@@ -3,6 +3,7 @@ import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
 import { anyone, staff, staffField } from '../access'
 import { socialLinksField } from '../fields/socials'
 import { getRoutingAddress, layout, sendSafe, siteUrl, escapeHtml } from '../lib/email'
+import { addManager, tierAllowsListing } from '../lib/listings'
 
 /**
  * Spec s9 approval flow:
@@ -90,7 +91,7 @@ const onStatusChange: CollectionAfterChangeHook = async ({ doc, previousDoc, ope
     })
 
     // Organisation members get a draft organisation profile for editors to finish and publish.
-    if (tier?.permissions?.canManageOrganisation && doc.organisationName) {
+    if (tier?.permissions?.canManageOrganisation && tierAllowsListing(tier, 'organisation') && doc.organisationName) {
       const existingOrg = await payload.find({ collection: 'organisations', where: { name: { equals: doc.organisationName } }, limit: 1, depth: 0, overrideAccess: true, draft: true, req })
       const org =
         existingOrg.docs[0] ??
@@ -102,6 +103,28 @@ const onStatusChange: CollectionAfterChangeHook = async ({ doc, previousDoc, ope
           data: { name: doc.organisationName, website: doc.website, shortDescription: (doc.practiceDescription || '').slice(0, 300), _status: 'draft' } as any,
         }))
       await payload.update({ collection: 'members', id: member.id, data: { organisations: [org.id] }, overrideAccess: true, req })
+    }
+
+    // Venue members get their venue (a draft for editors to check and publish), which they manage.
+    if (tier?.permissions?.canManageOrganisation && tierAllowsListing(tier, 'venue') && doc.venueName) {
+      const existing = await payload.find({ collection: 'venues', where: { name: { equals: doc.venueName } }, limit: 1, depth: 0, overrideAccess: true, draft: true, req })
+      const venue =
+        existing.docs[0] ??
+        (await payload.create({
+          collection: 'venues',
+          draft: true,
+          overrideAccess: true,
+          req,
+          context: { skipNotifications: true },
+          data: {
+            name: doc.venueName,
+            address: { line1: doc.venueAddress || undefined, postcode: doc.venuePostcode || undefined },
+            website: doc.website || undefined,
+            staffNotes: `Created from ${doc.name}'s Venue membership application. Check the details, then publish.`,
+            _status: 'draft',
+          } as any,
+        }))
+      await addManager(payload, 'venue', venue.id, member.id, req)
     }
 
     await payload.update({
@@ -179,6 +202,15 @@ export const MembershipApplications: CollectionConfig = {
               fields: [
                 { name: 'name', type: 'text', required: true },
                 { name: 'organisationName', type: 'text', label: 'Organisation (if applicable)' },
+              ],
+            },
+            {
+              type: 'row',
+              admin: { condition: (d) => Boolean(d?.venueName) },
+              fields: [
+                { name: 'venueName', type: 'text', label: 'Venue name' },
+                { name: 'venueAddress', type: 'text', label: 'Venue address' },
+                { name: 'venuePostcode', type: 'text', label: 'Venue postcode' },
               ],
             },
             {

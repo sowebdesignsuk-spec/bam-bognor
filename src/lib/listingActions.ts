@@ -3,7 +3,7 @@ import crypto from 'crypto'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { escapeHtml, layout, sendSafe, siteUrl } from './email'
-import { addManager, canManage, LISTING_COLLECTION, MAX_MANAGERS, type ListingType } from './listings'
+import { addManager, canManage, LISTING_COLLECTION, memberTier, tierAllowsListing, tierManagerLimit, type ListingType } from './listings'
 import { getViewer, setAuthCookie } from './memberAuth'
 import { getPayloadClient } from './site'
 import { checkSpam } from './spam'
@@ -20,6 +20,7 @@ export type ListingFormState = {
 const str = (f: FormData, k: string, max = 2000) => String(f.get(k) ?? '').trim().slice(0, max)
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 const asType = (v: string): ListingType | null => (v === 'venue' || v === 'organisation' ? v : null)
+const notAllowed = (type: ListingType) => `Your membership is for ${type === 'venue' ? 'organisations' : 'venues'} only, so it can’t be used to manage ${type === 'venue' ? 'a venue' : 'an organisation'}. Contact BAM if you need to change your membership.`
 
 /**
  * Returns the signed-in member, or creates a free Listing account from the form
@@ -73,6 +74,7 @@ export async function submitClaim(_prev: ListingFormState, form: FormData): Prom
   if (Object.keys(e).length || !memberId) return { message: 'Please fix the following', fieldErrors: e, values }
 
   const payload = await getPayloadClient()
+  if (!tierAllowsListing(await memberTier(payload, memberId), type)) return { message: notAllowed(type), values }
   const listing: any = await payload.findByID({ collection: LISTING_COLLECTION[type], id, depth: 0, overrideAccess: true }).catch(() => null)
   if (!listing) return { message: 'We couldn’t find that listing.', values }
   if ((listing.managers ?? []).length) return { message: 'This listing is already managed. Ask one of its managers to invite you, or contact BAM.', values }
@@ -119,6 +121,7 @@ export async function submitNewListing(_prev: ListingFormState, form: FormData):
   if (Object.keys(e).length || !memberId) return { message: 'Please fix the following', fieldErrors: e, values }
 
   const payload = await getPayloadClient()
+  if (!tierAllowsListing(await memberTier(payload, memberId), type)) return { message: notAllowed(type), values }
   const coll = LISTING_COLLECTION[type]
   const clash = await payload.count({ collection: coll, overrideAccess: true, where: { name: { equals: values.name } } })
   if (clash.totalDocs) return { message: `A ${type} called “${values.name}” is already listed. Find it in the directory and claim it instead.`, values }
@@ -159,8 +162,15 @@ export async function inviteManager(_prev: ListingFormState, form: FormData): Pr
     overrideAccess: true,
     where: { and: [{ [type]: { equals: id } }, { acceptedBy: { exists: false } }, { expiresAt: { greater_than: new Date().toISOString() } }] },
   })
-  if ((listing.managers ?? []).length + pending.totalDocs >= MAX_MANAGERS) {
-    return { message: `A listing can have up to ${MAX_MANAGERS} managers, including invitations waiting to be accepted.`, values: { email } }
+  const limit = tierManagerLimit(await memberTier(payload, viewer.member.id))
+  if ((listing.managers ?? []).length + pending.totalDocs >= limit) {
+    return {
+      message:
+        limit === 1
+          ? 'Your membership allows one person to manage this listing, so you can’t invite anyone else. Contact BAM if you need more people.'
+          : `Your membership allows up to ${limit} people to manage this listing, including invitations waiting to be accepted.`,
+      values: { email },
+    }
   }
   const token = crypto.randomBytes(24).toString('base64url')
   await payload.create({
@@ -214,6 +224,7 @@ export async function acceptInvite(_prev: ListingFormState, form: FormData): Pro
   if (Object.keys(e).length || !memberId) return { message: 'Please fix the following', fieldErrors: e, values: accountValues(form) }
   const type = invite.listingType as ListingType
   const listingId = typeof invite[type] === 'object' ? invite[type]?.id : invite[type]
+  if (!tierAllowsListing(await memberTier(payload, memberId), type)) return { message: notAllowed(type) }
   const ok = await addManager(payload, type, listingId, memberId)
   if (!ok) return { message: 'This listing already has the maximum number of managers.' }
   await payload.update({ collection: 'listing-invites', id: invite.id, overrideAccess: true, data: { acceptedBy: memberId } as any })

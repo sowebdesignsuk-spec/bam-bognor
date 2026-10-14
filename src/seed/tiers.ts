@@ -61,6 +61,16 @@ export const STARTER_TIERS = [
     permissions: { canSubmitEvents: true, eventSubmissionLimit: null, canRequestFeatured: true, canManageOrganisation: true, organisationLogins: 3, hasPublicListing: true },
   },
   {
+    slug: 'venue',
+    name: 'Venue',
+    isPaid: false,
+    sortOrder: 5,
+    forVenues: true,
+    description: 'Free membership for venues: list your venue and its events.',
+    benefits: ['Your venue listed in the BAM venue directory and on the map', 'Update your venue’s details and photos yourself', 'List your events on What’s On'],
+    permissions: { canSubmitEvents: true, eventSubmissionLimit: null, canRequestFeatured: false, canManageOrganisation: true, listingTypes: 'venue', organisationLogins: 1, hasPublicListing: false },
+  },
+  {
     slug: 'listing-account',
     name: 'Listing account',
     isPaid: false,
