@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { resendAdapter } from '@payloadcms/email-resend'
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { searchPlugin } from '@payloadcms/plugin-search'
@@ -27,6 +28,7 @@ import { DonationSettings } from './globals/DonationSettings'
 import { Navigation, SiteSettings } from './globals/SiteSettings'
 import { blobStorage } from './lib/blobStorage'
 import { migrations } from './migrations'
+import { emailStatusEndpoint, emailTestEndpoint } from './lib/emailEndpoints'
 import { deleteSampleContent, geocodeVenues, importPhotos, importVenues, loadSampleContent } from './seed/endpoints'
 import { notifyFormSubmission } from './lib/forms'
 import { exportDonations, stripeWebhook } from './lib/donations/endpoints'
@@ -75,7 +77,7 @@ export default buildConfig({
     Users,
   ],
   globals: [SiteSettings, Navigation, DonationSettings],
-  endpoints: [loadSampleContent, deleteSampleContent, importVenues, importPhotos, geocodeVenues, stripeWebhook, exportDonations, listingViewEndpoint],
+  endpoints: [emailStatusEndpoint, emailTestEndpoint, loadSampleContent, deleteSampleContent, importVenues, importPhotos, geocodeVenues, stripeWebhook, exportDonations, listingViewEndpoint],
   // Creates the agreed membership types, the Homepage and the contact form if they are missing.
   onInit: ensureStarterData,
   editor: bamEditor,
@@ -90,14 +92,29 @@ export default buildConfig({
   }),
   sharp,
   upload: { limits: { fileSize: 5_000_000 } }, // 5MB (spec s6)
-  // Without a Resend key (local dev), Payload logs emails to the console instead.
+  // Email: Resend once BAM has its own domain; until then a Gmail (or any SMTP) account works.
+  // With neither set (local dev), Payload logs emails to the console instead.
   email: process.env.RESEND_API_KEY
     ? resendAdapter({
         apiKey: process.env.RESEND_API_KEY,
         defaultFromAddress: process.env.EMAIL_FROM || 'noreply@example.org',
         defaultFromName: 'Bognor Arts & Music',
       })
-    : undefined,
+    : process.env.SMTP_USER && process.env.SMTP_PASS
+      ? nodemailerAdapter({
+          defaultFromAddress: process.env.EMAIL_FROM || process.env.SMTP_USER,
+          defaultFromName: 'Bognor Arts & Music',
+          skipVerify: true,
+          // Optional while testing: send every email to one inbox instead of the real recipient
+          overrideRecipientAddress: process.env.EMAIL_SEND_ALL_TO || undefined,
+          transportOptions: {
+            host: process.env.SMTP_HOST || 'smtp.gmail.com',
+            port: Number(process.env.SMTP_PORT || 465),
+            secure: Number(process.env.SMTP_PORT || 465) === 465,
+            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS.replace(/\s+/g, '') },
+          },
+        })
+      : undefined,
   plugins: [
     seoPlugin({
       collections: ['events', 'venues', 'organisations', 'posts', 'pages'],

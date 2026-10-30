@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { YES_NO_CELL } from '../fields/listColumns'
 import { anyone, staff } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidatePaths } from '../lib/revalidate'
@@ -14,7 +15,7 @@ export const MembershipTiers: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     group: 'Membership',
-    defaultColumns: ['name', 'isPaid', 'annualPrice', 'active', 'sortOrder'],
+    defaultColumns: ['name', 'listPrice', 'listFeatures', 'listMembers', 'public', 'active'],
     description:
       'The kinds of membership people can join. You can add a new type at any time, change prices, reword the benefits shown on the Membership page, and choose what each type can do on the website.',
   },
@@ -39,7 +40,7 @@ export const MembershipTiers: CollectionConfig = {
             {
               type: 'row',
               fields: [
-                { name: 'isPaid', type: 'checkbox', label: 'Paid membership', defaultValue: false },
+                { name: 'isPaid', type: 'checkbox', label: 'Paid membership', defaultValue: false, admin: { components: { Cell: YES_NO_CELL } } },
                 {
                   name: 'annualPrice',
                   type: 'number',
@@ -136,10 +137,13 @@ export const MembershipTiers: CollectionConfig = {
         },
       ],
     },
+    { name: 'listPrice', type: 'ui', label: 'Price', admin: { components: { Cell: '/components/admin/cells#PriceCell' } } },
+    { name: 'listFeatures', type: 'ui', label: 'What members can do', admin: { components: { Cell: '/components/admin/cells#TierFeaturesCell' } } },
+    { name: 'listMembers', type: 'ui', label: 'Members', admin: { components: { Cell: '/components/admin/cells#MemberCountCell' } } },
     // ---- Sidebar ----
     slugField('name'),
-    { name: 'public', type: 'checkbox', defaultValue: true, label: 'Show on the Membership page', admin: { position: 'sidebar', description: 'Untick for behind-the-scenes types such as Listing account.' } },
-    { name: 'active', type: 'checkbox', defaultValue: true, label: 'Open to new members', admin: { position: 'sidebar', description: 'Untick to stop offering this type. Existing members keep it.' } },
+    { name: 'public', type: 'checkbox', defaultValue: true, label: 'Show on the Membership page', admin: { components: { Cell: YES_NO_CELL }, position: 'sidebar', description: 'Untick for behind-the-scenes types such as Listing account.' } },
+    { name: 'active', type: 'checkbox', defaultValue: true, label: 'Open to new members', admin: { components: { Cell: YES_NO_CELL }, position: 'sidebar', description: 'Untick to stop offering this type. Existing members keep it.' } },
     { name: 'sortOrder', type: 'number', defaultValue: 0, label: 'Order on the page', admin: { position: 'sidebar', description: 'Lower numbers show first.' } },
     { name: 'highlightLabel', type: 'text', label: 'Highlight label', admin: { position: 'sidebar', description: 'Optional badge such as "Most popular". Leave blank for none.' } },
     {

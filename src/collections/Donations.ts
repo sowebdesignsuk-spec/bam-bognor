@@ -1,4 +1,5 @@
 import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
+import { YES_NO_CELL } from '../fields/listColumns'
 import { staff, staffField } from '../access'
 import { escapeHtml, getRoutingAddress, layout, sendSafe, siteUrl } from '../lib/email'
 import { revalidatePaths } from '../lib/revalidate'
@@ -104,7 +105,7 @@ export const Donations: CollectionConfig = {
       type: 'row',
       fields: [
         { name: 'anonymous', type: 'checkbox', label: 'Asked to stay anonymous' },
-        { name: 'showOnWall', type: 'checkbox', label: 'Happy to be shown on the supporters wall' },
+        { name: 'showOnWall', type: 'checkbox', label: 'Happy to be shown on the supporters wall', admin: { components: { Cell: YES_NO_CELL } } },
         { name: 'hideFromWall', type: 'checkbox', label: 'Hide from the supporters wall', admin: { description: 'Tick to hide this message from the website.' } },
       ],
     },

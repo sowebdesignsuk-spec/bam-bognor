@@ -10,6 +10,7 @@ export const SiteSettings: GlobalConfig = {
   fields: [
     { name: 'siteName', type: 'text', defaultValue: 'Bognor Arts & Music' },
     { name: 'tagline', type: 'text' },
+    { name: 'emailCheck', type: 'ui', admin: { components: { Field: '/components/admin/EmailCheck#EmailCheck' } } },
     {
       name: 'emailRouting',
       type: 'group',

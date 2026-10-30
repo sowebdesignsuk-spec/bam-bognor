@@ -1,4 +1,5 @@
 import { facebookImportEndpoint } from '../lib/facebookEndpoint'
+import { TITLE_CELL, listThumbField } from '../fields/listColumns'
 import type {
   Access,
   CollectionAfterChangeHook,
@@ -161,7 +162,7 @@ export const Events: CollectionConfig = {
     preview: (doc) => (doc?.slug && (doc._status === 'published' || doc.status === 'published') ? `${process.env.NEXT_PUBLIC_SITE_URL || ''}/whats-on/${doc.slug}` : null),
     useAsTitle: 'title',
     group: "What's On",
-    defaultColumns: ['title', 'startDateTime', 'venue', 'status'],
+    defaultColumns: ['listThumb', 'title', 'startDateTime', 'venue', 'status'],
     listSearchableFields: ['title', 'summary'],
     components: { beforeListTable: ['/components/admin/FacebookImport#FacebookImport'] },
     description: 'Everything listed on What\'s On. Events sent in by members show as "Waiting for review": open one, check it, then change its Status to Published or Rejected. Past events disappear from the website automatically but stay here.',
@@ -176,7 +177,7 @@ export const Events: CollectionConfig = {
         {
           label: 'Details',
           fields: [
-            { name: 'title', type: 'text', required: true },
+            { name: 'title', type: 'text', required: true, admin: { components: { Cell: TITLE_CELL } } },
             { name: 'summary', type: 'textarea', maxLength: 200, admin: { description: 'One or two sentences for listings (max 200 characters).' } },
             {
               name: 'description',
@@ -338,5 +339,6 @@ export const Events: CollectionConfig = {
       access: { update: staffField },
       admin: { position: 'sidebar', readOnly: true },
     },
+    listThumbField('poster'),
   ],
 }

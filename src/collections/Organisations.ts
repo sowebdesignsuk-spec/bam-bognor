@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { TITLE_CELL, listStatusField, listThumbField } from '../fields/listColumns'
 import { publishedOrStaff, staff } from '../access'
 import { listingUpdateAccess, managersField, memberEditStatus, notifyListingEdit } from '../lib/listings'
 import { contactField, socialLinksField } from '../fields/socials'
@@ -14,7 +15,7 @@ export const Organisations: CollectionConfig = {
     preview: (doc) => (doc?.slug && (doc._status === 'published' || doc.status === 'published') ? `${process.env.NEXT_PUBLIC_SITE_URL || ''}/organisations/${doc.slug}` : null),
     useAsTitle: 'name',
     group: "What's On",
-    defaultColumns: ['name', 'organisationType', '_status'],
+    defaultColumns: ['listThumb', 'name', 'organisationType', 'listStatus'],
     description: 'Local groups, societies and companies. Their upcoming events show on their page automatically. Organisations can be claimed by the people who run them: approve claims under Listing claims. Managers’ changes go live straight away and you’re emailed; use the Versions tab to undo anything.',
   },
   versions: { drafts: true },
@@ -30,7 +31,7 @@ export const Organisations: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'name', type: 'text', required: true },
+    { name: 'name', type: 'text', required: true, admin: { components: { Cell: TITLE_CELL } } },
     { name: 'shortDescription', type: 'textarea', maxLength: 300 },
     { name: 'about', type: 'richText' },
     { name: 'logo', type: 'upload', relationTo: 'media' },
@@ -42,5 +43,7 @@ export const Organisations: CollectionConfig = {
     socialLinksField,
     slugField('name'),
     managersField,
+    listThumbField('logo'),
+    listStatusField,
   ],
 }

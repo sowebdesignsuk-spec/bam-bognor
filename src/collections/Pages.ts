@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { listStatusField } from '../fields/listColumns'
 import { publishedOrStaff, staff } from '../access'
 import { buttonsField, pageBlocks } from '../blocks'
 import { slugField } from '../fields/slug'
@@ -22,7 +23,7 @@ export const Pages: CollectionConfig = {
     },
     useAsTitle: 'pageName',
     group: 'Website content',
-    defaultColumns: ['pageName', 'title', '_status', 'updatedAt'],
+    defaultColumns: ['pageName', 'title', 'listStatus', 'updatedAt'],
     description:
       'The Homepage and information pages such as About, Contact and Privacy. Open a page, make your changes, then press Publish changes. They appear on the website within a few seconds. Use "Save draft" to keep changes without publishing them.',
   },
@@ -172,5 +173,6 @@ export const Pages: CollectionConfig = {
         description: 'The page’s web address. "home" is the homepage. Don’t change this for existing pages, or links to them will break.',
       },
     } as any,
+    listStatusField,
   ],
 }

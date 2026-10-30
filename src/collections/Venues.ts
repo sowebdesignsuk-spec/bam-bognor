@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { TITLE_CELL, listStatusField, listThumbField } from '../fields/listColumns'
 import { publishedOrStaff, staff, staffField } from '../access'
 import { contactField, socialLinksField } from '../fields/socials'
 import { slugField } from '../fields/slug'
@@ -32,7 +33,7 @@ export const Venues: CollectionConfig = {
     preview: (doc) => (doc?.slug && (doc._status === 'published' || doc.status === 'published') ? `${process.env.NEXT_PUBLIC_SITE_URL || ''}/venues/${doc.slug}` : null),
     useAsTitle: 'name',
     group: "What's On",
-    defaultColumns: ['name', 'venueType', 'area', 'capacity', '_status'],
+    defaultColumns: ['listThumb', 'name', 'venueType', 'area', 'capacity', 'listStatus'],
     description: 'Places where events happen. Venues can be claimed by the people who run them: approve claims under Listing claims. Managers’ changes go live straight away and you’re emailed; use the Versions tab to undo anything.',
   },
   versions: { drafts: true },
@@ -61,7 +62,7 @@ export const Venues: CollectionConfig = {
         {
           label: 'Overview',
           fields: [
-            { name: 'name', type: 'text', required: true },
+            { name: 'name', type: 'text', required: true, admin: { components: { Cell: TITLE_CELL } } },
             { name: 'venueType', type: 'relationship', relationTo: 'venue-types', hasMany: true },
             { name: 'description', type: 'richText' },
             { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, label: 'Photos', admin: { description: 'The first photo is the main one. Drag to reorder.' } },
@@ -140,5 +141,7 @@ export const Venues: CollectionConfig = {
       access: { read: staffField, update: staffField, create: staffField },
       admin: { position: 'sidebar', rows: 10, description: 'Only BAM staff see this. Never shown on the website.' },
     },
+    listThumbField('images'),
+    listStatusField,
   ],
 }

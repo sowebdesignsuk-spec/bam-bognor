@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { TITLE_CELL, listStatusField, listThumbField } from '../fields/listColumns'
 import { publishedOrStaff, staff } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidatePaths } from '../lib/revalidate'
@@ -13,7 +14,7 @@ export const Posts: CollectionConfig = {
     useAsTitle: 'title',
     group: 'Website content',
     description: 'News stories, interviews and announcements. Save as a draft while you write, then press Publish when it is ready to go on the website.',
-    defaultColumns: ['title', 'category', 'publishedAt', '_status'],
+    defaultColumns: ['listThumb', 'title', 'category', 'publishedAt', 'listStatus'],
   },
   versions: { drafts: { schedulePublish: true } },
   access: { read: publishedOrStaff, create: staff, update: staff, delete: staff },
@@ -33,7 +34,7 @@ export const Posts: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'title', type: 'text', required: true },
+    { name: 'title', type: 'text', required: true, admin: { components: { Cell: TITLE_CELL } } },
     { name: 'excerpt', type: 'textarea', maxLength: 250 },
     { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Main image' },
     { name: 'content', type: 'richText', required: true },
@@ -41,5 +42,7 @@ export const Posts: CollectionConfig = {
     { name: 'category', type: 'relationship', relationTo: 'news-categories', admin: { position: 'sidebar' } },
     { name: 'author', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar' } },
     { name: 'publishedAt', type: 'date', index: true, admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
+    listThumbField('heroImage'),
+    listStatusField,
   ],
 }
